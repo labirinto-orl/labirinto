@@ -1,0 +1,1186 @@
+{
+  "num": 1,
+  "id": "2026-W48",
+  "data": "2026-11-23",
+  "janela": "27/10 a 20/11",
+  "observacao": "Edição de estreia, montada a partir do protótipo e revisada manualmente.",
+  "essencial": [
+    "O estudo mais robusto da semana: dois ensaios de fase 3 com o orforglipron oral reduziram o IAH em adultos com obesidade.",
+    "Para aplicar já: na cirurgia plástica facial, a antibioticoprofilaxia em dose única basta; prolongar não reduziu a infecção.",
+    "Negativos úteis: betaistina após manobra de Epley e laser de baixa potência na fonoterapia não trouxeram benefício."
+  ],
+  "leads": {
+    "oto": "Ototoxicidade por cisplatina, terapia sonora no zumbido e fluoreto na otosclerose.",
+    "neuro": "Betaistina após Epley, testes vestibulares na perda auditiva súbita e reabilitação por aplicativo.",
+    "rino": "Oximetazolina com budesonida, prognóstico da cirurgia endoscópica nasossinusal e dupilumabe em crianças.",
+    "laringo": "Antirrefluxo e voz, PRP e PRF na laringe e balão farmacológico na estenose traqueal.",
+    "fonia": "Fotobiomodulação na fonoterapia, aerodinâmica vocal e rastreamento de disfagia em idosos.",
+    "cp": "Megestrol na radioterapia, agonistas de GLP-1 e sobrevida, e dispositivos de energia na tireoidectomia.",
+    "ped": "Crescimento após tonsilectomia, crupe recorrente e perda auditiva leve ou unilateral na escola.",
+    "sono": "Orforglipron na AOS e preditores de mortalidade cardiovascular.",
+    "face": "Edema após rinoplastia, antibioticoprofilaxia e cartilagem costal autóloga ou homóloga."
+  },
+  "itens": [
+    {
+      "id": "tiossulfato-intratimpanico-cisplatina",
+      "sec": "oto",
+      "j": "The Laryngoscope",
+      "pub": "2026-11-02",
+      "ev": "Ensaio clínico randomizado, com a orelha contralateral como controle",
+      "tier": 1,
+      "muda": "disc",
+      "o": "Tiossulfato intratimpânico não evitou a ototoxicidade por cisplatina, mas preservou as altas frequências.",
+      "t": "Tiossulfato de sódio intratimpânico não reduziu a incidência de ototoxicidade por cisplatina, mas atenuou a piora dos limiares nas altas frequências",
+      "k": [
+        [
+          "p = 0,683",
+          "incidência de ototoxicidade (critérios da ASHA)"
+        ],
+        [
+          "7 a 10 dB",
+          "menor piora entre 4 e 11 kHz"
+        ],
+        [
+          "28",
+          "pacientes"
+        ]
+      ],
+      "s30": "Em 28 adultos com câncer de cabeça e pescoço tratados com cisplatina, uma orelha recebeu tiossulfato de sódio em gel por via intratimpânica antes de cada ciclo e a contralateral serviu de controle. A incidência de ototoxicidade pelos critérios da ASHA não diferiu (p = 0,683), mas as orelhas tratadas tiveram menor piora dos limiares entre 4 e 11 kHz, com diferença média de cerca de 7 a 10 dB.",
+      "q": "A injeção intratimpânica de tiossulfato de sódio em gel antes de cada ciclo de cisplatina previne a perda auditiva ototóxica?",
+      "f": {
+        "pop": "28 adultos com câncer de cabeça e pescoço em quimioterapia com cisplatina.",
+        "des": "Ensaio clínico randomizado, simples-cego, unicêntrico, com a orelha contralateral como controle.",
+        "int": "Tiossulfato de sódio em gel por via intratimpânica até 3 horas antes de cada ciclo, em uma das orelhas.",
+        "desf": "Incidência de ototoxicidade pelos critérios da ASHA (0,25 a 8 kHz) e variação dos limiares por frequência.",
+        "lim": "Amostra pequena, centro único e seguimento de apenas 1 a 3 meses após o término da quimioterapia.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Incidência de ototoxicidade (critérios da ASHA, 0,25 a 8 kHz): sem diferença entre orelhas tratadas e controles (p = 0,683).",
+        "Menor piora dos limiares nas orelhas tratadas em 4, 6, 8, 9 e 11 kHz, com diferenças médias de cerca de 7 a 10 dB.",
+        "Em 74 injeções: otalgia (10,8%), vertigem transitória (10,8%), tontura (14,8%) e perfuração da membrana timpânica (4,0%)."
+      ],
+      "c": "Baixa a moderada. O desfecho primário foi negativo; o benefício nas altas frequências é secundário e vem de amostra pequena.",
+      "p": "Ainda não justifica o uso rotineiro. É uma via local promissora para estudos maiores e reforça a importância da monitorização audiológica, combinada com a oncologia, durante o tratamento com cisplatina.",
+      "doi": "10.1002/lary.71028",
+      "pmid": "42971568"
+    },
+    {
+      "id": "terapia-sonora-zumbido",
+      "sec": "oto",
+      "j": "Ear and Hearing",
+      "pub": "2026-11-12",
+      "ev": "Ensaio clínico randomizado duplo-cego",
+      "tier": 1,
+      "muda": "disc",
+      "o": "No zumbido crônico, a terapia sonora personalizada trouxe melhora mais lenta, porém sustentada.",
+      "t": "Terapia sonora personalizada pela frequência do zumbido promove melhora mais lenta, porém mais sustentada, do que música convencional em 12 meses",
+      "k": [
+        [
+          "−6,8",
+          "pontos no THI vs. música"
+        ],
+        [
+          "3 a 6 meses",
+          "janela para avaliar a resposta"
+        ],
+        [
+          "66",
+          "pacientes"
+        ]
+      ],
+      "s30": "Em 66 adultos com zumbido crônico, o estímulo sonoro personalizado pela frequência do zumbido reduziu mais o THI em 12 meses do que a música não modificada (diferença ajustada de −6,8 pontos; IC 95%: −13,0 a −0,6). A música trouxe melhora rápida, com platô após 6 meses; a terapia personalizada, melhora gradual e contínua.",
+      "q": "No zumbido crônico, um estímulo sonoro individualizado pela frequência do zumbido supera a música convencional em 12 meses?",
+      "f": {
+        "pop": "66 adultos com zumbido crônico.",
+        "des": "Ensaio clínico randomizado, duplo-cego, com 12 meses de seguimento e ponderação por sobreposição (overlap weighting) para ajustar desequilíbrios basais.",
+        "int": "Estímulo sonoro digital personalizado pela frequência do zumbido vs. música não modificada.",
+        "desf": "Variação do escore do Tinnitus Handicap Inventory (THI).",
+        "lim": "Amostra pequena, necessidade de ajuste para desequilíbrios basais e intervalo de confiança amplo para a diferença entre os grupos.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "THI em 12 meses: diferença ajustada de −6,80 pontos a favor da terapia personalizada (IC 95%: −13,01 a −0,60; p = 0,036).",
+        "Música: melhora rápida, com platô após 6 meses. Terapia personalizada: melhora tardia, progressiva e sustentada.",
+        "Benefício adicional em ansiedade e no incômodo relacionado ao zumbido.",
+        "Respondedores com maior gravidade basal frequentemente apresentaram melhora expressiva entre 3 e 6 meses."
+      ],
+      "c": "Moderada a baixa: ensaio pequeno, efeito modesto e intervalo de confiança amplo. A janela de 3 a 6 meses deriva de análise exploratória.",
+      "p": "Útil no aconselhamento: ao optar por terapia sonora, programar reavaliação em 3 a 6 meses antes de considerar falha terapêutica. Não substitui abordagens já recomendadas em diretrizes, como a terapia cognitivo-comportamental.",
+      "doi": "10.1097/AUD.0000000000001910",
+      "pmid": "43018463"
+    },
+    {
+      "id": "fluoreto-sodio-otosclerose",
+      "sec": "oto",
+      "j": "Otolaryngology–Head and Neck Surgery",
+      "pub": "2026-11-06",
+      "ev": "Revisão sistemática com metanálise",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Fluoreto de sódio associou-se a maior estabilização auditiva na otosclerose, com evidência modesta.",
+      "t": "Fluoreto de sódio associou-se a maior estabilização auditiva na otosclerose, com evidência de qualidade modesta",
+      "k": [
+        [
+          "96,4%",
+          "melhora ou estabilização (dose alta)"
+        ],
+        [
+          "57,2%",
+          "controles sem tratamento"
+        ],
+        [
+          "RR 0,2",
+          "deterioração auditiva"
+        ]
+      ],
+      "s30": "Metanálise de 10 estudos (2.352 pacientes) mostrou maior estabilização auditiva (RR 1,6; IC 95%: 1,0 a 2,5) e menor deterioração (RR 0,2) com fluoreto de sódio em relação aos controles. Houve melhora ou estabilização em 96,4% com dose alta, 83,8% com dose baixa e 57,2% sem tratamento. Os critérios audiológicos variaram entre os estudos.",
+      "q": "Na otosclerose, o fluoreto de sódio estabiliza a audição? Qual dose parece mais eficaz?",
+      "f": {
+        "pop": "2.352 pacientes com otosclerose em 10 estudos.",
+        "des": "Revisão sistemática com metanálise (PRISMA) de estudos randomizados e observacionais; busca até julho de 2025.",
+        "int": "Fluoreto de sódio em dose alta ou baixa vs. controles, incluindo placebo.",
+        "desf": "Estabilização, melhora ou deterioração auditiva.",
+        "lim": "Qualidade da evidência modesta, desenhos heterogêneos e critérios audiológicos variáveis.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Estabilização auditiva: RR 1,6 (IC 95%: 1,0 a 2,5) vs. controles.",
+        "Deterioração auditiva: RR 0,2 (IC 95%: 0,2 a 0,3).",
+        "Melhora ou estabilização: 96,4% (dose alta), 83,8% (dose baixa) e 57,2% (controles sem tratamento).",
+        "Deterioração sem fluoreto, incluindo placebo: 27,1% (IC 95%: 2,3% a 65,4%)."
+      ],
+      "c": "Baixa a moderada: o limite inferior do intervalo de confiança para estabilização toca 1,0 e os estudos são heterogêneos.",
+      "p": "Pode embasar a oferta seletiva de fluoreto de sódio a pacientes que preferem o tratamento clínico, com seguimento audiométrico. A dose ideal permanece indefinida.",
+      "doi": "10.1002/ohn.70508",
+      "pmid": "42992535"
+    },
+    {
+      "id": "betaistina-tontura-residual-vppb",
+      "sec": "neuro",
+      "j": "Iranian Journal of Otorhinolaryngology",
+      "pub": "2026-11",
+      "ev": "Ensaio clínico randomizado duplo-cego, controlado por placebo",
+      "tier": 1,
+      "muda": "nao",
+      "o": "Betaistina após manobra de Epley eficaz não melhorou a tontura residual na VPPB.",
+      "t": "Betaistina por 7 dias após manobra de Epley eficaz não melhorou a tontura residual na VPPB do canal semicircular posterior",
+      "k": [
+        [
+          "77,8% vs. 66,7%",
+          "resolução em 4 semanas"
+        ],
+        [
+          "p = 0,693",
+          "sem diferença significativa"
+        ],
+        [
+          "36",
+          "pacientes"
+        ]
+      ],
+      "s30": "Em 36 pacientes com VPPB do canal semicircular posterior, já sem nistagmo posicional após a manobra de Epley, a betaistina 48 mg/dia por 7 dias não melhorou a qualidade de vida (DHI) nem a escala visual analógica de vertigem em comparação com placebo. Em 4 semanas, a tontura residual se resolveu em 77,8% com betaistina e em 66,7% com placebo (p = 0,693).",
+      "q": "Após manobra de Epley eficaz, a betaistina por curto prazo acelera a resolução da tontura residual e melhora a qualidade de vida?",
+      "f": {
+        "pop": "36 pacientes com VPPB do canal semicircular posterior tratados com manobra de Epley eficaz; 10 pacientes com nistagmo posicional persistente na reavaliação de 1 semana foram excluídos antes da randomização.",
+        "des": "Ensaio clínico randomizado, duplo-cego, controlado por placebo, com 18 pacientes por grupo e seguimento de 4 semanas.",
+        "int": "Betaistina 48 mg/dia por 7 dias vs. placebo.",
+        "desf": "Qualidade de vida (DHI e escala visual analógica de vertigem); desfecho secundário: resolução da tontura residual.",
+        "lim": "Amostra pequena, com pouco poder estatístico para detectar diferenças moderadas entre os grupos.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "DHI e escala visual analógica de vertigem melhoraram nos dois grupos (p < 0,001), sem diferença entre eles.",
+        "Resolução da tontura residual em 4 semanas: 77,8% com betaistina vs. 66,7% com placebo (p = 0,693).",
+        "Todos os 36 pacientes randomizados completaram o seguimento."
+      ],
+      "c": "Baixa a moderada: ensaio cego e sem perdas de seguimento, porém pequeno.",
+      "p": "Orientação e reavaliação continuam sendo a base do manejo da tontura residual após a manobra de Epley; este estudo não respalda o uso rotineiro de betaistina.",
+      "doi": "10.22038/ijorl.2026.97375.4208",
+      "pmid": "43032763"
+    },
+    {
+      "id": "avaliacao-vestibular-perda-auditiva-subita",
+      "sec": "neuro",
+      "j": "European Archives of Oto-Rhino-Laryngology",
+      "pub": "2026-11-14",
+      "ev": "Revisão sistemática com metanálise",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Na perda auditiva súbita, alteração vestibular objetiva prevê pior recuperação auditiva (OR 4,46).",
+      "t": "Alteração vestibular objetiva aumenta em 4,5 vezes a chance de má recuperação auditiva na perda auditiva neurossensorial súbita",
+      "k": [
+        [
+          "OR 4,46",
+          "má recuperação auditiva"
+        ],
+        [
+          "5",
+          "estudos com análise ajustada"
+        ],
+        [
+          "Moderada",
+          "certeza da evidência (GRADE)"
+        ]
+      ],
+      "s30": "Metanálise de 5 estudos observacionais (7 associações ajustadas) mostrou que alterações na prova calórica, no vHIT do canal semicircular posterior e no VEMP cervical ou ocular se associam a pior recuperação auditiva na perda auditiva neurossensorial súbita idiopática (OR ajustada de 4,46; IC 95%: 1,98 a 10,04). A heterogeneidade foi de 64% e a certeza da evidência, moderada.",
+      "q": "Na perda auditiva neurossensorial súbita idiopática, alterações nos testes vestibulares predizem pior recuperação auditiva, mesmo após ajuste para outros fatores prognósticos?",
+      "f": {
+        "pop": "Pacientes com perda auditiva neurossensorial súbita idiopática em 5 estudos observacionais.",
+        "des": "Revisão sistemática com metanálise multinível de estimativas ajustadas (PRISMA 2020); 2.777 registros triados.",
+        "int": "Exposição: alterações na prova calórica, no teste do impulso cefálico por vídeo (vHIT) e no potencial evocado miogênico vestibular (VEMP) cervical ou ocular.",
+        "desf": "Má recuperação auditiva.",
+        "lim": "Poucos estudos, limiares e definições de recuperação heterogêneos; viés de publicação não avaliável.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Razão de chances ajustada para má recuperação auditiva: 4,46 (IC 95%: 1,98 a 10,04).",
+        "Heterogeneidade: I² de 64,1%.",
+        "Risco de viés moderado em 4 estudos e alto em 1; certeza da evidência moderada (GRADE)."
+      ],
+      "c": "Moderada para a associação; a magnitude exata do efeito é incerta.",
+      "p": "A avaliação vestibular na perda auditiva súbita ajuda a estimar o prognóstico discutido com o paciente. Não altera o tratamento.",
+      "doi": "10.1007/s00405-026-10804-w",
+      "pmid": "43026347"
+    },
+    {
+      "id": "reabilitacao-vestibular-aplicativo-schwannoma",
+      "sec": "neuro",
+      "j": "Journal of Medical Internet Research",
+      "pub": "2026-11-19",
+      "ev": "Ensaio clínico randomizado",
+      "tier": 1,
+      "muda": "nao",
+      "o": "Reabilitação vestibular por aplicativo não superou a presencial após cirurgia de schwannoma vestibular.",
+      "t": "Reabilitação vestibular guiada por aplicativo não superou a presencial após cirurgia de schwannoma vestibular",
+      "k": [
+        [
+          "−0,83",
+          "diferença no DHI (p = 0,84)"
+        ],
+        [
+          "90 dias",
+          "de reabilitação"
+        ],
+        [
+          "60",
+          "pacientes"
+        ]
+      ],
+      "s30": "Em 60 pacientes submetidos à ressecção de schwannoma vestibular unilateral, um programa de reabilitação vestibular de 90 dias guiado por aplicativo não melhorou mais o DHI do que a reabilitação presencial (diferença ajustada de −0,83; IC 95%: −8,79 a 7,13). Sintomas posturais no 7º dia foram menos frequentes com o aplicativo (53,3% vs. 83,3%), sem significância após correção para comparações múltiplas.",
+      "q": "Após cirurgia de schwannoma vestibular, a reabilitação vestibular guiada por aplicativo é mais eficaz do que a presencial?",
+      "f": {
+        "pop": "60 pacientes submetidos à cirurgia de schwannoma vestibular unilateral (30 por grupo).",
+        "des": "Ensaio clínico randomizado prospectivo, unicêntrico, de outubro de 2023 a maio de 2025.",
+        "int": "Programa de 90 dias por aplicativo personalizado vs. orientação presencial.",
+        "desf": "Variação do DHI entre o pré-operatório e o 90º dia pós-operatório.",
+        "lim": "Centro único; apenas 49 de 60 pacientes com DHI pareado para o desfecho primário; não foi desenhado para demonstrar equivalência.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "DHI até o 90º dia: diferença ajustada de −0,83 (IC 95%: −8,79 a 7,13; p = 0,84).",
+        "Escalas visuais analógicas de sintomas sem diferença nos dias 7, 30 e 90.",
+        "Sintomas posturais no 7º dia: 53,3% com aplicativo vs. 83,3% presencial (p ajustado = 0,30)."
+      ],
+      "c": "Moderada a baixa: ensaio pequeno, com perdas no desfecho primário.",
+      "p": "O aplicativo pode ser alternativa quando o acesso à reabilitação presencial é limitado, mas o estudo não demonstra equivalência entre as modalidades.",
+      "doi": "10.2196/98941",
+      "pmid": "43056702"
+    },
+    {
+      "id": "oximetazolina-budesonida-obstrucao-nasal",
+      "sec": "rino",
+      "j": "JAMA Otolaryngology–Head & Neck Surgery",
+      "pub": "2026-10-29",
+      "ev": "Ensaio clínico randomizado duplo-cego",
+      "tier": 1,
+      "muda": "disc",
+      "o": "Oximetazolina com budesonida: 83% de resposta vs. 36%, sem congestão de rebote em 4 semanas.",
+      "t": "Oximetazolina associada à budesonida por 4 semanas mais que dobrou a taxa de resposta na obstrução nasal crônica, sem congestão de rebote",
+      "k": [
+        [
+          "83% vs. 36%",
+          "respondedores"
+        ],
+        [
+          "0",
+          "casos de congestão de rebote"
+        ],
+        [
+          "4 semanas",
+          "de tratamento ativo"
+        ]
+      ],
+      "s30": "Em 60 adultos com obstrução nasal crônica refratária ao corticosteroide tópico nasal, o spray de oximetazolina associada à budesonida, 2 vezes ao dia, obteve 83% de respondedores, contra 36% com budesonida isolada (diferença de 47 pontos percentuais). Nenhum paciente do grupo oximetazolina apresentou piora sugestiva de congestão de rebote, e todos concluíram a retirada gradual em 3 semanas sem intercorrências.",
+      "q": "O uso prolongado de oximetazolina associada à budesonida alivia a obstrução nasal crônica sem causar rinite medicamentosa?",
+      "f": {
+        "pop": "60 adultos com obstrução nasal crônica, falha prévia do corticosteroide tópico nasal e sem rinossinusite crônica.",
+        "des": "Ensaio clínico randomizado, duplo-cego, unicêntrico, de outubro de 2024 a julho de 2025.",
+        "int": "Oximetazolina + budesonida vs. budesonida isolada, 2 vezes ao dia por 4 semanas, seguidas de 3 semanas de retirada gradual; biópsia da concha nasal inferior em 10 participantes.",
+        "desf": "Proporção de respondedores (melhora pelo menos moderada na escala CGI-I) em 4 semanas.",
+        "lim": "Apenas 4 semanas de tratamento ativo e centro único; os autores ressaltam que o risco de rebote com uso mais prolongado não pode ser excluído.",
+        "coi": "Autores relatam vínculos com Sanofi e Aerin Medical e royalties de instrumentos como o SNOT; detalhes no artigo."
+      },
+      "r": [
+        "Respondedores: 24/29 (83%) com oximetazolina + budesonida vs. 10/28 (36%) com budesonida; diferença de 47 pontos percentuais (IC 95%: 25 a 70).",
+        "Nenhuma piora compatível com congestão de rebote no grupo oximetazolina durante o tratamento ativo.",
+        "Todos os participantes do grupo ativo concluíram a retirada da oximetazolina sem intercorrências."
+      ],
+      "c": "Moderada: efeito de grande magnitude em ensaio cego, mas pequeno e curto demais para responder sobre o uso crônico.",
+      "p": "Abre espaço para discutir a associação, por tempo limitado, em pacientes refratários ao corticosteroide tópico. Fora de protocolo, continua valendo a orientação de evitar descongestionante tópico prolongado.",
+      "doi": "10.1001/jamaoto.2026.3297",
+      "pmid": "42954986"
+    },
+    {
+      "id": "indice-gravidade-rinossinusite-cronica",
+      "sec": "rino",
+      "j": "JAMA Otolaryngology–Head & Neck Surgery",
+      "pub": "2026-11-12",
+      "ev": "Coorte prospectiva",
+      "tier": 2,
+      "muda": "nao",
+      "o": "Índice pré-operatório estratificou a chance de melhora após cirurgia endoscópica nasossinusal de 81% a 29%.",
+      "t": "Índice de gravidade pré-operatório na rinossinusite crônica estratificou a chance de melhora após cirurgia endoscópica nasossinusal de 81% a 29%",
+      "k": [
+        [
+          "81% → 29%",
+          "melhora, do grau 1 ao 4"
+        ],
+        [
+          "C = 0,69",
+          "capacidade discriminativa"
+        ],
+        [
+          "450",
+          "pacientes"
+        ]
+      ],
+      "s30": "Em 450 pacientes operados por rinossinusite crônica refratária ao tratamento clínico, um índice de 4 graus que combina SNOT-22, perfil de sintomas e escores de Lund-Mackay e Lund-Kennedy previu melhora clinicamente relevante em 81% no grau 1 e em 29% no grau 4. A capacidade discriminativa foi moderada (estatística C de 0,69), e o índice ainda requer validação externa.",
+      "q": "É possível estimar, antes da cirurgia endoscópica nasossinusal, a chance de melhora clinicamente relevante combinando sintomas e exames de imagem?",
+      "f": {
+        "pop": "450 pacientes de 16 a 95 anos com rinossinusite crônica refratária ao tratamento clínico, submetidos a cirurgia.",
+        "des": "Coorte prospectiva em ambulatórios terciários de rinologia, de 2020 a 2025; seguimento de 3, 6 e 12 meses.",
+        "int": "Exposição: SNOT-22 basal, fenótipos de sintomas, presença de pólipos e escores de Lund-Mackay e Lund-Kennedy.",
+        "desf": "Melhora de pelo menos 8,9 pontos no SNOT-22.",
+        "lim": "Derivado em uma única instituição acadêmica, sem validação externa; capacidade discriminativa moderada.",
+        "coi": "Um autor relata participação em pesquisa e conselhos consultivos da Sanofi e da Medtronic."
+      },
+      "r": [
+        "64% atingiram melhora clinicamente relevante.",
+        "Grau 1: 81% (IC 95%: 72% a 88%). Grau 4: 29% (IC 95%: 19% a 40%). Diferença de 52,5 pontos percentuais.",
+        "Estatística C de 0,692, superior à graduação apenas por imagem; inclinação de calibração de 1,00.",
+        "Gravidade basal do SNOT-22 e predomínio de cefaleia ou de sintomas olfatórios e gustativos foram selecionados como classificadores clínicos."
+      ],
+      "c": "Moderada para o conceito; baixa para decisões individuais até a validação externa.",
+      "p": "Reforça que gravidade dos sintomas, perfil de queixas e exames de imagem devem ser considerados em conjunto no aconselhamento pré-operatório. Ainda não serve para indicar ou contraindicar a cirurgia.",
+      "doi": "10.1001/jamaoto.2026.3451",
+      "pmid": "43018980"
+    },
+    {
+      "id": "dupilumabe-rsccpn-pediatrica",
+      "sec": "rino",
+      "j": "Otolaryngology–Head and Neck Surgery",
+      "pub": "2026-11-17",
+      "ev": "Coorte retrospectiva (TriNetX)",
+      "tier": 3,
+      "muda": "disc",
+      "o": "Em crianças com pólipos nasais, o dupilumabe associou-se à metade das cirurgias em 12 meses.",
+      "t": "Em crianças com rinossinusite crônica com pólipos nasais, o início do dupilumabe associou-se à redução pela metade das cirurgias endoscópicas em 12 meses",
+      "k": [
+        [
+          "8,6% vs. 17,2%",
+          "cirurgia endoscópica nasossinusal"
+        ],
+        [
+          "5,4% vs. 14,0%",
+          "rinossinusite aguda"
+        ],
+        [
+          "442",
+          "pacientes"
+        ]
+      ],
+      "s30": "Em 442 crianças e adolescentes com rinossinusite crônica com pólipos nasais, pareados por escore de propensão, o início do dupilumabe associou-se a menos episódios de rinossinusite aguda (5,4% vs. 14,0%), menos cursos de corticosteroide sistêmico (36,2% vs. 45,7%) e menos cirurgias endoscópicas nasossinusais (8,6% vs. 17,2%) em 12 meses. Atendimentos de emergência e internações não diferiram.",
+      "q": "Em pacientes pediátricos com rinossinusite crônica com pólipos nasais, o dupilumabe se associa a menos exacerbações, menos corticosteroide sistêmico e menos cirurgias?",
+      "f": {
+        "pop": "442 pacientes de até 18 anos com rinossinusite crônica com pólipos nasais (221 por grupo), entre 2015 e 2024.",
+        "des": "Coorte retrospectiva em rede de prontuários eletrônicos dos EUA (TriNetX), com pareamento 1:1 por escore de propensão; controles indexados em um curso de corticosteroide sistêmico.",
+        "int": "Início do dupilumabe vs. não uso.",
+        "desf": "Rinossinusite aguda, corticosteroide sistêmico, cirurgia, atendimentos de emergência e internações em 12 meses.",
+        "lim": "Dados de prontuário, com risco de confundimento residual; pólipos documentados em 67% vs. 43% dos pacientes.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Rinossinusite aguda: 5,4% vs. 14,0% (RR 0,39; IC 95%: 0,20 a 0,73).",
+        "Corticosteroide sistêmico: 36,2% vs. 45,7% (RR 0,79; IC 95%: 0,63 a 0,99).",
+        "Cirurgia endoscópica nasossinusal: 8,6% vs. 17,2% (RR 0,50; IC 95%: 0,30 a 0,84).",
+        "Atendimentos de emergência (7,2% vs. 12,2%) e internações (5,4% vs. 7,2%) sem diferença significativa."
+      ],
+      "c": "Baixa: associação em base de prontuários; não comprova que o dupilumabe evite cirurgias.",
+      "p": "Respalda a discussão sobre imunobiológico em casos pediátricos selecionados, respeitando a faixa etária aprovada em bula e a cobertura do plano de saúde.",
+      "doi": "10.1002/ohn.70523",
+      "pmid": "43042972"
+    },
+    {
+      "id": "antirrefluxo-voz-refluxo-laringofaringeo",
+      "sec": "laringo",
+      "j": "Journal of Voice",
+      "pub": "2026-11-04",
+      "ev": "Revisão sistemática com metanálise",
+      "tier": 0,
+      "muda": "nao",
+      "o": "IBP no refluxo laringofaríngeo trouxe ganho vocal pequeno e parcial, com baixa certeza.",
+      "t": "Tratamento antirrefluxo proporciona melhora vocal pequena e parcial no refluxo laringofaríngeo, com evidência de baixa certeza",
+      "k": [
+        [
+          "−7,6",
+          "pontos no IDV"
+        ],
+        [
+          "5",
+          "estudos sem grupo controle"
+        ],
+        [
+          "Baixa",
+          "certeza da evidência (GRADE)"
+        ]
+      ],
+      "s30": "Metanálise de 5 estudos (257 pacientes; 12 semanas de inibidor da bomba de prótons, quase sempre pantoprazol) mostrou redução de 7,6 pontos no Índice de Desvantagem Vocal (IDV) e melhora de jitter, shimmer, grau global e rugosidade, sem mudança na proporção ruído-harmônico, soprosidade, astenia e tensão. A certeza da evidência foi baixa.",
+      "q": "No refluxo laringofaríngeo, o inibidor da bomba de prótons, isolado ou associado ao alginato, melhora parâmetros vocais subjetivos e objetivos?",
+      "f": {
+        "pop": "257 pacientes com refluxo laringofaríngeo em 5 estudos.",
+        "des": "Revisão sistemática com metanálise registrada no PROSPERO, de estudos quase-experimentais do tipo antes e depois; busca até fevereiro de 2026.",
+        "int": "Inibidor da bomba de prótons por 12 semanas (pantoprazol em 4 estudos, omeprazol em 1).",
+        "desf": "IDV (Voice Handicap Index), parâmetros acústicos (jitter, shimmer e proporção ruído-harmônico) e escala GRBAS.",
+        "lim": "Estudos sem grupo controle e certeza da evidência baixa (GRADE).",
+        "coi": "Autores declaram não haver conflitos de interesse."
+      },
+      "r": [
+        "IDV: diferença média de −7,63 (IC 95%: −9,48 a −5,79).",
+        "Jitter (−0,31) e shimmer (−0,81) com redução significativa; proporção ruído-harmônico sem mudança.",
+        "GRBAS: melhora do grau global (−0,27) e da rugosidade (−0,23); soprosidade, astenia e tensão sem mudança."
+      ],
+      "c": "Baixa: em estudos antes e depois sem grupo controle, a melhora espontânea e a regressão à média podem explicar parte do efeito.",
+      "p": "Não muda a conduta. Se o inibidor da bomba de prótons for prescrito, o ganho vocal esperado é pequeno e parcial; a abordagem deve permanecer multidimensional.",
+      "doi": "10.1016/j.jvoice.2026.10.015",
+      "pmid": "42982683"
+    },
+    {
+      "id": "prp-prf-laringe",
+      "sec": "laringo",
+      "j": "Journal of Voice",
+      "pub": "2026-11-19",
+      "ev": "Revisão sistemática com metanálise",
+      "tier": 0,
+      "muda": "disc",
+      "o": "PRF reduziu a fístula faringocutânea após laringectomia total (NNT 4,4); PRP melhorou o IDV.",
+      "t": "Membrana de PRF reduziu a fístula faringocutânea após laringectomia total, e o PRP melhorou o IDV em doenças das pregas vocais",
+      "k": [
+        [
+          "RR 0,21",
+          "fístula faringocutânea com PRF"
+        ],
+        [
+          "NNT 4,4",
+          "para evitar uma fístula"
+        ],
+        [
+          "SMD −1,42",
+          "IDV com PRP"
+        ]
+      ],
+      "s30": "Metanálise de 13 estudos: a fibrina rica em plaquetas (PRF), preparada por protocolo padronizado, reduziu o risco de fístula faringocutânea após laringectomia total (RR 0,21; NNT 4,4). O plasma rico em plaquetas (PRP) associou-se a grande melhora do IDV em diversas doenças das pregas vocais (SMD −1,42), maior quando aplicado em centro cirúrgico e associado à gordura autóloga. Eventos adversos graves foram raros.",
+      "q": "Concentrados plaquetários (PRP e PRF) são eficazes e seguros nas doenças da laringe?",
+      "f": {
+        "pop": "Pacientes com doenças das pregas vocais tratados com PRP e pacientes submetidos a laringectomia total com PRF, em 13 estudos.",
+        "des": "Revisão sistemática com metanálise; busca até agosto de 2025.",
+        "int": "PRP aplicado nas pregas vocais; membrana de PRF (sem anticoagulante, centrifugação a 3000 rpm por 10 minutos) no fechamento faríngeo após laringectomia total.",
+        "desf": "IDV (PRP) e fístula faringocutânea (PRF).",
+        "lim": "Poucos estudos; o resumo não detalha o desenho dos estudos incluídos nem a certeza da evidência.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "PRF: risco de fístula faringocutânea com RR de 0,21 e NNT de 4,4.",
+        "PRP: melhora do IDV com SMD de −1,42.",
+        "PRP aplicado em centro cirúrgico teve melhor resultado do que em consultório; efeito grande e consistente quando associado à gordura autóloga.",
+        "Eventos adversos graves muito raros com ambos."
+      ],
+      "c": "Baixa a moderada: resultados promissores, provenientes de poucos estudos com desenho não detalhado no resumo.",
+      "p": "A membrana de PRF é uma opção a considerar no fechamento faríngeo após laringectomia total, preferencialmente em protocolo. Para o PRP na voz, faltam ensaios comparativos.",
+      "doi": "10.1016/j.jvoice.2026.10.045",
+      "pmid": "43057916"
+    },
+    {
+      "id": "balao-paclitaxel-estenose-traqueal",
+      "sec": "laringo",
+      "j": "Laryngoscope Investigative Otolaryngology",
+      "pub": "2026-11-20",
+      "ev": "Estudo prospectivo multicêntrico de braço único",
+      "tier": 2,
+      "muda": "disc",
+      "o": "Balão farmacológico com paclitaxel na estenose traqueal: 17 de 17 pacientes decanulados em 12 meses.",
+      "t": "Balão farmacológico revestido de paclitaxel na estenose traqueal de pacientes traqueostomizados: todos decanulados em 12 meses, sem cirurgia aberta",
+      "k": [
+        [
+          "17/17",
+          "decanulados"
+        ],
+        [
+          "64,7%",
+          "livres de reintervenção em 12 meses"
+        ],
+        [
+          "0",
+          "cirurgias abertas"
+        ]
+      ],
+      "s30": "Em 17 pacientes traqueostomizados com estenose traqueal (94% pós-intubação; 4 obstruções completas e 11 estenoses grau III de Myer-Cotton), a ressecção com laser ou coblação seguida de dilatação com balão farmacológico revestido de paclitaxel permitiu a decanulação de todos em até 12 meses. Ficaram livres de reintervenção 70,6% em 6 meses e 64,7% em 12 meses. Nenhum paciente necessitou de cirurgia aberta.",
+      "q": "O balão revestido de paclitaxel é seguro e eficaz na estenose traqueal de pacientes traqueostomizados?",
+      "f": {
+        "pop": "17 pacientes traqueostomizados com estenose traqueal, em 3 centros.",
+        "des": "Análise de subgrupo de estudo prospectivo, multicêntrico, aberto e de braço único (nível de evidência 4).",
+        "int": "Ressecção com laser ou coblação seguida de dilatação com balão semicomplacente revestido de paclitaxel.",
+        "desf": "Segurança, decanulação, reintervenção na lesão-alvo e qualidade de vida (SF-12) em 12 meses.",
+        "lim": "Ausência de grupo controle, amostra pequena e análise de subgrupo.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Ausência de eventos adversos maiores em 1 mês (17/17); 1 evento adverso grave relacionado ao procedimento.",
+        "Decanulação em 100% dos pacientes em até 12 meses.",
+        "Livres de reintervenção na lesão-alvo: 70,6% em 6 meses e 64,7% em 12 meses.",
+        "Melhora do componente físico do SF-12 (p < 0,05); nenhuma cirurgia aberta em 12 meses."
+      ],
+      "c": "Baixa: série sem grupo comparador; não é possível separar o efeito do paclitaxel do efeito da ressecção.",
+      "p": "Promissor para pacientes inoperáveis ou com reestenose, mas ainda experimental; depende da disponibilidade do dispositivo e de estudos comparativos.",
+      "doi": "10.1002/lio2.70642",
+      "pmid": "43067966"
+    },
+    {
+      "id": "fotobiomodulacao-fonoterapia",
+      "sec": "fonia",
+      "j": "Journal of Voice",
+      "pub": "2026-11-04",
+      "ev": "Ensaio clínico randomizado triplo-cego",
+      "tier": 1,
+      "muda": "nao",
+      "o": "Laser de baixa potência não acrescentou benefício funcional à fonoterapia na disfonia comportamental.",
+      "t": "Fotobiomodulação associada à fonoterapia não melhorou a voz de mulheres com disfonia comportamental",
+      "k": [
+        [
+          "Sem diferença",
+          "grau geral da disfonia"
+        ],
+        [
+          "p = 0,005",
+          "contorno da borda livre das pregas vocais"
+        ],
+        [
+          "39",
+          "mulheres analisadas"
+        ]
+      ],
+      "s30": "Em ensaio triplo-cego com 46 mulheres (39 analisadas), o laser infravermelho de baixa potência aplicado antes da fonoterapia não superou o laser placebo no grau geral da disfonia à avaliação perceptivo-auditiva, nas medidas acústicas ou na autoavaliação vocal. Houve recuperação mais rápida do contorno da borda livre das pregas vocais à videolaringoestroboscopia, sem repercussão funcional.",
+      "q": "Em mulheres com disfonia comportamental, a associação de laser de baixa potência à fonoterapia melhora os resultados vocais?",
+      "f": {
+        "pop": "46 mulheres de 18 a 60 anos com disfonia comportamental; 39 na análise por protocolo.",
+        "des": "Ensaio clínico randomizado, paralelo, triplo-cego, controlado por placebo, com 8 semanas de duração.",
+        "int": "Laser infravermelho (808 nm, 100 mW, 30 J) antes da fonoterapia vs. laser placebo associado à fonoterapia.",
+        "desf": "Grau geral da disfonia à avaliação perceptivo-auditiva.",
+        "lim": "Amostra pequena, perdas de seguimento (39 de 46) e análise por protocolo.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Ambos os grupos melhoraram nas medidas perceptivo-auditivas, acústicas e de autoavaliação.",
+        "Sem interação grupo × tempo no desfecho primário nem nas variáveis funcionais secundárias.",
+        "Videolaringoestroboscopia: recuperação do contorno da borda livre favoreceu o laser (p = 0,005).",
+        "Nenhum evento adverso."
+      ],
+      "c": "Moderada para a ausência de benefício funcional, dentro das limitações de um ensaio pequeno.",
+      "p": "A fonoterapia comportamental continua sendo o pilar do tratamento. Este estudo não respalda a indicação do laser como acelerador da recuperação vocal.",
+      "doi": "10.1016/j.jvoice.2026.10.017",
+      "pmid": "42982684"
+    },
+    {
+      "id": "medidas-aerodinamicas-voz",
+      "sec": "fonia",
+      "j": "Journal of Speech, Language, and Hearing Research",
+      "pub": "2026-11-18",
+      "ev": "Coorte retrospectiva",
+      "tier": 3,
+      "muda": "nao",
+      "o": "Medidas aerodinâmicas diferenciam paralisia de prega vocal e disfonia por tensão muscular.",
+      "t": "Medidas aerodinâmicas diferenciam a paralisia de prega vocal e a disfonia por tensão muscular e acompanham a fonoterapia",
+      "k": [
+        [
+          "1.281",
+          "adultos avaliados"
+        ],
+        [
+          "12 anos",
+          "de dados clínicos"
+        ],
+        [
+          "87",
+          "reavaliados após fonoterapia"
+        ]
+      ],
+      "s30": "Em 1.281 adultos avaliados em 12 anos, a pressão limiar de fonação e a pressão subglótica foram menores na disfonia por tensão muscular primária do que nas lesões benignas e na cicatriz de prega vocal. A paralisia de prega vocal teve menor resistência laríngea e maior fluxo aéreo glótico. Em 87 pacientes tratados, a pressão limiar de fonação melhorou mais com fonoterapia mais longa.",
+      "q": "Medidas aerodinâmicas da voz ajudam a diferenciar doenças laríngeas e a quantificar a resposta à fonoterapia?",
+      "f": {
+        "pop": "1.281 adultos em avaliação vocal inicial; 87 reavaliados após fonoterapia.",
+        "des": "Coorte retrospectiva em banco de dados de ambulatórios de voz e deglutição, abrangendo 12 anos.",
+        "int": "Exposição: diagnóstico laríngeo (lesões benignas de pregas vocais, disfonia por tensão muscular primária, paralisia de prega vocal, distonia laríngea ou tremor vocal, presbifonia e cicatriz de prega vocal).",
+        "desf": "Pressão limiar de fonação, pressão subglótica, resistência laríngea e fluxo aéreo glótico.",
+        "lim": "Desenho retrospectivo; subgrupo tratado pequeno e sem grupo controle.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Disfonia por tensão muscular primária: menor pressão limiar de fonação e/ou pressão subglótica do que lesões benignas e cicatriz de prega vocal (p < 0,001).",
+        "Paralisia de prega vocal: menor resistência laríngea e maior fluxo aéreo glótico do que os demais diagnósticos (p < 0,001).",
+        "Após fonoterapia: maior melhora da pressão limiar de fonação e da pressão subglótica com tratamentos mais longos (p < 0,001)."
+      ],
+      "c": "Moderada para as diferenças entre diagnósticos; baixa para o efeito da duração da terapia.",
+      "p": "A avaliação aerodinâmica complementa objetivamente a videolaringoestroboscopia e a avaliação perceptivo-auditiva, sendo útil para documentar a evolução. Não substitui o exame laríngeo.",
+      "doi": "10.1044/2026_JSLHR-26-00440",
+      "pmid": "43050618"
+    },
+    {
+      "id": "rastreamento-disfagia-idosos",
+      "sec": "fonia",
+      "j": "International Journal of Language & Communication Disorders",
+      "pub": "2026-11",
+      "ev": "Ensaio clínico randomizado",
+      "tier": 1,
+      "muda": "disc",
+      "o": "Rastreamento de disfagia com suporte nutricional escalonado reduziu a pneumonia aspirativa de 18,3% para 6,7%.",
+      "t": "Rastreamento padronizado de disfagia associado a suporte nutricional escalonado reduziu a pneumonia aspirativa em idosos hospitalizados",
+      "k": [
+        [
+          "6,7% vs. 18,3%",
+          "pneumonia aspirativa"
+        ],
+        [
+          "78,3% vs. 52,5%",
+          "melhora da deglutição"
+        ],
+        [
+          "240",
+          "idosos"
+        ]
+      ],
+      "s30": "Em 240 idosos hospitalizados com disfagia, o rastreamento em três etapas (EAT-10, teste de deglutição de água e videofluoroscopia da deglutição) seguido de plano nutricional escalonado melhorou mais a deglutição do que o cuidado habitual (78,3% vs. 52,5%) e reduziu a pneumonia aspirativa (6,7% vs. 18,3%) em 4 semanas. Albumina, pré-albumina e SWAL-QOL também favoreceram a intervenção.",
+      "q": "Em idosos hospitalizados com disfagia, um protocolo de rastreamento padronizado com suporte nutricional escalonado melhora a deglutição, o estado nutricional e a incidência de pneumonia aspirativa?",
+      "f": {
+        "pop": "240 idosos hospitalizados com disfagia (120 por grupo), entre 2020 e 2023.",
+        "des": "Ensaio clínico randomizado, unicêntrico, com análise por intenção de tratar; avaliadores de desfecho cegados quando possível.",
+        "int": "EAT-10, teste de deglutição de água e videofluoroscopia da deglutição, seguidos de plano nutricional individualizado e escalonado, vs. cuidado habitual.",
+        "desf": "Taxa de melhora da deglutição em 4 semanas.",
+        "lim": "Centro único, sem cegamento de pacientes e equipe assistencial; intervenção com múltiplos componentes.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Melhora da deglutição: 78,3% vs. 52,5% (p < 0,01).",
+        "Pneumonia aspirativa: 6,7% vs. 18,3% (p < 0,01).",
+        "Albumina: 35,2 vs. 32,5 g/L; pré-albumina: 0,25 vs. 0,21 g/L.",
+        "SWAL-QOL total: 68,5 vs. 58,3."
+      ],
+      "c": "Moderada: ensaio de bom tamanho para o tema, porém unicêntrico e aberto.",
+      "p": "Reforça protocolos institucionais de rastreamento de disfagia em idosos hospitalizados, com atuação conjunta de fonoaudiologia e nutrição e videofluoroscopia quando indicada.",
+      "doi": "10.1111/1460-6984.70368",
+      "pmid": "43037013"
+    },
+    {
+      "id": "megestrol-radioterapia-cabeca-pescoco",
+      "sec": "cp",
+      "j": "Head & Neck",
+      "pub": "2026-11-18",
+      "ev": "Ensaio clínico randomizado multicêntrico, aberto",
+      "tier": 1,
+      "muda": "disc",
+      "o": "Megestrol evitou a perda de peso na radioterapia, mas o ganho foi de massa gorda.",
+      "t": "Acetato de megestrol preveniu a perda de peso na radioterapia de cabeça e pescoço, mas o ganho foi de massa gorda",
+      "k": [
+        [
+          "+2,07 vs. −1,74 kg",
+          "peso 6 semanas após a radioterapia"
+        ],
+        [
+          "Semelhante",
+          "qualidade de vida"
+        ],
+        [
+          "102",
+          "pacientes"
+        ]
+      ],
+      "s30": "Em ensaio multicêntrico aberto com 102 pacientes com carcinoma epidermoide de cabeça e pescoço (exceto nasofaringe), o acetato de megestrol associado ao cuidado padrão levou a ganho médio de 2,07 kg seis semanas após a radioterapia, contra perda de 1,74 kg no grupo controle (p < 0,01). O ganho correspondeu sobretudo a massa gorda, sem diferença de massa muscular nem de qualidade de vida.",
+      "q": "O acetato de megestrol previne a perda de peso durante a radioterapia para câncer de cabeça e pescoço?",
+      "f": {
+        "pop": "102 pacientes com carcinoma epidermoide de cabeça e pescoço, exceto nasofaringe, em radioterapia.",
+        "des": "Ensaio clínico randomizado, multicêntrico, aberto.",
+        "int": "Acetato de megestrol + cuidado padrão (aconselhamento nutricional, controle de sintomas e via alternativa de alimentação quando indicada) vs. cuidado padrão isolado.",
+        "desf": "Variação do peso corporal entre o início e 6 semanas após o término da radioterapia.",
+        "lim": "Desenho aberto; o resumo não relata eventos adversos, relevantes para progestágenos.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Peso 6 semanas após a radioterapia: +2,07 kg com megestrol vs. −1,74 kg no controle (p < 0,01).",
+        "Ganho predominante de massa gorda; massa muscular sem diferença.",
+        "Qualidade de vida semelhante entre os grupos."
+      ],
+      "c": "Moderada para o desfecho de peso; baixa para benefícios clinicamente relevantes ao paciente, que não foram demonstrados.",
+      "p": "Pode ser discutido com a oncologia como adjuvante em casos selecionados, sem substituir o suporte nutricional e fonoaudiológico. O ganho de massa gorda sem ganho de massa muscular limita o entusiasmo.",
+      "doi": "10.1002/hed.70558",
+      "pmid": "43053594"
+    },
+    {
+      "id": "agonistas-glp1-sobrevida-cabeca-pescoco",
+      "sec": "cp",
+      "j": "JAMA Otolaryngology–Head & Neck Surgery",
+      "pub": "2026-11-19",
+      "ev": "Coorte retrospectiva (TriNetX)",
+      "tier": 3,
+      "muda": "nao",
+      "o": "Agonistas de GLP-1 associaram-se a maior sobrevida no câncer de cabeça e pescoço (estudo retrospectivo).",
+      "t": "Uso de agonistas do receptor de GLP-1 associou-se a maior sobrevida no carcinoma epidermoide de cabeça e pescoço, em análise retrospectiva",
+      "k": [
+        [
+          "HR 0,51",
+          "mortalidade em 5 anos"
+        ],
+        [
+          "4.532",
+          "pacientes"
+        ],
+        [
+          "Retrospectivo",
+          "não demonstra causalidade"
+        ]
+      ],
+      "s30": "Em 4.532 pacientes com carcinoma epidermoide de cabeça e pescoço, os usuários de agonistas do receptor de GLP-1 apresentaram menor risco de morte em 1, 3 e 5 anos (HR ajustada em 5 anos de 0,51; IC 95%: 0,46 a 0,57), em cavidade oral, orofaringe e laringe. A associação foi mais forte com o uso concomitante de metformina. Por ser retrospectivo, o estudo não demonstra causalidade.",
+      "q": "Pacientes com carcinoma epidermoide de cabeça e pescoço em uso de agonistas do receptor de GLP-1 têm maior sobrevida?",
+      "f": {
+        "pop": "4.532 adultos com carcinoma epidermoide de cabeça e pescoço confirmado histologicamente.",
+        "des": "Coorte retrospectiva em rede global de prontuários eletrônicos (TriNetX), com dados de 1990 a 2025.",
+        "int": "Exposição: uso de agonistas do receptor de GLP-1, isolados ou associados à metformina.",
+        "desf": "Sobrevida global, geral e por sublocalização.",
+        "lim": "Viés do usuário saudável e confundimento residual por acesso aos cuidados e perfil metabólico; a magnitude do efeito exige cautela.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Todas as sublocalizações: HR ajustada de 0,42 (1 ano), 0,48 (3 anos) e 0,51 (5 anos).",
+        "Em 5 anos, por sublocalização: cavidade oral 0,60; orofaringe 0,51; laringe 0,49.",
+        "Agonistas de GLP-1 com metformina: HR ajustada de 0,29 (1 ano), 0,36 (3 anos) e 0,39 (5 anos)."
+      ],
+      "c": "Baixa: associação observacional; os próprios autores recomendam estudos prospectivos e intervencionais.",
+      "p": "Não justifica a prescrição de agonistas de GLP-1 com finalidade oncológica. Trata-se de hipótese a ser testada em ensaios clínicos.",
+      "doi": "10.1001/jamaoto.2026.3648",
+      "pmid": "43056129"
+    },
+    {
+      "id": "dispositivos-energia-tireoidectomia",
+      "sec": "cp",
+      "j": "Head & Neck",
+      "pub": "2026-10-27",
+      "ev": "Metanálise em rede de ensaios clínicos randomizados",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Bisturi harmônico teve o perfil mais favorável entre os dispositivos de energia na tireoidectomia.",
+      "t": "Bisturi harmônico apresentou o perfil mais favorável entre os dispositivos de energia na tireoidectomia",
+      "k": [
+        [
+          "OR 0,63",
+          "paralisia transitória do nervo laríngeo recorrente"
+        ],
+        [
+          "OR 0,61",
+          "hipocalcemia transitória"
+        ],
+        [
+          "OR 0,56",
+          "sangramento pós-operatório"
+        ]
+      ],
+      "s30": "Em comparação à hemostasia convencional, o bisturi harmônico reduziu o tempo cirúrgico, o sangramento intraoperatório, o volume de drenagem, o tempo de internação, a hipocalcemia transitória (OR 0,61), a paralisia transitória do nervo laríngeo recorrente (OR 0,63) e o sangramento pós-operatório (OR 0,56). O LigaSure melhorou a eficiência operatória, com benefícios menos consistentes em recuperação e segurança. Os autores ressaltam que isso não comprova superioridade global.",
+      "q": "Entre bisturi harmônico, LigaSure, Thunderbeat e hemostasia convencional, qual técnica oferece melhores resultados na tireoidectomia?",
+      "f": {
+        "pop": "Pacientes submetidos a tireoidectomia em ensaios clínicos randomizados; número de estudos no artigo completo.",
+        "des": "Metanálise em rede frequentista, por desfecho, de ensaios clínicos randomizados.",
+        "int": "Bisturi harmônico (Harmonic), LigaSure, Thunderbeat e outros dispositivos vs. hemostasia convencional.",
+        "desf": "Tempo cirúrgico, sangramento, drenagem, tempo de internação, hipocalcemia, paralisia do nervo laríngeo recorrente e sangramento pós-operatório.",
+        "lim": "Resultados expressos em medidas relativas (SMD e OR), sem benefício absoluto informado no resumo.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Bisturi harmônico vs. convencional: tempo cirúrgico (SMD −1,88), sangramento (SMD −2,29), volume de drenagem (SMD −1,77) e tempo de internação (SMD −0,74).",
+        "Hipocalcemia transitória: OR 0,61; paralisia transitória do nervo laríngeo recorrente: OR 0,63; sangramento pós-operatório: OR 0,56.",
+        "O bisturi harmônico ocupou a primeira posição na maioria dos desfechos; o LigaSure destacou-se em eficiência operatória."
+      ],
+      "c": "Moderada para eficiência operatória; menor para desfechos raros, como paralisia e sangramento.",
+      "p": "Respalda o uso de dispositivos de energia, em especial do bisturi harmônico, quando disponíveis. A escolha deve considerar o benefício absoluto, o custo e a experiência do cirurgião.",
+      "doi": "10.1002/hed.70524",
+      "pmid": "42947529"
+    },
+    {
+      "id": "crescimento-apos-tonsilectomia",
+      "sec": "ped",
+      "j": "The Laryngoscope",
+      "pub": "2026-11-11",
+      "ev": "Coorte retrospectiva",
+      "tier": 3,
+      "muda": "nao",
+      "o": "Após a tonsilectomia, crianças com IMC mais baixo ganham mais peso só no primeiro ano.",
+      "t": "Após a tonsilectomia, crianças com menor IMC apresentam maior ganho no primeiro ano; depois, as trajetórias se igualam",
+      "k": [
+        [
+          "β −0,206",
+          "ganho de IMC por unidade basal"
+        ],
+        [
+          "p = 0,817",
+          "trajetória do 1º ao 5º ano"
+        ],
+        [
+          "117",
+          "crianças"
+        ]
+      ],
+      "s30": "Em 117 crianças de 5 a 9 anos, quanto menor o escore z do IMC antes da tonsilectomia, maior o ganho no primeiro ano; nas crianças com IMC mais alto, houve pouca mudança ou discreta redução. Do 1º ao 5º ano, o formato das trajetórias não diferiu conforme o IMC inicial. A estatura variou pouco.",
+      "q": "Como evolui o crescimento após a tonsilectomia, e essa evolução depende do estado nutricional pré-operatório?",
+      "f": {
+        "pop": "117 crianças de 5 a 9 anos submetidas a tonsilectomia entre 2008 e 2020.",
+        "des": "Coorte retrospectiva com modelos lineares de efeitos mistos, ajustados para idade, sexo e tamanho das tonsilas.",
+        "int": "Exposição: escore z do IMC pré-operatório.",
+        "desf": "Escores z de IMC, peso e estatura até o 5º ano pós-operatório.",
+        "lim": "Desenho retrospectivo e ausência de grupo não operado (nível de evidência 4).",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Para cada unidade a mais no escore z basal, o ganho até o 1º ano foi 0,206 menor (β −0,206; IC 95%: −0,319 a −0,094), chegando a zero em torno de +1,0.",
+        "Do 1º ao 5º ano, sem interação significativa (p = 0,817).",
+        "Peso com padrão semelhante; estatura com menor variação."
+      ],
+      "c": "Baixa: estudo pequeno, retrospectivo e sem grupo controle.",
+      "p": "Útil no aconselhamento aos pais: o ganho de peso pós-operatório concentra-se nas crianças com menor IMC e no primeiro ano. Não altera a indicação cirúrgica.",
+      "doi": "10.1002/lary.71052",
+      "pmid": "43013258"
+    },
+    {
+      "id": "consenso-crupe-recorrente",
+      "sec": "ped",
+      "j": "The Laryngoscope",
+      "pub": "2026-10-30",
+      "ev": "Consenso Delphi internacional",
+      "tier": 4,
+      "muda": "disc",
+      "o": "Consenso sobre crupe recorrente: endoscopia nos casos atípicos e sem exames de imagem de rotina.",
+      "t": "Primeiro consenso internacional sobre crupe recorrente prioriza laringoscopia direta e broncoscopia nos casos atípicos e desaconselha exames de imagem de rotina",
+      "k": [
+        [
+          "28",
+          "estudos revisados"
+        ],
+        [
+          "2",
+          "rodadas de Delphi"
+        ],
+        [
+          "Sem consenso",
+          "corticosteroide inalatório empírico"
+        ]
+      ],
+      "s30": "Em consenso Delphi internacional e multidisciplinar, apoiado em revisão de 28 estudos, houve consenso forte para priorizar laringoscopia direta e broncoscopia nas apresentações atípicas, com calibração da subglote e exclusão de fenda laríngea, e para restringir a investigação alérgica aos casos com suspeita de atopia. Não houve consenso sobre corticosteroide inalatório ou terapia antirrefluxo empíricos.",
+      "q": "Como investigar e tratar a criança com crupe recorrente?",
+      "f": {
+        "pop": "Painel internacional de otorrinolaringologistas e especialistas em doenças respiratórias; revisão de 28 estudos.",
+        "des": "Revisão sistemática (PRISMA) seguida de consenso Delphi modificado em duas rodadas, com escala Likert de 9 pontos.",
+        "int": "Não se aplica.",
+        "desf": "Consenso forte: média ≥ 8,00 sem valores discrepantes. Consenso: média ≥ 7,00 com no máximo um valor discrepante.",
+        "lim": "Estudos de base com risco de viés moderado a alto; recomendações fundamentadas em opinião de especialistas.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Consenso forte: laringoscopia direta e broncoscopia nas apresentações atípicas, com calibração da subglote e exclusão de fenda laríngea.",
+        "Consenso forte: investigação alérgica apenas na suspeita clínica de atopia.",
+        "Consenso: manejo compartilhado entre otorrinolaringologia e pneumologia, sem exames de imagem de rotina e com investigação avançada de refluxo apenas nos casos refratários.",
+        "Sem consenso: corticosteroide inalatório ou terapia antirrefluxo empíricos.",
+        "Proposta de algoritmo de manejo estratificado por risco."
+      ],
+      "c": "Opinião de especialistas estruturada: útil para padronizar condutas, mas não substitui dados prospectivos.",
+      "p": "Bom roteiro para o ambulatório: endoscopia direcionada aos casos atípicos, menos exames de imagem e menos tratamento empírico sem critério.",
+      "doi": "10.1002/lary.71022",
+      "pmid": "42963314"
+    },
+    {
+      "id": "perda-auditiva-leve-unilateral-idade-escolar",
+      "sec": "ped",
+      "j": "Ear and Hearing",
+      "pub": "2026-11-12",
+      "ev": "Coorte multicêntrica",
+      "tier": 2,
+      "muda": "disc",
+      "o": "Perda auditiva leve ou unilateral: a defasagem funcional persiste na idade escolar.",
+      "t": "Mesmo com diagnóstico precoce, crianças com perda auditiva leve bilateral ou unilateral ficam aquém dos pares na idade escolar",
+      "k": [
+        [
+          "p < 0,001",
+          "pior desempenho auditivo funcional"
+        ],
+        [
+          "85,1%",
+          "adaptadas com AASI"
+        ],
+        [
+          "7,6 e 10,3 anos",
+          "idades na avaliação"
+        ]
+      ],
+      "s30": "No seguimento de 80 crianças (47 com perda auditiva leve bilateral ou unilateral identificada por volta dos 4 a 5 meses e 33 com audição normal), o grupo com perda auditiva teve pior desempenho auditivo funcional aos 7,6 e aos 10,3 anos (p < 0,001). Maior tempo de uso do AASI associou-se a melhor vocabulário receptivo. Os resultados não mudaram entre as duas avaliações.",
+      "q": "Como estão, na idade escolar, as crianças com perda auditiva leve bilateral ou unilateral identificadas pela triagem auditiva neonatal?",
+      "f": {
+        "pop": "80 crianças: 27 com perda auditiva unilateral, 20 com perda auditiva leve bilateral e 33 com audição normal.",
+        "des": "Seguimento multicêntrico de coorte da pré-escola, com avaliações aos 7,6 e aos 10,3 anos.",
+        "int": "Exposição: lateralidade, grau da perda, idade de adaptação e uso de AASI (85,1% adaptados; mediana de 15,3 meses na adaptação).",
+        "desf": "Desempenho auditivo funcional e vocabulário receptivo.",
+        "lim": "Amostra pequena; uso de amplificação não randomizado.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Desempenho auditivo funcional inferior ao dos pares com audição normal nas duas avaliações (p < 0,001); a perda unilateral tendeu a resultados piores que a leve bilateral.",
+        "Vocabulário receptivo sem diferença entre os três grupos (p = 0,30), mas inferior na perda leve bilateral em relação à unilateral após ajuste (p = 0,007).",
+        "Maior tempo de uso do AASI associou-se a melhor vocabulário nos dois tipos de perda.",
+        "Sem mudança entre as avaliações precoce e tardia."
+      ],
+      "c": "Moderada para a defasagem funcional; baixa para o efeito da amplificação, que é associativo.",
+      "p": "Perda auditiva leve ou unilateral não deve ser subestimada: justifica acompanhamento ao longo da vida escolar, estímulo ao uso consistente do AASI e articulação com a fonoaudiologia e a escola.",
+      "doi": "10.1097/AUD.0000000000001911",
+      "pmid": "43018462"
+    },
+    {
+      "id": "orforglipron-apneia-obstrutiva",
+      "sec": "sono",
+      "j": "JAMA",
+      "pub": "2026-11-09",
+      "ev": "Dois ensaios clínicos randomizados de fase 3",
+      "tier": 1,
+      "muda": "disc",
+      "o": "Orforglipron oral reduziu o IAH em 12 a 13 eventos/h a mais que placebo.",
+      "t": "Orforglipron oral reduz o IAH em 12 a 13 eventos/h a mais que o placebo na AOS moderada a grave associada à obesidade",
+      "k": [
+        [
+          "−13,2",
+          "IAH vs. placebo, sem PAP"
+        ],
+        [
+          "−12,0",
+          "IAH vs. placebo, com PAP"
+        ],
+        [
+          "68% e 71%",
+          "eventos adversos gastrointestinais (vs. cerca de 37%)"
+        ]
+      ],
+      "s30": "Em dois ensaios de fase 3 com 52 semanas (363 e 349 adultos com IMC ≥ 27, sem e com pressão positiva), o agonista oral do receptor de GLP-1 orforglipron reduziu o IAH em 17,8 e 17,3 eventos/h, contra 4,5 e 5,3 com placebo. Seis de sete desfechos secundários principais favoreceram o fármaco. Eventos adversos gastrointestinais: 68,0% e 70,6%, contra cerca de 37% com placebo.",
+      "q": "Em adultos com AOS moderada a grave e sobrepeso ou obesidade, o orforglipron oral diário reduz o índice de apneia e hipopneia em comparação com placebo?",
+      "f": {
+        "pop": "Adultos com AOS moderada a grave e IMC ≥ 27. Ensaio 1 sem terapia com pressão positiva nas vias aéreas (n = 363; IAH basal médio de 50,7) e ensaio 2 em uso de PAP (n = 349; IAH basal médio de 57,6).",
+        "des": "Dois ensaios clínicos randomizados de fase 3, duplo-cegos, controlados por placebo, com 52 semanas, em 66 centros de 9 países, incluindo o Brasil.",
+        "int": "Orforglipron 1 vez ao dia na dose máxima tolerada (equivalente a 9; 14,5 ou 17,2 mg) vs. placebo, na proporção 1:1.",
+        "desf": "Variação do IAH entre o início e a semana 52.",
+        "lim": "População com obesidade importante (IMC médio de 37 a 39); efeito não avaliado em pacientes com menor IMC.",
+        "coi": "Ensaios patrocinados pela Eli Lilly; autores relatam honorários do patrocinador."
+      },
+      "r": [
+        "Ensaio 1 (sem PAP): IAH −17,8 vs. −4,5 eventos/h; diferença de −13,2 (IC 95%: −17,7 a −8,7).",
+        "Ensaio 2 (com PAP): IAH −17,3 vs. −5,3 eventos/h; diferença de −12,0 (IC 95%: −17,1 a −6,9).",
+        "Seis de sete desfechos secundários principais favoreceram o orforglipron, incluindo carga hipóxica, comprometimento relacionado ao sono e proteína C-reativa ultrassensível.",
+        "Eventos adversos gastrointestinais: 68,0% vs. 37,4% (ensaio 1) e 70,6% vs. 36,6% (ensaio 2)."
+      ],
+      "c": "Alta para o desfecho primário: dois ensaios grandes, cegos e consistentes. Como o IAH basal médio era de 50,7 e 57,6 eventos/h, a redução média de cerca de 17 eventos/h sugere que muitos pacientes permanecem com AOS residual relevante.",
+      "p": "Reforça o controle do peso como alvo terapêutico na AOS associada à obesidade, agora com opção oral. Não substitui o CPAP ou a cirurgia quando indicados; o uso para AOS no Brasil depende de aprovação regulatória e disponibilidade.",
+      "doi": "10.1001/jama.2026.24080",
+      "pmid": "43002161"
+    },
+    {
+      "id": "mortalidade-cardiovascular-aos",
+      "sec": "sono",
+      "j": "Sleep",
+      "pub": "2026-10-28",
+      "ev": "Coorte retrospectiva",
+      "tier": 3,
+      "muda": "nao",
+      "o": "Na AOS, a mortalidade cardiovascular acompanhou os fatores de risco clássicos, não a dessaturação noturna.",
+      "t": "Na AOS, a mortalidade cardiovascular em até 20 anos acompanhou os fatores de risco clássicos mais do que a dessaturação noturna",
+      "k": [
+        [
+          "335",
+          "óbitos cardiovasculares"
+        ],
+        [
+          "HR 2,16",
+          "fibrilação atrial"
+        ],
+        [
+          "HR 0,72",
+          "boa resposta ao CPAP (IAH ≥ 15)"
+        ]
+      ],
+      "s30": "Em 4.368 adultos encaminhados para polissonografia, com mediana de seguimento de 8,6 anos, ocorreram 335 óbitos cardiovasculares. Idade, sexo masculino, tabagismo ativo, hipertensão arterial, fibrilação atrial, infarto prévio e diabetes foram preditores independentes; a dessaturação noturna perdeu significância após ajuste. Com IAH ≥ 15, boa resposta ao CPAP associou-se a menor mortalidade cardiovascular (HR 0,72).",
+      "q": "Na AOS, o que pesa mais na mortalidade cardiovascular: os parâmetros polissonográficos ou os fatores de risco cardiometabólicos clássicos?",
+      "f": {
+        "pop": "4.368 adultos consecutivos encaminhados para polissonografia em centro terciário.",
+        "des": "Coorte retrospectiva com até 20 anos de seguimento, vinculada a registro nacional de óbitos.",
+        "int": "Exposições: parâmetros polissonográficos, comorbidades e resposta ao CPAP.",
+        "desf": "Mortalidade cardiovascular.",
+        "lim": "Centro único e desenho retrospectivo; a resposta ao CPAP não foi alocada aleatoriamente.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "335 óbitos cardiovasculares; principais causas: insuficiência cardíaca (30,4%), cardiopatia isquêmica crônica (14,0%) e infarto agudo do miocárdio (11,6%).",
+        "Preditores (HR): idade 1,08 por ano, sexo masculino 1,68, tabagismo ativo 1,68, hipertensão arterial 1,73, fibrilação atrial 2,16, infarto prévio 1,71 e diabetes 1,37.",
+        "Dessaturação noturna sem significância após ajuste multivariado.",
+        "IAH ≥ 15: boa resposta ao CPAP com HR de 0,72 (IC 95%: 0,55 a 0,96).",
+        "Seis fenótipos com mortalidade cardiovascular entre 2,9% e 14,4%."
+      ],
+      "c": "Moderada para os fatores de risco; baixa para o efeito do CPAP, sujeito a viés de adesão.",
+      "p": "No paciente com AOS, vale reforçar o controle da pressão arterial, das arritmias, do diabetes e do tabagismo, além do tratamento da apneia.",
+      "doi": "10.1093/sleep/zsag284",
+      "pmid": "42949055"
+    },
+    {
+      "id": "edema-equimose-rinoplastia",
+      "sec": "face",
+      "j": "Aesthetic Surgery Journal",
+      "pub": "2026-11-11",
+      "ev": "Metanálise em rede de ensaios clínicos randomizados",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Rinoplastia: corticosteroide reduz edema e equimose; ácido tranexâmico, apenas a equimose precoce.",
+      "t": "Corticosteroide perioperatório é a medida mais consistente contra edema e equimose após rinoplastia; ácido tranexâmico reduz a equimose precoce",
+      "k": [
+        [
+          "36",
+          "ensaios clínicos randomizados"
+        ],
+        [
+          "SMD −0,80",
+          "equimose precoce com ácido tranexâmico"
+        ],
+        [
+          "Baixa",
+          "certeza da associação"
+        ]
+      ],
+      "s30": "Metanálise em rede de 36 ensaios clínicos randomizados: os corticosteroides reduziram o edema e a equimose em diversos momentos, com o efeito mais robusto. O ácido tranexâmico reduziu a equimose precoce (SMD −0,80), com efeito inconsistente sobre o edema. Suplementos naturais, resfriamento local e heparinoides não mostraram benefício consistente. A associação de corticosteroide e ácido tranexâmico ficou no topo do ranking, mas com evidência indireta de baixa certeza.",
+      "q": "Quais intervenções perioperatórias reduzem o edema e a equimose após rinoplastia?",
+      "f": {
+        "pop": "Pacientes submetidos a rinoplastia em 36 ensaios clínicos randomizados.",
+        "des": "Revisão sistemática com metanálise em rede (PRISMA-NMA); busca até dezembro de 2025; certeza da evidência pelo CINeMA.",
+        "int": "Corticosteroides, ácido tranexâmico, suplementos naturais, resfriamento local, heparinoides e associações.",
+        "desf": "Edema e equimose pós-operatórios.",
+        "lim": "Associações estimadas sobretudo por comparações indiretas; certeza da evidência de baixa a moderada.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Corticosteroides: redução consistente de edema e equimose, com o efeito mais robusto e estável.",
+        "Ácido tranexâmico: equimose precoce com SMD de −0,80 (IC 95%: −1,39 a −0,21); efeito inconsistente sobre o edema.",
+        "Suplementos naturais, resfriamento local e heparinoides: sem benefício consistente.",
+        "Corticosteroide associado ao ácido tranexâmico: maior probabilidade de eficácia no ranking, com certeza baixa a muito baixa."
+      ],
+      "c": "Moderada para o corticosteroide; baixa para a associação.",
+      "p": "O corticosteroide perioperatório tem o melhor respaldo; o ácido tranexâmico é complemento razoável para a equimose. Suplementos e resfriamento local não mostraram benefício consistente.",
+      "doi": "10.1093/asj/sjag252",
+      "pmid": "43017812"
+    },
+    {
+      "id": "antibioticoprofilaxia-plastica-facial",
+      "sec": "face",
+      "j": "Facial Plastic Surgery",
+      "pub": "2026-11-20",
+      "ev": "Revisão sistemática com metanálise",
+      "tier": 0,
+      "muda": "sim",
+      "o": "Cirurgia plástica facial: antibioticoprofilaxia em dose única basta; prolongar não reduziu infecção.",
+      "t": "Antibioticoprofilaxia em dose única é suficiente na cirurgia plástica facial; esquemas prolongados não reduziram a infecção",
+      "k": [
+        [
+          "OR 0,47",
+          "infecção com dose única vs. nenhuma profilaxia"
+        ],
+        [
+          "OR 0,92",
+          "esquema prolongado vs. dose única"
+        ],
+        [
+          "243.454",
+          "pacientes"
+        ]
+      ],
+      "s30": "Metanálise de 41 estudos (243.454 pacientes): a dose única perioperatória reduziu a infecção de sítio cirúrgico em relação à ausência de antibiótico (OR 0,47; IC 95%: 0,25 a 0,86). Esquemas prolongados não acrescentaram benefício em relação à dose única (OR 0,92; IC 95%: 0,63 a 1,34; I² = 0%), e o efeito não variou conforme o tipo de procedimento.",
+      "q": "Na cirurgia plástica facial, a antibioticoprofilaxia reduz a infecção de sítio cirúrgico? Esquemas prolongados superam a dose única?",
+      "f": {
+        "pop": "243.454 pacientes em 41 estudos de procedimentos de cirurgia plástica facial.",
+        "des": "Revisão sistemática com metanálise registrada no PROSPERO (PRISMA 2020), incluindo estudos randomizados e não randomizados.",
+        "int": "Dose única perioperatória, qualquer profilaxia ou esquema prolongado vs. ausência de antibiótico ou dose única.",
+        "desf": "Infecção de sítio cirúrgico.",
+        "lim": "Inclusão de estudos randomizados e observacionais; o resumo não informa a certeza da evidência (GRADE).",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Dose única vs. ausência de antibiótico: OR 0,47 (IC 95%: 0,25 a 0,86).",
+        "Qualquer profilaxia vs. nenhuma: OR 0,55 (IC 95%: 0,33 a 0,93).",
+        "Esquema prolongado vs. dose única: OR 0,92 (IC 95%: 0,63 a 1,34); I² = 0%.",
+        "Sem diferença de efeito entre os tipos de procedimento."
+      ],
+      "c": "Moderada: grande número de pacientes e resultado homogêneo para o esquema prolongado, mas com inclusão de estudos observacionais.",
+      "p": "Respalda a dose única perioperatória como padrão e o abandono da antibioticoterapia prolongada de rotina nos procedimentos de cirurgia plástica facial, salvo indicação específica.",
+      "doi": "10.1055/a-3010-5633",
+      "pmid": "43063986"
+    },
+    {
+      "id": "cartilagem-costal-autologa-homologa-rinoplastia",
+      "sec": "face",
+      "j": "Facial Plastic Surgery & Aesthetic Medicine",
+      "pub": "2026-11-15",
+      "ev": "Coorte retrospectiva",
+      "tier": 3,
+      "muda": "disc",
+      "o": "Rinoplastia com cartilagem costal: enxerto autólogo resultou em menos obstrução nasal que o homólogo.",
+      "t": "Na rinoplastia com cartilagem costal, o enxerto autólogo resultou em menos obstrução nasal do que o homólogo, com resultado estético semelhante",
+      "k": [
+        [
+          "−14,0",
+          "escore de obstrução (SCHNOS) com enxerto autólogo"
+        ],
+        [
+          "15,2% vs. 24,0%",
+          "revisões cirúrgicas"
+        ],
+        [
+          "129",
+          "pacientes"
+        ]
+      ],
+      "s30": "Em 129 adultos (33 com cartilagem costal autóloga e 96 com cartilagem costal homóloga, de cadáver), ambos os grupos superaram a diferença mínima clinicamente importante em obstrução nasal e estética. O grupo autólogo apresentou escores de obstrução menores ao longo do seguimento (diferença de −14,0 no SCHNOS), com estética semelhante. Revisões cirúrgicas: 15,2% vs. 24,0%, diferença não significativa.",
+      "q": "Na rinoplastia com enxerto de cartilagem costal, a origem autóloga ou homóloga altera os resultados relatados pelo paciente?",
+      "f": {
+        "pop": "129 adultos submetidos a rinoplastia com cartilagem costal (33 autóloga e 96 homóloga), entre 2018 e 2025.",
+        "des": "Coorte retrospectiva com modelos de efeitos mistos ajustados.",
+        "int": "Cartilagem costal autóloga vs. homóloga, utilizada sobretudo como enxerto expansor (spreader graft) e enxerto septal.",
+        "desf": "Escores de obstrução e de estética do SCHNOS ao longo do tempo.",
+        "lim": "Desenho retrospectivo, grupos de tamanhos desiguais e possível viés na escolha do enxerto.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Obstrução nasal: diferença média de −14,02 a favor do enxerto autólogo (IC 95%: −24,19 a −3,85).",
+        "Estética: diferença de −7,05 (IC 95%: −16,33 a 2,22), sem significância.",
+        "Revisões cirúrgicas: 15,2% com enxerto autólogo vs. 24,0% com homólogo; diferença de −8,8% (IC 95%: −21,5% a 8,6%).",
+        "Ambos os grupos superaram a diferença mínima clinicamente importante em todos os intervalos."
+      ],
+      "c": "Baixa: estudo retrospectivo, com escolha não aleatória do enxerto.",
+      "p": "Útil no aconselhamento: as duas origens funcionam; o enxerto autólogo pode proporcionar melhor resultado respiratório, ao custo da morbidade da área doadora.",
+      "doi": "10.1177/26893614261499033",
+      "pmid": "43035971"
+    }
+  ]
+}

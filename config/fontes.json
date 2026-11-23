@@ -1,0 +1,29 @@
+{
+  "comentario": "Revistas acompanhadas toda semana. 'especialidade' entra inteira; 'gerais' só quando o artigo trata de temas de otorrino (lista 'termos').",
+  "especialidade": [
+    "Laryngoscope", "JAMA Otolaryngol Head Neck Surg", "Otolaryngol Head Neck Surg", "Laryngoscope Investig Otolaryngol",
+    "OTO Open", "Rhinology", "Int Forum Allergy Rhinol", "Am J Rhinol Allergy", "Otol Neurotol", "Ear Hear",
+    "Audiol Neurootol", "J Vestib Res", "Int J Audiol", "Head Neck", "Oral Oncol", "Thyroid",
+    "Int J Pediatr Otorhinolaryngol", "J Voice", "Dysphagia", "J Speech Lang Hear Res", "Folia Phoniatr Logop",
+    "Facial Plast Surg Aesthet Med", "Facial Plast Surg", "Eur Arch Otorhinolaryngol", "Clin Otolaryngol",
+    "J Laryngol Otol", "Acta Otolaryngol", "Auris Nasus Larynx", "Braz J Otorhinolaryngol", "Otolaryngol Clin North Am",
+    "Sleep", "J Clin Sleep Med", "Sleep Med"
+  ],
+  "gerais": [
+    "N Engl J Med", "Lancet", "JAMA", "BMJ", "JAMA Netw Open", "Nat Med", "Ann Intern Med", "JAMA Intern Med",
+    "Lancet Oncol", "J Clin Oncol", "JAMA Oncol", "JAMA Pediatr", "Pediatrics", "Lancet Child Adolesc Health",
+    "Am J Respir Crit Care Med", "Chest", "Lancet Respir Med", "J Allergy Clin Immunol", "J Allergy Clin Immunol Pract",
+    "Cochrane Database Syst Rev", "Plast Reconstr Surg", "Aesthet Surg J", "Aesthetic Plast Surg"
+  ],
+  "termos": [
+    "otolaryngolog*", "otorhinolaryngolog*", "hearing loss", "tinnitus", "cochlear", "vestibular", "vertigo", "dizziness",
+    "otitis", "sinusitis", "rhinosinusitis", "nasal polyps", "rhinitis", "olfactory", "tonsillectomy", "adenoidectomy",
+    "laryn*", "vocal fold", "dysphonia", "dysphagia", "obstructive sleep apnea", "head and neck cancer",
+    "head and neck neoplasms", "oropharyngeal", "thyroidectomy", "salivary", "rhinoplasty", "blepharoplasty",
+    "facial paralysis", "facial palsy", "facelift", "tracheostomy", "subglottic"
+  ],
+  "excluir_tipos": [
+    "Case Reports", "Comment", "Editorial", "Letter", "Published Erratum", "Retraction of Publication",
+    "Retracted Publication", "News", "Biography", "Portrait", "Video-Audio Media"
+  ]
+}

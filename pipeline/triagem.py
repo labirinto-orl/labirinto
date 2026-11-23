@@ -1,0 +1,54 @@
+"""Triagem: duas avaliações independentes (editor clínico e metodologista) e seleção da edição."""
+from __future__ import annotations
+
+from . import claude, prompts
+from .util import log
+
+LOTE = 20
+
+
+def avaliar(candidatos: list[dict], areas: list[dict], modelo: str) -> dict[str, dict]:
+    esquema = prompts.esquema_triagem(areas)
+    notas: dict[str, dict] = {}
+    for perfil, ordem in (("A", candidatos), ("B", list(reversed(candidatos)))):
+        for i in range(0, len(ordem), LOTE):
+            lote = ordem[i:i + LOTE]
+            resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(lote, areas), esquema, max_tokens=3000)
+            for av in resp["avaliacoes"]:
+                notas.setdefault(av["pmid"], {})[perfil] = av
+        log(f"Triagem {perfil}: {sum(1 for n in notas.values() if perfil in n)} avaliados")
+    return notas
+
+
+def consolidar(candidatos: list[dict], notas: dict[str, dict]) -> list[dict]:
+    """Junta as duas notas. Descarta o que qualquer avaliador pôs fora do escopo ou o que ficou sem as duas notas."""
+    saida = []
+    for r in candidatos:
+        n = notas.get(r["pmid"], {})
+        if "A" not in n or "B" not in n:
+            continue
+        a, b = n["A"], n["B"]
+        if "fora" in (a["area"], b["area"]):
+            continue
+        area = a["area"] if a["area"] == b["area"] else (a["area"] if a["nota"] >= b["nota"] else b["area"])
+        saida.append({**r, "area": area, "desenho": b["desenho"], "nota": round((a["nota"] + b["nota"]) / 2, 1),
+                      "motivo": a["motivo"], "notas": [a["nota"], b["nota"]]})
+    return sorted(saida, key=lambda x: -x["nota"])
+
+
+def selecionar(avaliados: list[dict], selecao: dict, folga: int = 6) -> list[dict]:
+    """Os melhores acima da nota mínima, respeitando o teto por área. Traz alguns extras de reserva
+    para substituir matérias que falharem na validação."""
+    por_area: dict[str, int] = {}
+    escolhidos = []
+    limite = selecao["max_itens"] + folga
+    for r in avaliados:
+        if r["nota"] < selecao["nota_minima"]:
+            break
+        if por_area.get(r["area"], 0) >= selecao["max_por_area"]:
+            continue
+        escolhidos.append(r)
+        por_area[r["area"]] = por_area.get(r["area"], 0) + 1
+        if len(escolhidos) >= limite:
+            break
+    return escolhidos

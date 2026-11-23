@@ -1,0 +1,11 @@
+[
+  {"id": "oto",     "n": "Otologia e audiologia",      "s": "Otologia",          "curto": "Oto",   "descricao": "orelha média e interna, perda auditiva, implantes cocleares, zumbido, otosclerose, ototoxicidade, audiologia"},
+  {"id": "neuro",   "n": "Otoneurologia",              "s": "Otoneuro",          "curto": "Neuro", "descricao": "vertigem, tontura, VPPB, doença de Ménière, migrânea vestibular, neurite vestibular, reabilitação vestibular, testes vestibulares, schwannoma vestibular (aspectos vestibulares)"},
+  {"id": "rino",    "n": "Rinologia",                  "s": "Rinologia",         "curto": "Rino",  "descricao": "rinossinusite, pólipos nasais, imunobiológicos, obstrução nasal, septo e conchas, olfato, epistaxe, base de crânio endoscópica"},
+  {"id": "laringo", "n": "Laringologia",               "s": "Laringologia",      "curto": "Lar",   "descricao": "doenças da laringe e da traqueia, refluxo laringofaríngeo, paralisia de prega vocal, estenose laringotraqueal, papilomatose, cirurgia laríngea"},
+  {"id": "fonia",   "n": "Foniatria",                  "s": "Foniatria",         "curto": "Fonia", "descricao": "voz e fonoterapia, disfagia orofaríngea, deglutição, fala e linguagem, fluência, avaliação vocal instrumental"},
+  {"id": "cp",      "n": "Cabeça e pescoço",           "s": "Cabeça e pescoço",  "curto": "CP",    "descricao": "câncer de cabeça e pescoço, tireoide e paratireoide, glândulas salivares, reconstrução, radioterapia e terapia sistêmica"},
+  {"id": "ped",     "n": "Otorrinopediatria",          "s": "Otorrinopediatria", "curto": "Ped",   "descricao": "tonsilectomia e adenoidectomia, otite média na criança, via aérea pediátrica, perda auditiva infantil, triagem auditiva neonatal"},
+  {"id": "sono",    "n": "Medicina do sono",           "s": "Sono",              "curto": "Sono",  "descricao": "apneia obstrutiva do sono, ronco, CPAP, cirurgia do sono, estimulação do hipoglosso, tratamento farmacológico da AOS"},
+  {"id": "face",    "n": "Cirurgia plástica da face",  "s": "Plástica facial",   "curto": "Face",  "descricao": "rinoplastia, blefaroplastia, ritidoplastia, otoplastia, paralisia facial e reanimação, reconstrução facial, procedimentos estéticos faciais"}
+]

@@ -1,0 +1,51 @@
+name: 1. Preparar edição (domingo)
+
+on:
+  schedule:
+    - cron: "17 22 * * 0"   # domingo, 19:17 em Brasília (22:17 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: edicao
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Buscar, selecionar e escrever as matérias
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENEVIDENCE_API_KEY: ${{ secrets.OPENEVIDENCE_API_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+        run: |
+          python -m pipeline.preparar
+          python -m pipeline.checar
+          cat tmp/saida.env >> "$GITHUB_ENV"
+
+      - name: Abrir a prévia para o editor (pull request)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Labirinto (automático)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "edicao/$EDICAO_ID"
+          git add data/edicoes
+          git commit -m "Edição nº $EDICAO_NUM ($EDICAO_ID)"
+          git push --force origin "edicao/$EDICAO_ID"
+          gh label create edicao --color cc2f2a --description "Edição semanal aguardando publicação" --force
+          gh label create segurar --color 1d54c4 --description "Não publicar esta edição na segunda" --force
+          gh pr create --base main --head "edicao/$EDICAO_ID" --title "$PR_TITULO" --body-file tmp/pr.md \
+            --label edicao --assignee "${{ github.repository_owner }}"

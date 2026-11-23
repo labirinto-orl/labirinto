@@ -1,0 +1,77 @@
+"""Ensaio completo do pipeline com PubMed e Claude simulados (sem rede, sem chave)."""
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from pipeline import claude, fontes_externas, preparar, prompts, pubmed
+
+RAIZ = Path(__file__).resolve().parent.parent
+XML = (RAIZ / "tests/fixtures/pubmed_2_artigos.xml").read_text(encoding="utf-8")
+ED1 = json.loads((RAIZ / "data/edicoes/2026-W48.json").read_text())
+MATERIA = {i["pmid"]: i for i in ED1["itens"]}
+
+
+def registros():
+    base = pubmed.ler_xml(XML)
+    saida = []
+    for n in range(4):  # 2 artigos reais, repetidos com PMIDs fictícios para simular uma semana com 8 candidatos
+        for r in base:
+            c = copy.deepcopy(r)
+            c["pmid"] = f"{r['pmid']}{n}" if n else r["pmid"]
+            c["original"] = r["pmid"]
+            saida.append(c)
+    return saida
+
+
+def claude_falso(modelo, sistema, usuario, esquema, max_tokens=4000):
+    claude.USO["chamadas"] += 1
+    if "avaliacoes" in esquema["properties"]:
+        import re
+        pmids = re.findall(r"PMID (\d+)", usuario)
+        return {"avaliacoes": [{"pmid": p, "area": "face" if p.startswith("43063986") else "neuro",
+                                "desenho": "metanalise", "nota": 80 + (hash(p) % 10), "motivo": "teste"} for p in pmids]}
+    if esquema is prompts.ESQUEMA_MATERIA:
+        if "Matéria a revisar:" in usuario:
+            return json.loads(usuario.split("Matéria a revisar:\n", 1)[1])
+        orig = "43063986" if "Antibiotic Prophylaxis" in usuario else "43032763"
+        it = MATERIA[orig]
+        return {k: it[k] for k in ["t", "o", "ev", "tier", "muda", "s30", "q", "f", "r", "c", "p"]} | {
+            "k": [{"valor": v, "rotulo": r} for v, r in it["k"]]}
+    if esquema is prompts.ESQUEMA_EDICAO:
+        return {"essencial": ["Primeira frase da edição de teste.", "Para aplicar já: dose única.", "Negativos úteis da semana."],
+                "leads": [{"area": "face", "texto": "Antibioticoprofilaxia."}, {"area": "neuro", "texto": "Betaistina após Epley."}]}
+    raise AssertionError("esquema inesperado")
+
+
+class TestPipelineSimulado(unittest.TestCase):
+    def test_monta_edicao(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            with mock.patch.object(pubmed, "candidatos", lambda *a, **k: registros()), \
+                 mock.patch.object(claude, "chamar", claude_falso), \
+                 mock.patch.object(fontes_externas, "checar_doi", lambda doi: {"ok": True}), \
+                 mock.patch.object(fontes_externas, "registro_ensaio", lambda nct: None), \
+                 mock.patch.object(preparar, "EDICOES", d / "edicoes"), \
+                 mock.patch.object(preparar, "TMP", d / "tmp"), \
+                 mock.patch.object(preparar, "edicoes", lambda: [ED1]):
+                preparar.main(["--hoje", "2026-11-29"])
+            ed = json.loads((d / "edicoes" / "2026-W49.json").read_text())
+            self.assertEqual(ed["num"], 2)
+            self.assertEqual(ed["data"], "2026-11-30")
+            self.assertEqual(len(ed["essencial"]), 3)
+            self.assertGreaterEqual(len(ed["itens"]), 5)
+            self.assertEqual(len({i["id"] for i in ed["itens"]}), len(ed["itens"]))
+            self.assertFalse({i["id"] for i in ed["itens"]} & {i["id"] for i in ED1["itens"]})
+            self.assertEqual([i["sec"] for i in ed["itens"]], sorted([i["sec"] for i in ed["itens"]], key=["oto", "neuro", "rino", "laringo", "fonia", "cp", "ped", "sono", "face"].index))
+            pr = (d / "tmp" / "pr.md").read_text()
+            self.assertIn("prévia da edição de 30/11", pr)
+            self.assertIn("segurar", pr)
+            env = (d / "tmp" / "saida.env").read_text()
+            self.assertIn("EDICAO_ID=2026-W49", env)
+
+
+if __name__ == "__main__":
+    unittest.main()

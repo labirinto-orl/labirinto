@@ -1,0 +1,71 @@
+name: 2. Publicar edição (segunda)
+
+on:
+  schedule:
+    - cron: "23 9 * * 1"   # segunda, 06:23 em Brasília (09:23 UTC); a newsletter sai às 07:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: edicao
+  cancel-in-progress: false
+
+jobs:
+  aprovar:
+    runs-on: ubuntu-latest
+    outputs:
+      publicou: ${{ steps.merge.outputs.publicou }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - id: merge
+        name: Incorporar a edição (se não estiver marcada com "segurar")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(gh pr list --label edicao --state open --json number,labels \
+               --jq '[.[] | select(all(.labels[]; .name != "segurar"))] | sort_by(.number) | last | .number // empty')
+          if [ -z "$pr" ]; then
+            echo "Nenhuma edição pendente, ou a edição está marcada com 'segurar'."
+            echo "publicou=nao" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gh pr checkout "$pr"
+          python -m pipeline.checar
+          gh pr merge "$pr" --squash --delete-branch
+          echo "publicou=sim" >> "$GITHUB_OUTPUT"
+
+  site:
+    needs: aprovar
+    if: needs.aprovar.outputs.publicou == 'sim'
+    uses: ./.github/workflows/site.yml
+
+  newsletter:
+    needs: [aprovar, site]
+    if: needs.aprovar.outputs.publicou == 'sim'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Agendar a newsletter para as 07:00
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python -m pipeline.newsletter
+      - name: Registrar o envio
+        run: |
+          git config user.name "Labirinto (automático)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/enviadas.json
+          git commit -m "Newsletter agendada" || exit 0
+          git push
