@@ -116,22 +116,38 @@ const renderSalvos = async () => {
 renderSalvos();
 marcar();
 
-/* instalar como app */
+/* guia para salvar na tela inicial */
 let pedido = null;
-const banner = $("#instalar");
-const padrao = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-let dispensado = false; try { dispensado = localStorage.getItem("labirinto-instalar") === "nao"; } catch (e) {}
-const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
-if (banner && !padrao && !dispensado) {
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; banner.classList.add("on"); });
-  if (ios) { $("#instalar-texto").innerHTML = "<b>Instale o Labirinto</b>Toque em Compartilhar e depois em <b style='display:inline'>Adicionar à Tela de Início</b>."; $("#instalar-sim").hidden = true; banner.classList.add("on"); }
-  $("#instalar-sim")?.addEventListener("click", async () => { if (!pedido) return; pedido.prompt(); await pedido.userChoice; banner.classList.remove("on"); });
-  $("#instalar-nao")?.addEventListener("click", () => { banner.classList.remove("on"); try { localStorage.setItem("labirinto-instalar", "nao"); } catch (e) {} });
+const ua = navigator.userAgent;
+const ehAndroid = /android/i.test(ua);
+const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let fechado = false; try { fechado = localStorage.getItem("labirinto-instalar") === "nao"; } catch (e) {}
+const escolherSO = so => {
+  $$("[data-so]").forEach(b => b.setAttribute("aria-pressed", b.dataset.so === so));
+  $$("[data-painel]").forEach(p => p.hidden = p.dataset.painel !== so);
+};
+$$("[data-so]").forEach(b => b.addEventListener("click", () => escolherSO(b.dataset.so)));
+escolherSO(ehAndroid ? "android" : "ios");
+const guia = $("#inst");
+const celular = matchMedia("(pointer: coarse)").matches || innerWidth < 1000;
+if (guia && !instalado && !fechado && celular) {
+  guia.hidden = false;
+  let visto = false; try { visto = localStorage.getItem("labirinto-guia-visto") === "1"; localStorage.setItem("labirinto-guia-visto", "1"); } catch (e) {}
+  if (visto && !pedido) guia.open = false;  /* aberto só na primeira visita; depois fica recolhido no topo */
 }
-$$("[data-instalar]").forEach(b => b.addEventListener("click", async () => {
-  if (pedido) { pedido.prompt(); return; }
-  toast(ios ? "No Safari: Compartilhar → Adicionar à Tela de Início" : "No Chrome: menu ⋮ → Instalar app");
-}));
+$("#inst-fechar")?.addEventListener("click", () => {
+  guia.hidden = true;
+  try { localStorage.setItem("labirinto-instalar", "nao"); } catch (e) {}
+  toast("Tudo bem. O passo a passo fica no menu Mais.");
+});
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; $$("#inst-agora").forEach(b => b.hidden = false); });
+document.addEventListener("click", async e => {
+  const b = e.target.closest("#inst-agora"); if (!b || !pedido) return;
+  pedido.prompt(); const r = await pedido.userChoice; pedido = null;
+  if (r.outcome === "accepted") { if (guia) guia.hidden = true; toast("Pronto! O Labirinto está na sua tela inicial."); }
+});
+window.addEventListener("appinstalled", () => { if (guia) guia.hidden = true; });
+if (instalado && $("#inst-pronto")) $("#inst-pronto").hidden = false;
 
 /* offline */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {

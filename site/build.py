@@ -52,6 +52,9 @@ I_LINK = '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10
 I_SINO = '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/>'
 I_ARQUIVO = '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>'
 I_CELULAR = '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'
+I_ADD = '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/>'
+I_PONTOS_H = '<circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/>'
+I_PONTOS_V = '<circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/>'
 I_INFO = '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
 SELO = {
     "disc": '<svg class="sel" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="var(--red)" stroke-width="2.2"/></svg>',
@@ -132,6 +135,7 @@ class Site:
 <body class="{classe}">
 <header class="appbar"><div class="wrap">{barra}</div></header>
 <main id="conteudo">
+{"" if rel == "instalar.html" else self.guia_instalar(base, aberto=(aba == "edicao" and topo is None))}
 {corpo}
 </main>
 <nav class="tabbar" aria-label="Navegação principal">{abas}</nav>
@@ -206,8 +210,6 @@ class Site:
 <div class="v2">
 <section class="card ess"><h2>O essencial</h2><ol>{"".join(f"<li>{e(x)}</li>" for x in ed["essencial"])}</ol></section>
 <div class="tally">{tally}</div>
-<div class="install" id="instalar"><img src="{base}icons/icon-192.png" alt=""><div id="instalar-texto"><b>Instale o Labirinto</b>Abra direto da tela inicial, como um app, inclusive sem internet.</div>
-<button class="cta" type="button" id="instalar-sim">Instalar</button><button class="iconbtn" type="button" id="instalar-nao" aria-label="Agora não">✕</button></div>
 {v2}
 <button class="more10" type="button" data-ir-modo="10"><div><b>Leia mais</b><span>O resumo de 30 segundos de cada estudo, em cerca de {fmt_tempo(t10)}</span></div>{svg(I_SETA)}</button>
 </div>
@@ -316,7 +318,7 @@ class Site:
 <ul class="menu">
 <li><a href="arquivo.html">{svg(I_ARQUIVO)}Edições anteriores ({len(eds)})</a></li>
 <li><a href="assine.html">{svg(I_SINO)}Receber por e-mail toda segunda</a></li>
-<li><button type="button" data-instalar>{svg(I_CELULAR)}Instalar o app no celular</button></li>
+<li><a href="instalar.html">{svg(I_CELULAR)}Salvar o app na tela inicial</a></li>
 <li><a href="#expediente">{svg(I_INFO)}Expediente e método</a></li>
 </ul>
 <h2 id="expediente">Expediente</h2>
@@ -353,6 +355,66 @@ class Site:
 <input type="hidden" value="1" name="embed"><button class="cta" type="submit">Assinar grátis</button></form>
 <p class="small muted">Você recebe um e-mail de confirmação. O envio é feito pelo Buttondown.</p></div>"""
         return self.pagina("assine.html", "Assinar", corpo, "mais", topo="Assinar")
+
+    def guia_instalar(self, base: str, aberto: bool) -> str:
+        k = lambda ic, fill=False: f'<span class="ki">{svg(ic, fill)}</span>'
+        return f"""<div class="wrap"><details class="inst" id="inst" hidden{" open" if aberto else ""}>
+<summary><img src="{base}icons/icon-192.png" alt="" width="40" height="40"><span><b>Salve o Labirinto na tela inicial</b><small>Abre como app, em tela cheia. Leva 10 segundos.</small></span>{CHEV}</summary>
+<div class="so" role="group" aria-label="Seu celular"><button type="button" data-so="ios" aria-pressed="true">iPhone</button><button type="button" data-so="android" aria-pressed="false">Android</button></div>
+<div class="passo" data-painel="ios">
+<ol>
+<li>Toque em {k(I_PONTOS_H, True)} ao lado do endereço e depois em <b>Compartilhar</b> {k(I_COMPARTILHAR)}. <span class="muted">Em iPhones com iOS mais antigo, o botão Compartilhar já fica na barra de baixo.</span></li>
+<li>Role a lista e toque em <b>Adicionar à Tela de Início</b> {k(I_ADD)}.</li>
+<li>Deixe ligada a opção de abrir como app web e toque em <b>Adicionar</b>.</li>
+</ol>
+<p class="dica">Abriu pelo WhatsApp ou Instagram? Primeiro toque em <b>Abrir no Safari</b>.</p>
+</div>
+<div class="passo" data-painel="android" hidden>
+<button class="cta inst-um" type="button" id="inst-agora" hidden>{svg(I_CELULAR)} Instalar agora</button>
+<ol>
+<li>No Chrome, toque no menu {k(I_PONTOS_V, True)} no canto superior direito.</li>
+<li>Toque em <b>Adicionar à tela inicial</b> {k(I_ADD)} (ou <b>Instalar app</b>).</li>
+<li>Confirme em <b>Instalar</b>.</li>
+</ol>
+<p class="dica">No Samsung Internet: menu ≡ → <b>Adicionar página a</b> → <b>Tela inicial</b>. Abriu pelo WhatsApp? Toque em ⋮ → <b>Abrir no Chrome</b>.</p>
+</div>
+<div class="inst-rodape"><a href="{base}instalar.html">Ver o passo a passo com imagens</a><button type="button" id="inst-fechar">Não mostrar mais</button></div>
+</details></div>"""
+
+    def instalar(self) -> str:
+        def tela(conteudo: str, legenda: str, n: int) -> str:
+            return f'<figure class="passoimg"><div class="phone">{conteudo}</div><figcaption><b>{n}</b>{legenda}</figcaption></figure>'
+        linhas = '<div class="ph-lines"><i></i><i></i><i class="c"></i><i></i><i class="c"></i></div>'
+        ios = "".join([
+            tela(f'{linhas}<div class="ph-menu ios-pop"><span>Copiar</span><span class="hl">{svg(I_COMPARTILHAR)} Compartilhar</span><span>Favoritos</span></div>'
+                 f'<div class="ph-bottom"><span class="ph-url">labirinto.com.br</span><span class="ph-btn hl">{svg(I_PONTOS_H, True)}</span></div>',
+                 "Toque em ⋯ e depois em <b>Compartilhar</b>", 1),
+            tela(f'<div class="ph-sheet"><span>Copiar</span><span>Adicionar aos Favoritos</span><span class="hl">Adicionar à Tela de Início {svg(I_ADD)}</span><span>Buscar na Página</span></div>',
+                 "Toque em <b>Adicionar à Tela de Início</b>", 2),
+            tela(f'<div class="ph-dialog"><div class="ph-dtop"><span>Cancelar</span><span class="hl">Adicionar</span></div>'
+                 f'<div class="ph-app"><img src="icons/icon-192.png" alt=""><span>Labirinto</span></div><div class="ph-toggle"><span>Abrir como App Web</span><i></i></div></div>',
+                 "Mantenha a opção ligada e toque em <b>Adicionar</b>", 3),
+        ])
+        android = "".join([
+            tela(f'<div class="ph-top"><span class="ph-url">labirinto.com.br</span><span class="ph-btn hl">{svg(I_PONTOS_V, True)}</span></div>{linhas}',
+                 "No Chrome, toque no menu <b>⋮</b>", 1),
+            tela(f'<div class="ph-top"><span class="ph-url">labirinto.com.br</span><span class="ph-btn">{svg(I_PONTOS_V, True)}</span></div>'
+                 f'<div class="ph-menu and-pop"><span>Nova guia</span><span>Histórico</span><span class="hl">Adicionar à tela inicial</span><span>Configurações</span></div>',
+                 "Toque em <b>Adicionar à tela inicial</b>", 2),
+            tela(f'{linhas}<div class="ph-dialog and"><b>Instalar app</b><div class="ph-app"><img src="icons/icon-192.png" alt=""><span>Labirinto</span></div>'
+                 f'<div class="ph-dbtn"><span>Cancelar</span><span class="hl">Instalar</span></div></div>',
+                 "Confirme em <b>Instalar</b>", 3),
+        ])
+        corpo = f"""<div class="wrap page"><h1>Salve o Labirinto na tela inicial</h1>
+<p class="muted">Em 10 segundos o Labirinto vira um app no seu celular: ícone próprio, tela cheia, matérias salvas disponíveis sem internet.</p>
+<div class="so" role="group" aria-label="Seu celular"><button type="button" data-so="ios" aria-pressed="true">iPhone</button><button type="button" data-so="android" aria-pressed="false">Android</button></div>
+<section data-painel="ios"><div class="passos">{ios}</div>
+<p class="dica">Se o site abriu dentro do WhatsApp ou do Instagram, toque primeiro em <b>Abrir no Safari</b>. No Chrome do iPhone, o botão Compartilhar fica ao lado do endereço.</p></section>
+<section data-painel="android" hidden><button class="cta inst-um" type="button" id="inst-agora" hidden>{svg(I_CELULAR)} Instalar agora</button><div class="passos">{android}</div>
+<p class="dica">No Samsung Internet: menu ≡ → <b>Adicionar página a</b> → <b>Tela inicial</b>. Se o site abriu dentro do WhatsApp, toque em ⋮ → <b>Abrir no Chrome</b> antes.</p></section>
+<p class="pronto" id="inst-pronto" hidden>Tudo certo: você já está usando o Labirinto como app.</p>
+</div>{self.rodape()}"""
+        return self.pagina("instalar.html", "Salvar na tela inicial", corpo, "mais", topo="Instalar o app")
 
     def simples(self, rel: str, titulo: str, texto: str) -> str:
         corpo = f'<div class="wrap page"><h1>{e(titulo)}</h1><p class="muted">{texto}</p><p><a class="cta" href="index.html">Ir para a edição</a></p></div>'
@@ -431,12 +493,13 @@ def main(argv=None):
     escrever("sobre.html", site.sobre(eds))
     escrever("arquivo.html", site.arquivo(eds))
     escrever("assine.html", site.assine())
+    escrever("instalar.html", site.instalar())
     escrever("offline.html", site.simples("offline.html", "Sem conexão", "Você está sem internet. As edições e matérias que você já abriu, e as salvas, continuam disponíveis."))
     escrever("404.html", site.simples("404.html", "Página não encontrada", "O endereço pode ter mudado. Volte para a edição da semana ou use a busca."))
     escrever("busca.json", json.dumps(indice_busca(eds, site.area), ensure_ascii=False, separators=(",", ":")))
     escrever("manifest.webmanifest", json.dumps(manifest(cfg), ensure_ascii=False, indent=1))
     escrever("feed.xml", feed(site, eds))
-    paginas = ["", "busca.html", "agenda.html", "sobre.html", "arquivo.html", "assine.html"] + \
+    paginas = ["", "busca.html", "agenda.html", "sobre.html", "arquivo.html", "assine.html", "instalar.html"] + \
               [f"edicoes/{ed['id']}.html" for ed in eds] + [f"materias/{i['id']}.html" for ed in eds for i in ed["itens"]]
     escrever("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
              + "".join(f"<url><loc>{site.url}/{p}</loc></url>" for p in paginas) + "</urlset>\n")
