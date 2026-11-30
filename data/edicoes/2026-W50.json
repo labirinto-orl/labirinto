@@ -1,0 +1,599 @@
+{
+  "num": 2,
+  "id": "2026-W50",
+  "data": "2026-12-07",
+  "janela": "21/11 a 30/11",
+  "periodo": {
+    "inicio": "2026-11-21",
+    "fim": "2026-11-30"
+  },
+  "essencial": [
+    "Consenso Delphi da EHNS, com 25 especialistas, define margem positiva como “ink on tumor” e mantém 5 mm de margem mucosa no carcinoma epidermoide de orofaringe HPV-negativo.",
+    "Metanálise em rede de 80 estudos não encontrou diferença de eficácia ou segurança entre uso intranasal uma ou duas vezes ao dia na rinite alérgica.",
+    "Antibiótico oral pós-operatório não se associou a menor falha do enxerto cutâneo nasal em ensaio quase randomizado; microssucção de cerume atingiu 152 dB SPL em laboratório."
+  ],
+  "leads": {
+    "Otologia e audiologia": "Eventos adversos da microssucção para remoção de cerume e fatores associados à perda auditiva em pessoas com diabetes, incluindo a metformina.",
+    "Rinologia": "Implantes sinusais com corticosteroide, administração intranasal uma ou duas vezes ao dia na rinite alérgica e preservação orbitária vs. exenteração no carcinoma nasossinusal.",
+    "Cabeça e pescoço": "Margens cirúrgicas na orofaringe segundo consenso Delphi, técnicas de dissecção da parótida e biópsia de linfonodo sentinela no carcinoma epidermoide oral inicial.",
+    "Medicina do sono": "CPAP vs. dispositivo de avanço mandibular, abandono do dispositivo em coorte de vida real e acetazolamida com oxigênio na apneia obstrutiva do sono.",
+    "Cirurgia plástica da face": "Antibióticos orais pós-operatórios e falha do enxerto de pele de espessura total em reconstrução nasal."
+  },
+  "itens": [
+    {
+      "id": "microssuccao-de-cerume-varios-estudos-sem-alteracao",
+      "sec": "oto",
+      "j": "Clinical otolaryngology : official journal of ENT-UK ; official journal of Netherlands Society for Oto-Rhino-Laryngology & Cervico-Facial Surgery",
+      "pub": "2026-11-25",
+      "ev": "Revisão sistemática (PRISMA 2020, registrada no PROSPERO)",
+      "tier": 4,
+      "muda": "disc",
+      "o": "Em 11 estudos, vários sem alteração de limiares; ruído em laboratório chegou a 152 dB SPL.",
+      "t": "Microssucção de cerume: vários estudos sem alteração significativa dos limiares, mas ruído de pico chegou a 152 dB SPL em laboratório",
+      "k": [
+        [
+          "11 estudos",
+          "incluídos na revisão sistemática"
+        ],
+        [
+          "152 dB SPL",
+          "nível máximo de ruído em laboratório"
+        ],
+        [
+          "4 prospectivos",
+          "estudos prospectivos entre os 11 incluídos"
+        ]
+      ],
+      "s30": "Revisão sistemática de 11 estudos clínicos e experimentais sobre eventos adversos da microssucção para remoção de cerume. Os pacientes relataram desconforto, vertigem, tontura e zumbido. Vários estudos não encontraram alteração significativa dos limiares auditivos, mas um descreveu ruído extremo, com confiabilidade questionada. Em laboratório, ponteiras maiores e cerume mais viscoso aumentaram o ruído, até 152 dB SPL. Os desenhos dos estudos são heterogêneos.",
+      "q": "Quais eventos adversos, inclusive piora (deslocamento) temporária dos limiares auditivos, estão associados à microssucção para remoção de cerume do meato acústico externo?",
+      "f": {
+        "pop": "Adultos e crianças submetidos à microssucção para remoção de cerume ou detritos, além de modelos experimentais em laboratório e em cadáveres para medir a exposição ao ruído.",
+        "des": "Revisão sistemática com buscas em Medline, Web of Science, Embase, Scopus e Cochrane Library de 1946 a maio de 2025; 11 estudos (4 prospectivos, 2 transversais, 1 comparativo e 4 experimentais).",
+        "int": "Microssucção do meato acústico externo para remoção de cerume ou detritos.",
+        "desf": "Desfecho primário: segurança, especificamente a piora (deslocamento) temporária dos limiares auditivos; desfechos secundários: experiência do paciente e ruído gerado em laboratório.",
+        "lim": "Desenhos heterogêneos (prospectivos, transversais, comparativo e experimentais) e confiabilidade questionada nos resultados de um estudo que apontou ruído extremo.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Experiência do paciente: os estudos relataram desconforto geral, vertigem, tontura e zumbido.",
+        "O risco auditivo varia na literatura; vários estudos não identificaram alteração significativa dos limiares.",
+        "Um estudo apontou geração de ruído extremo, mas a confiabilidade desse resultado foi questionada.",
+        "Em laboratório, ponteiras de sucção maiores produziram níveis sonoros mais altos.",
+        "Em laboratório, o aumento da viscosidade do cerume amplificou os níveis, que chegaram a 152 dB SPL."
+      ],
+      "c": "Confiança limitada: a revisão reúne poucos estudos de desenhos heterogêneos, incluindo experimentais, e o resultado de ruído mais extremo teve a confiabilidade questionada. O sinal de segurança é inconsistente entre os estudos.",
+      "p": "Os achados sustentam informar o paciente sobre desconforto, tontura, zumbido e picos de ruído. Também justificam discutir a padronização da prática, sobretudo com a expansão da microssucção fora do hospital por pessoal sem formação médica. O resumo não traz dados sobre o contexto brasileiro.",
+      "doi": "10.1111/coa.70200",
+      "pmid": "43081804",
+      "nota": 60.0,
+      "desenho": "transversal"
+    },
+    {
+      "id": "metanalise-de-29-estudos-associa-perda-auditiva",
+      "sec": "oto",
+      "j": "Otology & neurotology : official publication of the American Otological Society, American Neurotology Society [and] European Academy of Otology and Neurotology",
+      "pub": "2026-11-17",
+      "ev": "Revisão sistemática com metanálise",
+      "tier": 0,
+      "muda": "nao",
+      "o": "Metanálise de 29 estudos: múltiplos fatores associam-se à perda auditiva no diabetes; nefropatia, OR 2,53.",
+      "t": "Metanálise de 29 estudos associa perda auditiva em pessoas com diabetes a idade, sexo masculino, HbA1c, complicações e fatores cardiometabólicos; metformina, a menor risco",
+      "k": [
+        [
+          "OR 2,53",
+          "Nefropatia e perda auditiva no diabetes"
+        ],
+        [
+          "OR 2,63",
+          "Índice de massa corporal e perda auditiva"
+        ],
+        [
+          "HR 0,62",
+          "Uso de metformina e risco de perda auditiva"
+        ]
+      ],
+      "s30": "Revisão sistemática com metanálise de 29 estudos e 458.102 participantes com diabetes, com perda auditiva avaliada por audiometria tonal. Idade, sexo masculino, duração do diabetes, HbA1c, complicações microvasculares e vasculares, LDL, triglicerídeos, IMC, hipertensão e tabagismo associaram-se a maior chance de perda auditiva; metformina, a menor risco (HR 0,62). Trata-se de associações, sem demonstração de causalidade.",
+      "q": "Quais fatores se associam à perda auditiva, medida por audiometria tonal, em pessoas com diabetes mellitus?",
+      "f": {
+        "pop": "Pessoas com diabetes mellitus, em 29 estudos (458.102 participantes), com perda auditiva avaliada por audiometria tonal.",
+        "des": "Revisão sistemática com metanálise; busca em nove bases de dados desde o início até 8 de setembro de 2025; análise no Stata 15.0; qualidade da evidência avaliada pelo GRADE.",
+        "int": "Fatores avaliados como exposição: idade, sexo masculino, duração do diabetes, história familiar de diabetes, HbA1c, retinopatia, nefropatia, neuropatia, vasculopatia, LDL, triglicerídeos, IMC, hipertensão, tabagismo e uso de metformina.",
+        "desf": "Fatores associados à perda auditiva em pessoas com diabetes, expressos como razão de chances (OR) e, para a metformina, razão de risco (HR).",
+        "lim": "O resumo não informa intervalos de confiança, heterogeneidade nem o resultado da graduação GRADE, e não descreve os desenhos dos estudos primários; os achados indicam associação, não causalidade.",
+        "coi": "Não informado no resumo."
+      },
+      "r": [
+        "Idade (OR 1,30), sexo masculino (OR 1,91), duração do diabetes (OR 1,30) e história familiar de diabetes (OR 2,20) associaram-se a maior chance de perda auditiva.",
+        "HbA1c (OR 1,93), retinopatia (OR 1,76), nefropatia (OR 2,53), neuropatia (OR 1,47) e vasculopatia (OR 2,18) associaram-se a maior chance de perda auditiva.",
+        "LDL (OR 2,19), triglicerídeos (OR 1,52), IMC (OR 2,63), hipertensão (OR 1,71) e tabagismo (OR 1,63) também se associaram a maior chance de perda auditiva.",
+        "O uso de metformina associou-se a menor risco de perda auditiva (HR 0,62)."
+      ],
+      "c": "Confiança limitada: o resumo mostra apenas estimativas pontuais, sem intervalos de confiança, heterogeneidade ou resultado do GRADE. Os fatores são associações e podem refletir confundimento; a amostra grande não garante causalidade.",
+      "p": "O estudo sustenta atenção à saúde auditiva de pessoas com diabetes e a consideração de avaliação auditiva regular, segundo os autores. Não demonstra causalidade nem respalda, isoladamente, mudança de conduta, inclusive quanto à metformina.",
+      "doi": "10.1097/MAO.0000000000005127",
+      "pmid": "43073087",
+      "nota": 60.0,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "implantes-sinusais-eluidores-de-corticosteroide-reduzem",
+      "sec": "rino",
+      "j": "The Laryngoscope",
+      "pub": "2026-11-25",
+      "ev": "Revisão sistemática com metanálise de ensaios clínicos randomizados e estudos prospectivos comparativos",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Implantes sinusais com corticosteroide reduzem intervenções pós-operatórias na RSC: OR 0,31 em metanálise.",
+      "t": "Implantes sinusais eluidores de corticosteroide reduzem intervenções pós-operatórias (OR 0,31) em metanálise, mas o efeito varia com a dose e o contexto de implantação",
+      "k": [
+        [
+          "OR 0,31",
+          "Intervenções pós-operatórias com implante vs. controle"
+        ],
+        [
+          "p = 0,28",
+          "Diferença entre implantes de 370 e 652 μg"
+        ],
+        [
+          "p = 0,009",
+          "Respondedores no SNOT-22: 7.500 vs. 2.500 μg"
+        ]
+      ],
+      "s30": "Revisão sistemática com metanálise de ensaios clínicos randomizados e estudos prospectivos comparativos avaliou implantes sinusais bioabsorvíveis com corticosteroide na rinossinusite crônica. No cenário pós-operatório (370 a 652 μg de furoato de mometasona), houve menos intervenções vs. controle (OR 0,31; IC 95%: 0,23 a 0,42; I² = 5%), sem diferença significativa entre doses (p = 0,28). Os implantes de consultório foram sintetizados qualitativamente, por heterogeneidade entre os estudos.",
+      "q": "Implantes sinusais bioabsorvíveis eluidores de corticosteroide são eficazes na rinossinusite crônica, e o efeito depende da dose e do contexto de implantação?",
+      "f": {
+        "pop": "Pacientes com rinossinusite crônica incluídos em ensaios clínicos randomizados e estudos prospectivos comparativos; o número de estudos e de pacientes não consta no resumo.",
+        "des": "Revisão sistemática com metanálise (modelo de efeitos aleatórios) para implantes pós-operatórios de dose baixa a moderada; síntese qualitativa para implantes de consultório de dose mais alta. Busca em PubMed/MEDLINE, Scopus, CENTRAL, Google Scholar, ClinicalTrials.gov e plataforma de registros da OMS até janeiro de 2026.",
+        "int": "Implantes sinusais bioabsorvíveis eluidores de corticosteroide (furoato de mometasona, 370 a 652 μg no pós-operatório; 2.500 e 7.500 μg em consultório) vs. controle ou placebo.",
+        "desf": "Taxa de intervenções pós-operatórias (agrupada na metanálise); nos estudos de consultório, respondedores segundo a diferença mínima clinicamente importante do SNOT-22 e uso de terapia clínica de resgate.",
+        "lim": "Heterogeneidade quanto ao cenário de implantação, aos desfechos e ao desenho nos implantes de dose mais alta, o que impediu o agrupamento e levou à síntese qualitativa.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Cenário pós-operatório: menos intervenções com implante do que com controle (OR 0,31; IC 95%: 0,23 a 0,42; I² = 5%).",
+        "Implantes de 370 μg: OR 0,37 (IC 95%: 0,22 a 0,63); implantes de 652 μg: OR 0,26 (IC 95%: 0,18 a 0,38); sem diferença significativa entre as doses (p = 0,28).",
+        "Consultório: ensaio clínico randomizado de busca de dose com mais respondedores na diferença mínima clinicamente importante do SNOT-22 com 7.500 vs. 2.500 μg (p = 0,009) e tendência dose-dependente significativa (p de tendência = 0,004).",
+        "Consultório: menor uso de terapia clínica de resgate vs. placebo (p = 0,047)."
+      ],
+      "c": "Confiança moderada: no cenário pós-operatório a heterogeneidade foi baixa (I² = 5%), mas o resumo não informa o número de estudos nem o risco de viés. Os dados de consultório vêm de um único ensaio de busca de dose, sem agrupamento.",
+      "p": "O estudo sustenta que implantes com corticosteroide reduzem intervenções pós-operatórias e que a dose nominal isolada não prediz o benefício, pois o contexto de implantação importa. Serve para discussão; disponibilidade e cobertura no Brasil não são abordadas.",
+      "doi": "10.1002/lary.71064",
+      "pmid": "43094070",
+      "nota": 73.5,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "metanalise-em-rede-nao-aponta-diferenca-de-eficacia-ou",
+      "sec": "rino",
+      "j": "The journal of allergy and clinical immunology. In practice",
+      "pub": "2026-11-21",
+      "ev": "Revisão sistemática com metanálise em rede de ensaios clínicos randomizados",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Em 80 estudos, tratamento intranasal duas vezes ao dia não superou o uso único diário",
+      "t": "Metanálise em rede não aponta diferença de eficácia ou segurança entre uso intranasal uma ou duas vezes ao dia na rinite alérgica",
+      "k": [
+        [
+          "80 estudos",
+          "Ensaios incluídos na metanálise em rede"
+        ],
+        [
+          "25.134",
+          "Participantes nos estudos incluídos"
+        ],
+        [
+          "4",
+          "Medicamentos avaliados em esquema BID e OD"
+        ]
+      ],
+      "s30": "Revisão sistemática com metanálise em rede reuniu 80 estudos (n = 25.134) sobre tratamento intranasal da rinite alérgica, comparando administração duas vezes ao dia (BID) e uma vez ao dia (OD) na mesma dose diária. Para propionato de fluticasona, mometasona, olopatadina-mometasona e triancinolona, não houve diferenças significativas entre BID e OD quanto à eficácia ou à segurança. A certeza da evidência variou de alta a muito baixa.",
+      "q": "O uso de tratamento intranasal duas vezes ao dia é mais eficaz ou menos seguro que o uso uma vez ao dia na rinite alérgica?",
+      "f": {
+        "pop": "Pacientes com rinite alérgica incluídos em 80 estudos (n = 25.134)",
+        "des": "Revisão sistemática com metanálise em rede de ensaios clínicos randomizados, com busca em quatro bases bibliográficas e três bases de ensaios clínicos; certeza da evidência avaliada pelo GRADE para metanálise em rede",
+        "int": "Tratamentos intranasais em dose diária padrão, administrados BID ou OD, comparados entre si ou com placebo",
+        "desf": "O resumo não define desfecho primário; avaliou eficácia (sintomas nasais, sintomas oculares e qualidade de vida, por diferenças médias) e segurança (eventos adversos e retiradas por eventos adversos, por razões de risco)",
+        "lim": "Certeza da evidência heterogênea: alta em três comparações, moderada em duas, baixa em três e muito baixa em cinco",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Foram incluídos 80 estudos (n = 25.134).",
+        "Quatro medicamentos foram avaliados na mesma dose em BID e OD: propionato de fluticasona, mometasona, olopatadina-mometasona e triancinolona.",
+        "Não houve diferenças significativas entre BID e OD para os desfechos de eficácia ou de segurança em nenhum desses tratamentos.",
+        "A certeza da evidência foi alta em três comparações, moderada em duas, baixa em três e muito baixa em cinco."
+      ],
+      "c": "A base são ensaios clínicos randomizados reunidos em rede, o que favorece a confiança, mas a certeza da evidência foi alta em apenas três comparações e baixa ou muito baixa em várias outras. Ausência de diferença significativa não prova equivalência.",
+      "p": "O estudo não sustenta vantagem de eficácia ou de segurança do esquema BID sobre o OD para esses quatro medicamentos, mas não demonstra equivalência. Pode subsidiar a discussão sobre posologia, respeitando a bula aprovada pela Anvisa para cada produto.",
+      "doi": "10.1016/j.jaip.2026.11.005",
+      "pmid": "43067437",
+      "nota": 67.0,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "preservacao-orbitaria-e-exenteracao-no-carcinoma",
+      "sec": "rino",
+      "j": "The Laryngoscope",
+      "pub": "2026-11-26",
+      "ev": "Revisão sistemática com metanálise",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Preservação da órbita não se associou a pior sobrevida; 79,3% das órbitas foram mantidas.",
+      "t": "Preservação orbitária e exenteração no carcinoma epidermoide nasossinusal avançado: metanálise não mostra diferença de sobrevida global em 5 anos, com dados escassos de exenteração",
+      "k": [
+        [
+          "63,4% vs. 65,3%",
+          "Sobrevida global em 5 anos (preservação vs. exenteração)"
+        ],
+        [
+          "79,3%",
+          "Órbitas preservadas no conjunto"
+        ],
+        [
+          "0,93",
+          "OR de sobrevida global em 5 anos"
+        ]
+      ],
+      "s30": "Revisão sistemática com metanálise de 20 estudos (1.111 pacientes) com carcinoma epidermoide nasossinusal avançado e invasão orbitária. A sobrevida global em 5 anos foi de 63,4% após preservação orbitária e 65,3% após exenteração (p = 0,92); recorrência local e sobrevida livre de doença também não diferiram. A órbita foi preservada em 79,3%. Os dados de exenteração são escassos e os intervalos de confiança, amplos, o que impede concluir equivalência.",
+      "q": "Em pacientes com carcinoma epidermoide nasossinusal avançado com invasão orbitária, a preservação da órbita se associa a desfechos oncológicos diferentes dos da exenteração?",
+      "f": {
+        "pop": "20 estudos com 1.111 pacientes com carcinoma epidermoide nasossinusal com acometimento orbitário (idade média ou mediana de 53 a 67 anos; 67,3% homens).",
+        "des": "Revisão sistemática com metanálise (PRISMA 2020), com busca em PubMed, Embase, Web of Science e ScienceDirect; proporções agrupadas por modelos de efeitos aleatórios em cada braço e OR nas coortes com ambos os braços.",
+        "int": "Preservação orbitária vs. exenteração orbitária.",
+        "desf": "Sobrevida, recorrência e desfechos orbitários e oculares (o resumo não especifica um desfecho primário).",
+        "lim": "Dados escassos de exenteração (73 pacientes na estimativa de sobrevida global em 5 anos) e intervalos de confiança amplos, que impedem concluir equivalência.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Sobrevida global em 5 anos: 63,4% (IC 95%: 48,1 a 77,6) após preservação vs. 65,3% (IC 95%: 38,1 a 88,6) após exenteração (p = 0,92).",
+        "Recorrência local: 27,3% vs. 30,8% (p = 0,57); sobrevida livre de doença em 5 anos: 52,1% vs. 48,2% (p = 0,71).",
+        "Órbita preservada em 79,3% (IC 95%: 67,3 a 89,3), de 69,1% com cirurgia a 98,1% com quimiorradioterapia definitiva (p < 0,001).",
+        "Entre as órbitas preservadas, 85,9% mantiveram olho funcional e 2,0% precisaram de exenteração tardia.",
+        "Em 6 coortes com ambos os braços, OR de sobrevida em 5 anos de 0,93 (IC 95%: 0,38 a 2,25)."
+      ],
+      "c": "Confiança moderada a baixa: a metanálise reúne estudos provavelmente observacionais, e a estimativa para exenteração se baseia em poucos pacientes, com intervalos amplos. A ausência de diferença não demonstra equivalência.",
+      "p": "O estudo sugere que a preservação orbitária em casos selecionados não se associou a pior sobrevida ou controle local, mas não sustenta equivalência. Pode embasar a discussão multidisciplinar, sem definir conduta individual.",
+      "doi": "10.1002/lary.71085",
+      "pmid": "43099239",
+      "nota": 66.5,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "consenso-delphi-da-ehns-define-margem-positiva-como-ink",
+      "sec": "cp",
+      "j": "Oral oncology",
+      "pub": "2026-11-22",
+      "ev": "Consenso Delphi modificado multidisciplinar, após revisão sistemática",
+      "tier": 4,
+      "muda": "disc",
+      "o": "Painel europeu: 32 de 48 recomendações atingiram consenso sobre margens no carcinoma epidermoide de orofaringe.",
+      "t": "Consenso Delphi da EHNS define margem positiva como “ink on tumor” e mantém 5 mm de margem mucosa no carcinoma epidermoide de orofaringe HPV-negativo",
+      "k": [
+        [
+          "32 de 48",
+          "Recomendações que atingiram consenso (≥ 80%)"
+        ],
+        [
+          "5 mm (84%)",
+          "Margem mucosa mantida no HPV-negativo"
+        ],
+        [
+          "3 mm (78,3%)",
+          "Quase consenso para margem no HPV-positivo"
+        ]
+      ],
+      "s30": "Painel multidisciplinar de 25 especialistas da EHNS avaliou, em duas rodadas Delphi, 48 recomendações sobre margens cirúrgicas no carcinoma epidermoide de orofaringe, após revisão sistemática. Foram 32 itens com consenso, seis com quase consenso e 10 rejeitados. “Ink on tumor” define margem positiva (96%); 5 mm foi mantida no HPV-negativo (84%) e 3 mm atingiu quase consenso no HPV-positivo (78,3%). Trata-se de opinião de especialistas, não de ensaio comparativo.",
+      "q": "Como padronizar a avaliação das margens cirúrgicas e as decisões de tratamento adjuvante baseadas nelas no carcinoma epidermoide de orofaringe, conforme status de HPV, subsítio e contexto de tratamento?",
+      "f": {
+        "pop": "Painel de 25 especialistas multidisciplinares; tema: carcinoma epidermoide de orofaringe",
+        "des": "Consenso Delphi modificado em duas rodadas, após revisão sistemática; consenso definido como ≥ 80% e quase consenso como 70 a 79,9%",
+        "int": "Avaliação de 48 recomendações sobre definição de margem, nova ressecção e tratamento adjuvante; margens definidas em cortes de parafina fixados em formalina, e não por estimativas intraoperatórias ou macroscópicas",
+        "desf": "Proporção de concordância do painel em cada recomendação (consenso ≥ 80%)",
+        "lim": "Consenso de especialistas, que não substitui dados comparativos de desfechos oncológicos; o resumo não detalha outras limitações.",
+        "coi": "Os autores declaram não haver conflitos de interesse financeiros ou pessoais conhecidos."
+      },
+      "r": [
+        "Das 48 recomendações, 32 atingiram consenso, seis quase consenso e 10 foram rejeitadas.",
+        "“Ink on tumor” definiu margem positiva independentemente do HPV (96%); margem livre isolada não deve determinar o tratamento adjuvante (78,3%, quase consenso).",
+        "Margem mucosa de 5 mm mantida no HPV-negativo (84%); 3 mm atingiu quase consenso no HPV-positivo (78,3%); limiares menores não foram apoiados.",
+        "Margem positiva: radioterapia em pT1-T2 HPV-positivo sem outros fatores adversos (80%); quimiorradioterapia com pT3-T4 ou extensão extranodal (95,8%) e no HPV-negativo (100%).",
+        "Margem próxima: desescalonamento seletivo em HPV-positivo altamente selecionado, sem fatores de alto risco (82,6%); radioterapia no HPV-negativo (91,3%). Com margem positiva e idade ≥ 70 anos em pacientes aptos: radioterapia isolada no HPV-positivo (87,5%) e quimiorradioterapia no HPV-negativo (95,7%)."
+      ],
+      "c": "Trata-se de consenso de especialistas, baseado em revisão sistemática, mas sem comparação direta de desfechos. Sugere padronização, não demonstra benefício; os itens com quase consenso pedem cautela.",
+      "p": "O consenso oferece referência para padronizar laudos e discussões multidisciplinares de margens na orofaringe, com base em cortes de parafina e no status de HPV. Não substitui o julgamento individual nem dados comparativos; a aplicação depende da patologia e da equipe disponíveis.",
+      "doi": "10.1016/j.oraloncology.2026.108243",
+      "pmid": "43068514",
+      "nota": 82.5,
+      "desenho": "diretriz"
+    },
+    {
+      "id": "disseccao-extracapsular-associa-se-a-menos-paralisia",
+      "sec": "cp",
+      "j": "Otolaryngology--head and neck surgery : official journal of American Academy of Otolaryngology-Head and Neck Surgery",
+      "pub": "2026-11-27",
+      "ev": "Revisão sistemática com metanálise em rede",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Extracapsular associou-se a menos paralisia facial permanente que anterógrada (RR 0,47); retrógrada não diferiu.",
+      "t": "Dissecção extracapsular associa-se a menos paralisia facial e síndrome de Frey que a anterógrada em tumores benignos de parótida",
+      "k": [
+        [
+          "RR 0,35",
+          "Paralisia facial transitória, extracapsular vs. anterógrada"
+        ],
+        [
+          "RR 0,47",
+          "Paralisia facial permanente, extracapsular vs. anterógrada"
+        ],
+        [
+          "RR 0,20",
+          "Síndrome de Frey, extracapsular vs. anterógrada"
+        ]
+      ],
+      "s30": "Metanálise em rede de 28 estudos, com 3.263 pacientes, comparou as dissecções anterógrada, retrógrada e extracapsular na cirurgia de tumores benignos de parótida. Em relação à anterógrada, a extracapsular associou-se a menor risco de paralisia facial transitória (RR 0,35), paralisia facial permanente (RR 0,47), síndrome de Frey (RR 0,20) e lesão do nervo auricular magno (RR 0,32). A retrógrada não diferiu significativamente. Os autores pedem ensaios randomizados de qualidade para confirmar.",
+      "q": "Na cirurgia de tumores benignos de parótida, as dissecções anterógrada, retrógrada e extracapsular diferem quanto às morbidades relacionadas a nervos no pós-operatório?",
+      "f": {
+        "pop": "3.263 pacientes de 28 estudos, submetidos à cirurgia de tumores benignos de parótida.",
+        "des": "Revisão sistemática com metanálise em rede; busca em PubMed, SCOPUS, Embase, Web of Science e Cochrane Library até janeiro de 2026.",
+        "int": "Dissecção anterógrada (identificação do tronco principal), retrógrada (identificação de ramos periféricos) e extracapsular (com preservação do nervo facial).",
+        "desf": "Paralisia facial transitória e permanente, síndrome de Frey e lesão do nervo auricular magno, expressas em RR com IC 95%.",
+        "lim": "O resumo não detalha o desenho dos estudos incluídos nem o risco de viés; os autores indicam a necessidade de ensaios clínicos randomizados de alta qualidade.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Paralisia facial transitória: extracapsular vs. anterógrada, RR 0,35 (IC 95%: 0,23 a 0,52).",
+        "Paralisia facial permanente: extracapsular vs. anterógrada, RR 0,47 (IC 95%: 0,23 a 0,99).",
+        "Síndrome de Frey: extracapsular vs. anterógrada, RR 0,20 (IC 95%: 0,13 a 0,30).",
+        "Lesão do nervo auricular magno: extracapsular vs. anterógrada, RR 0,32 (IC 95%: 0,17 a 0,59).",
+        "Retrógrada vs. anterógrada: tendência a menos complicações, sem diferença estatisticamente significativa; na classificação, extracapsular em primeiro, retrógrada em segundo e anterógrada em último."
+      ],
+      "c": "A metanálise em rede é de nível alto de desenho, mas o resumo não informa o desenho dos estudos primários nem o risco de viés. O limite superior do IC da paralisia permanente (0,99) indica resultado pouco preciso.",
+      "p": "Os achados sustentam a dissecção extracapsular como alternativa favorável em tumores benignos de parótida, quanto a morbidades nervosas, mas não substituem a seleção criteriosa dos casos. Ensaios randomizados ainda são necessários, e o resumo não traz dados sobre o contexto brasileiro.",
+      "doi": "10.1002/ohn.70526",
+      "pmid": "43102884",
+      "nota": 69.0,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "biopsia-de-linfonodo-sentinela-com-tracador-hibrido-icg",
+      "sec": "cp",
+      "j": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
+      "pub": "2026-11-21",
+      "ev": "Coorte prospectiva sem grupo comparador",
+      "tier": 2,
+      "muda": "disc",
+      "o": "Sentinela com traçador híbrido: sensibilidade de 86,7%, e de 100% no assoalho da boca.",
+      "t": "Biópsia de linfonodo sentinela com traçador híbrido ICG-[99mTc]Tc-nanocoloide e dissecção superseletiva do nível I teve sensibilidade de 86,7% em carcinoma epidermoide oral inicial",
+      "k": [
+        [
+          "86,7%",
+          "Sensibilidade global da biópsia de linfonodo sentinela"
+        ],
+        [
+          "94,3%",
+          "Valor preditivo negativo (VPN) global"
+        ],
+        [
+          "100% (n = 22)",
+          "Sensibilidade e VPN no assoalho da boca"
+        ]
+      ],
+      "s30": "Coorte prospectiva de 144 pacientes com carcinoma epidermoide oral cT1-2N0M0 (2016-2023), submetidos a biópsia de linfonodo sentinela com ICG-[99mTc]Tc-nanocoloide, linfocintilografia planar e SPECT/CT, com dissecção superseletiva do nível I nos casos de assoalho da boca. A sensibilidade global foi 86,7% e o valor preditivo negativo (VPN), 94,3%. Nos 22 casos de assoalho da boca, ambos foram 100%, sem recorrência regional isolada. Subgrupo pequeno e ausência de comparador limitam a conclusão.",
+      "q": "A biópsia de linfonodo sentinela com traçador híbrido ICG-[99mTc]Tc-nanocoloide, associada à dissecção superseletiva do nível I, mantém alta sensibilidade no carcinoma epidermoide oral inicial, inclusive no assoalho da boca?",
+      "f": {
+        "pop": "144 pacientes com carcinoma epidermoide oral cT1-2N0M0 (92 cT1 e 52 cT2; 87 de língua, 22 de assoalho da boca e 35 de outros subsítios).",
+        "des": "Coorte prospectiva, com dados coletados de 2016 a 2023 e seguimento mediano de 40 meses.",
+        "int": "Biópsia de linfonodo sentinela com traçador híbrido ICG-[99mTc]Tc-nanocoloide, linfocintilografia planar e SPECT/CT; nos casos de assoalho da boca, dissecção superseletiva do nível Ia e do triângulo pré-glandular do Ib.",
+        "desf": "Sensibilidade da biópsia de linfonodo sentinela (com VPN), em todos os pacientes e no subgrupo de assoalho da boca.",
+        "lim": "Subgrupo de assoalho da boca com apenas 22 pacientes e ausência de grupo comparador; o resumo não detalha o padrão de referência além da recorrência regional isolada.",
+        "coi": "O resumo do artigo não informa sobre conflitos de interesse."
+      },
+      "r": [
+        "Linfonodos metastáticos foram detectados em 39 pacientes (27,1%).",
+        "Recorrência regional isolada ocorreu em 6 pacientes (4,2%), com seguimento mediano de 40 meses.",
+        "Sensibilidade global da biópsia de linfonodo sentinela de 86,7% e VPN de 94,3%.",
+        "Nos 22 pacientes com carcinoma de assoalho da boca, não houve recorrência regional isolada, e sensibilidade e VPN foram de 100%."
+      ],
+      "c": "Os dados foram coletados prospectivamente, mas não há grupo comparador, e o subgrupo de assoalho da boca tem apenas 22 casos. A sensibilidade de 100% nesse subgrupo é uma estimativa imprecisa e requer confirmação em amostras maiores.",
+      "p": "O estudo sustenta o protocolo híbrido com dissecção superseletiva do nível I como opção promissora no assoalho da boca, alinhada às diretrizes europeias citadas. No Brasil, a adoção depende de acesso a medicina nuclear, SPECT/CT e ICG; o resumo não trata de disponibilidade.",
+      "doi": "10.1007/s00405-026-10735-6",
+      "pmid": "43066755",
+      "nota": 63.5,
+      "desenho": "prospectivo"
+    },
+    {
+      "id": "metanalise-cpap-e-superior-ao-dispositivo-de-avanco",
+      "sec": "sono",
+      "j": "Sleep medicine",
+      "pub": "2026-11-18",
+      "ev": "Revisão sistemática com metanálise (protocolo pré-registrado no PROSPERO)",
+      "tier": 0,
+      "muda": "disc",
+      "o": "CPAP melhora mais os parâmetros polissonográficos; dispositivo mandibular tem maior adesão em metanálise de 18 estudos",
+      "t": "Metanálise: CPAP é superior ao dispositivo de avanço mandibular nos parâmetros polissonográficos da apneia obstrutiva do sono, mas o dispositivo tem maior adesão",
+      "k": [
+        [
+          "DM -4,54",
+          "SpO2 mínima, com melhora no grupo CPAP"
+        ],
+        [
+          "DM 6,54",
+          "Índice de dessaturação de oxigênio, favorecendo CPAP"
+        ],
+        [
+          "DM 1,43",
+          "Adesão, maior no dispositivo mandibular"
+        ]
+      ],
+      "s30": "Revisão sistemática com metanálise de 18 estudos e 1.244 participantes com apneia obstrutiva do sono comparou dispositivo de avanço mandibular (DAM) e CPAP. O CPAP foi superior em SpO2 mínima (DM -4,54), índice de dessaturação de oxigênio (DM 6,54) e índice de despertares (DM 4,40); o DAM teve maior adesão (DM 1,43) e reduções modestas da pressão arterial. A heterogeneidade foi alta em vários desfechos (I² de até 85,4%).",
+      "q": "Como o dispositivo de avanço mandibular se compara ao CPAP em desfechos polissonográficos, de oxigenação, de pressão arterial e de adesão na apneia obstrutiva do sono?",
+      "f": {
+        "pop": "18 estudos incluídos, com 1.244 participantes com apneia obstrutiva do sono",
+        "des": "Revisão sistemática com metanálise, conforme PRISMA, com busca em seis bases de dados e protocolo registrado no PROSPERO (CRD420251081182); heterogeneidade avaliada por I² e metarregressão",
+        "int": "Dispositivo de avanço mandibular (DAM) vs. CPAP",
+        "desf": "Índice de apneia e hipopneia (IAH), SpO2 mínima, índice de dessaturação de oxigênio (ODI) e parâmetros de pressão arterial",
+        "lim": "Heterogeneidade elevada em alguns desfechos (I² = 85,4% no ODI e 77,5% no índice de despertares); os autores apontam a falta de ensaios de longo prazo com adesão monitorada objetivamente e desfechos cardiovasculares.",
+        "coi": "Os autores declararam não haver conflitos de interesse financeiros ou pessoais conhecidos."
+      },
+      "r": [
+        "SpO2 mínima: DM = -4,54 (IC 95%: -5,50 a -3,59; p < 0,01; I² = 50,2%), com melhora no grupo CPAP.",
+        "ODI: DM = 6,54 (IC 95%: 3,70 a 9,38; p < 0,01; I² = 85,4%), favorecendo o CPAP.",
+        "Índice de despertares: DM = 4,40 (IC 95%: 1,22 a 7,58; p < 0,01; I² = 77,5%), favorecendo o CPAP.",
+        "Adesão: DM = 1,43 (IC 95%: 1,10 a 1,77; p < 0,01; I² = 55,6%), significativamente maior no DAM, que também mostrou redução modesta e significativa em vários parâmetros de pressão arterial.",
+        "Metarregressão: IAH basal foi moderador significativo do efeito do tratamento (β = 0,82; IC 95%: 0,30 a 1,35; p < 0,01)."
+      ],
+      "c": "Confiança moderada a limitada: metanálise pré-registrada, mas com heterogeneidade alta em alguns desfechos e resumo sem detalhar o desenho dos estudos primários, o risco de viés ou a forma de medir a adesão.",
+      "p": "O estudo sustenta que o CPAP é superior nos parâmetros polissonográficos e o DAM tem maior adesão, e que a gravidade e a adesão esperada podem orientar a escolha. Faltam ensaios de longo prazo com desfechos cardiovasculares.",
+      "doi": "10.1016/j.sleep.2026.109361",
+      "pmid": "43067176",
+      "nota": 79.0,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "quase-metade-dos-pacientes-com-apneia-obstrutiva",
+      "sec": "sono",
+      "j": "Sleep medicine",
+      "pub": "2026-11-20",
+      "ev": "Coorte prospectiva em condições de vida real",
+      "tier": 2,
+      "muda": "disc",
+      "o": "45,5% abandonaram o dispositivo de avanço mandibular em 4,5 anos de seguimento.",
+      "t": "Quase metade dos pacientes com apneia obstrutiva do sono moderada a grave abandonou o dispositivo de avanço mandibular em 4,5 anos de seguimento",
+      "k": [
+        [
+          "45,5%",
+          "Interromperam o dispositivo em 4,5 anos"
+        ],
+        [
+          "58,5%",
+          "Das interrupções: benefício vs. efeitos desfavorável"
+        ],
+        [
+          "73,8%",
+          "Dos que pararam, migraram para PAP"
+        ]
+      ],
+      "s30": "Coorte prospectiva de 179 pacientes não obesos com apneia obstrutiva do sono moderada ou grave, sem comorbidades relevantes. Entre 143 avaliados, 65 (45,5%) interromperam o dispositivo de avanço mandibular em 4,5 anos: 58,5% por balanço desfavorável entre benefício e efeitos adversos e 41,5% por problemas dentários. Dos que pararam, 73,8% passaram à PAP. Fenótipo selecionado; 31 pacientes não puderam ser avaliados.",
+      "q": "Qual é a persistência de uso, a longo prazo, do dispositivo de avanço mandibular em pacientes de um fenótipo selecionado de apneia obstrutiva do sono moderada a grave, e por que o abandonam?",
+      "f": {
+        "pop": "179 pacientes não obesos com apneia obstrutiva do sono moderada (159) ou grave (20), sem comorbidades cardiovasculares/metabólicas significativas e/ou sonolência grave",
+        "des": "Coorte prospectiva em vida real; polissonografia basal, avaliação em 6 meses (poli(sono)grafia, escala de sonolência de Epworth e questionários de ronco) e convites anuais depois disso",
+        "int": "Dispositivo de avanço mandibular",
+        "desf": "Uso a longo prazo do dispositivo (interrupção da terapia) ao longo de 4,5 anos de observação; o resumo não declara formalmente um desfecho primário",
+        "lim": "Fenótipo selecionado de pacientes; 31 não puderam ser avaliados por perda de seguimento, além de 2 óbitos e 3 interrupções porque os sintomas deixaram de incomodar",
+        "coi": "Os autores declaram não ter conflitos de interesse financeiros ou pessoais conhecidos que pudessem influenciar o trabalho."
+      },
+      "r": [
+        "Coorte final de 143 pacientes avaliados, após 31 perdas de seguimento, 2 óbitos e 3 interrupções por sintomas (inclusive ronco) que deixaram de incomodar.",
+        "65 pacientes (45,5%) interromperam o dispositivo ao longo de 4,5 anos de observação.",
+        "Motivos da interrupção: balanço desfavorável entre benefício percebido e efeitos adversos subjetivos (58,5%) e problemas dentários (41,5%).",
+        "O único determinante clinicamente relevante da interrupção por balanço desfavorável foi IAH residual mais alto na polissonografia após a titulação; a proporção de interrupções por problemas dentários aumentou com o maior tempo de uso.",
+        "Após a interrupção, 73,8% passaram à terapia com PAP, com boa adesão."
+      ],
+      "c": "Coorte prospectiva em vida real, útil para descrever a persistência do tratamento, mas restrita a um fenótipo selecionado e com perdas de seguimento. Os achados podem não se estender a pacientes obesos ou com comorbidades.",
+      "p": "Os dados sustentam reavaliação periódica da eficácia (IAH residual) e vigilância odontológica no uso prolongado do dispositivo, com articulação entre médico e dentista, pois faltam diretrizes claras para interromper por problemas dentários. A PAP foi alternativa com boa adesão.",
+      "doi": "10.1016/j.sleep.2026.109377",
+      "pmid": "43085176",
+      "nota": 65.0,
+      "desenho": "prospectivo"
+    },
+    {
+      "id": "acetazolamida-com-oxigenio-suplementar-reduz-o-ganho",
+      "sec": "sono",
+      "j": "Chest",
+      "pub": "2026-11-21",
+      "ev": "Ensaio clínico randomizado, cego único, cruzado",
+      "tier": 1,
+      "muda": "disc",
+      "o": "Acetazolamida com oxigênio reduziu o fAHI em 55,2%, sem superar a acetazolamida isolada.",
+      "t": "Acetazolamida com oxigênio suplementar reduz o ganho de alça e o fAHI em 55,2% na apneia obstrutiva do sono, em ensaio pequeno",
+      "k": [
+        [
+          "-0,26",
+          "Variação do ganho de alça (LG1) com ACZO2"
+        ],
+        [
+          "-55,2%",
+          "Variação do fAHI com ACZO2 vs. placebo"
+        ],
+        [
+          "-3,4/h",
+          "fAHI: ACZO2 vs. acetazolamida isolada"
+        ]
+      ],
+      "s30": "Em 22 adultos com AOS moderada a grave, um ensaio cruzado comparou acetazolamida (500 mg/dia por 7 dias), oxigênio (3 L/min), a combinação (ACZO2) e placebo. A combinação reduziu o ganho de alça em -0,26 e o fAHI em 23,3/h (-55,2%), mas não superou a acetazolamida isolada quanto ao fAHI (-3,4/h). A principal ressalva é o tamanho pequeno da amostra.",
+      "q": "A combinação de acetazolamida e oxigênio suplementar reduz de forma expressiva o ganho de alça (instabilidade do controle ventilatório) e a gravidade da apneia obstrutiva do sono?",
+      "f": {
+        "pop": "22 participantes com AOS moderada a grave (15 homens e 7 mulheres).",
+        "des": "Ensaio clínico randomizado, cego único, cruzado; registro ACTRN12616001297415.",
+        "int": "Acetazolamida (500 mg/dia) ou placebo por 7 dias; nas últimas noites de cada período, duas noites de polissonografia com oxigênio (3 L/min) ou simulação (sham).",
+        "desf": "Ganho de alça (LG1) e índice de apneia e hipopneia baseado em fluxo (fAHI, eventos pontuados sem critérios de dessaturação ou despertar), avaliados por polissonografia.",
+        "lim": "Ensaio pequeno (22 participantes), cego único e com apenas 7 dias de tratamento com acetazolamida; o resumo não detalha outras limitações.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Em comparação com placebo mais simulação, acetazolamida e oxigênio em monoterapia reduziram significativamente tanto o LG1 quanto o IAH.",
+        "A combinação ACZO2 reduziu o LG1 em -0,26 (IC -0,32 a -0,20) e o reduziu ainda mais que a acetazolamida (-0,07; IC -0,13 a -0,01) e que o oxigênio isolado (-0,08; IC -0,14 a -0,02).",
+        "O ACZO2 reduziu o fAHI em -23,3/h (IC -26,6 a -13,1), ou -55,2% (IC -63,9 a -44,4).",
+        "O fAHI com ACZO2 não foi superior ao da acetazolamida isolada: -3,4/h (IC -8,5 a 1,6) e -14,6% (IC -31,1 a 5,8)."
+      ],
+      "c": "A evidência é preliminar: ensaio pequeno, cego único, com tratamento de curta duração e desfechos obtidos por polissonografia. A combinação não superou a acetazolamida isolada quanto ao fAHI, e o benefício clínico em longo prazo não foi avaliado.",
+      "p": "O estudo sugere que reduzir o ganho de alça pode diminuir a gravidade da AOS, mas é insuficiente para mudar a conduta. Serve de base para discussão e para ensaios maiores e mais longos; a acetazolamida isolada teve efeito semelhante sobre o fAHI.",
+      "doi": "10.1016/j.chest.2026.11.015",
+      "pmid": "43067377",
+      "nota": 61.5,
+      "desenho": "ecr"
+    },
+    {
+      "id": "antibioticos-orais-no-pos-operatorio-nao-se-associaram",
+      "sec": "face",
+      "j": "Facial plastic surgery & aesthetic medicine",
+      "pub": "2026-11-27",
+      "ev": "Ensaio clínico prospectivo, aberto e quase randomizado",
+      "tier": 2,
+      "muda": "nao",
+      "o": "Antibiótico oral pós-operatório não se associou a menos falhas do enxerto nasal: 10,8% vs. 11,7%.",
+      "t": "Antibióticos orais no pós-operatório não se associaram a maior sobrevida do enxerto de pele de espessura total em reconstrução nasal, em ensaio clínico quase randomizado",
+      "k": [
+        [
+          "10,8% vs. 11,7%",
+          "Falha do enxerto: com vs. sem antibiótico oral"
+        ],
+        [
+          "OR 0,91",
+          "OR bruta, IC 95%: 0,39 a 2,12"
+        ],
+        [
+          "1,8%",
+          "Falha completa do enxerto (4 pacientes)"
+        ]
+      ],
+      "s30": "Ensaio clínico prospectivo, aberto e quase randomizado (alocação pela paridade do número do prontuário) com 221 adultos submetidos a reconstrução nasal com enxerto de pele de espessura total, todos com antibioticoprofilaxia intravenosa em dose única. A falha do enxerto ocorreu em 10 de 93 (10,8%) com antibiótico oral pós-operatório e em 15 de 128 (11,7%) sem ele (OR 0,91; IC 95%: 0,39 a 2,12). Ressalva: alocação quase randomizada e sem cegamento.",
+      "q": "O antibiótico oral no pós-operatório melhora a sobrevida do enxerto de pele de espessura total em reconstrução nasal, em pacientes que já receberam antibioticoprofilaxia intravenosa?",
+      "f": {
+        "pop": "221 adultos submetidos a reconstrução nasal com enxerto de pele de espessura total (2011-2024); idade média de 66,2 anos (DP 12,0); 59,7% mulheres; 81,4% dos enxertos após excisão de carcinoma basocelular.",
+        "des": "Ensaio clínico prospectivo, aberto, quase randomizado, com alocação pela paridade do número do prontuário.",
+        "int": "Antibiótico oral pós-operatório (n = 93) vs. nenhum (n = 128); todos receberam antibioticoprofilaxia intravenosa em dose única no pré-operatório.",
+        "desf": "Qualquer falha do enxerto (perda tecidual além do epitélio), avaliada de 2 a 6 semanas após a cirurgia.",
+        "lim": "Alocação por paridade, que não equivale à randomização verdadeira, e ausência de cegamento; intervalo de confiança amplo.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Falha do enxerto: 10 de 93 (10,8%) com antibiótico oral vs. 15 de 128 (11,7%) sem antibiótico.",
+        "OR bruta de 0,91 (IC 95%: 0,39 a 2,12).",
+        "OR ajustada por idade, tabagismo, diabetes e tamanho do enxerto de 0,95 (IC 95%: 0,39 a 2,31), sem alterar o resultado.",
+        "Falha completa do enxerto em 4 pacientes (1,8%)."
+      ],
+      "c": "Confiança limitada: a alocação por paridade não equivale à randomização verdadeira e o estudo é aberto. O intervalo de confiança amplo não exclui diferença relevante em qualquer direção, embora a estimativa ajustada tenha sido concordante com a bruta.",
+      "p": "O estudo não identificou associação entre antibiótico oral pós-operatório e menor falha do enxerto nasal quando há antibioticoprofilaxia intravenosa, mas, isoladamente, não sustenta mudança de conduta. Pode subsidiar a discussão sobre o uso rotineiro e o uso racional de antimicrobianos; ensaios clínicos randomizados propriamente ditos seriam desejáveis.",
+      "doi": "10.1177/26893614261511345",
+      "pmid": "43104673",
+      "nota": 60.5,
+      "desenho": "prospectivo"
+    }
+  ],
+  "gerado_em": "2026-11-30T16:17:14Z",
+  "uso_api": {
+    "chamadas": 60,
+    "custo_estimado_usd": 1.58
+  }
+}
