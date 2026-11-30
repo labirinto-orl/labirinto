@@ -10,6 +10,7 @@ import datetime as dt
 import hashlib
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -25,6 +26,7 @@ TALLY = {"sim": ("muda algo agora", "mudam algo agora"), "disc": ("pode fomentar
          "nao": ("não muda nada agora", "não mudam nada agora")}
 TIERS = [["Metanálise", "MA"], ["Ensaio clínico randomizado", "ECR"], ["Estudo prospectivo", "Prosp."],
          ["Estudo retrospectivo", "Retro."], ["Consenso ou outro", "Cons."]]
+TIER_CURTO = ["Metanálise", "Ensaio randomizado", "Prospectivo", "Retrospectivo", "Consenso ou outro"]
 ALINHAMENTO = {"confirma": "Confirma a evidência prévia", "amplia": "Amplia a evidência prévia", "diverge": "Diverge da evidência prévia"}
 
 
@@ -39,8 +41,9 @@ def svg(path: str, fill: bool = False, cls: str = "") -> str:
     return f'<svg viewBox="0 0 24 24" {attrs} aria-hidden="true"{f" class={cls!r}" if cls else ""}>{path}</svg>'
 
 
-LOGO = ('<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">'
-        '<path d="M16 16.2c0-1.4 1.2-2.2 2.4-1.7 1.6.7 1.6 3.1.2 4.2-2 1.6-5.2.6-5.9-1.9-.9-3.2 1.7-6.1 4.9-6.1 4 0 6.6 3.8 5.6 7.6-1.1 4.3-6 6.6-10 4.8-4.6-2-6.4-7.8-3.9-12.1 2.3-4 7.4-5.6 11.6-3.9"/></svg>')
+ESPIRAL = "M7 25V7h18v18H11V11h10v10h-6v-6"  # espiral quadrada: labirinto e cóclea ao mesmo tempo
+LOGO = ('<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f'<path d="{ESPIRAL}"/></svg>')
 I_CASA = '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'
 I_BUSCA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
 I_MARCADOR = '<path d="M6 3h12v18l-6-4.5L6 21z"/>'
@@ -57,6 +60,9 @@ I_ADD = '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8
 I_PONTOS_H = '<circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/>'
 I_PONTOS_V = '<circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/>'
 I_INFO = '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
+I_X = '<path d="M6 6l12 12M18 6 6 18"/>'
+I_EMAIL = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>'
+I_LIVRO = '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>'
 SELO = {
     "disc": '<svg class="sel" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="var(--red)" stroke-width="2.2"/></svg>',
     "nao": '<svg class="sel" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -82,6 +88,45 @@ class Site:
         self.url = url.rstrip("/")
         self.host = (urlparse(self.url).netloc + urlparse(self.url).path).rstrip("/") or "labirinto"
         self.ppm = self.cfg["leitura"]["palavras_por_minuto"]
+        self.siglas = []
+        for tipo in ("numeros", "siglas"):
+            for d in config("siglas")[tipo]:
+                padrao = d.get("padrao") or r"(?<![\w-])" + re.escape(d["s"]) + r"(?![\w-])"
+                self.siglas.append({**d, "tipo": tipo, "re": re.compile(padrao)})
+        self.siglas.sort(key=lambda d: -len(d["s"]))
+
+    # ------------------------------------------------------------ siglas e números explicados
+
+    def marcar(self, texto: str, vistos: set) -> str:
+        """Escapa o texto e marca a primeira ocorrência de cada sigla ainda não vista nesta página.
+
+        A marca vira um termo tocável que mostra a explicação (sem depender de passar o mouse)."""
+        trechos = []
+        for d in self.siglas:
+            if d["s"] in vistos:
+                continue
+            m = d["re"].search(texto)
+            if m and not any(a < m.end() and m.start() < b for a, b, _ in trechos):
+                trechos.append((m.start(), m.end(), d))
+                vistos.add(d["s"])
+        saida, pos = [], 0
+        for a, b, d in sorted(trechos, key=lambda t: t[0]):
+            fim = a + 1 if d["s"] == "p" else b  # no valor de p, só a letra vira o termo
+            saida.append(e(texto[pos:a]))
+            saida.append(f'<abbr class="sg" tabindex="0" data-def="{e(d["explica"])}" data-nome="{e(d["nome"])}">{e(texto[a:fim])}</abbr>')
+            pos = fim
+        saida.append(e(texto[pos:]))
+        return "".join(saida)
+
+    def entenda(self, vistos: set, base: str) -> str:
+        achados = [d for tipo in ("numeros", "siglas") for d in self.siglas if d["tipo"] == tipo and d["s"] in vistos]
+        if not achados:
+            return ""
+        achados.sort(key=lambda d: (d["tipo"] != "numeros", d["s"].lower()))
+        itens = "".join(f'<div><dt>{e(d["s"])}<span>{e(d["nome"])}</span></dt><dd>{e(d["explica"])}</dd></div>' for d in achados)
+        return (f'<details class="entenda"><summary>{svg(I_INFO)}<span><b>Entenda os números e as siglas</b>'
+                f'<small>{len(achados)} termos desta matéria, explicados</small></span>{CHEV}</summary>'
+                f'<dl>{itens}</dl><p class="small"><a href="{base}glossario.html">Ver o glossário completo</a></p></details>')
 
     def pagina(self, rel: str, titulo: str, corpo: str, aba: str, descricao: str = "", topo: str | None = None,
                classe: str = "", og_tipo: str = "website", materia: str = "") -> str:
@@ -113,15 +158,15 @@ class Site:
 <title>{e(titulo_html)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canon)}">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#13294b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1526" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="{base}manifest.webmanifest">
 <link rel="icon" href="{base}icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{base}icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="{e(nome)}">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="{og_tipo}">
 <meta property="og:site_name" content="{e(nome)}">
 <meta property="og:title" content="{e(titulo if titulo != nome else self.cfg['lema'])}">
@@ -139,7 +184,7 @@ class Site:
 <body class="{classe}"{f' data-materia="{e(materia)}"' if materia else ""}>
 <header class="appbar"><div class="wrap">{barra}</div></header>
 <main id="conteudo">
-{self.guia_instalar(base, aberto=True) if (aba == "edicao" and topo is None) else ""}
+{"" if rel == "instalar.html" else self.faixa(base)}
 {corpo}
 </main>
 <nav class="tabbar" aria-label="Navegação principal">{abas}</nav>
@@ -148,21 +193,35 @@ class Site:
 </html>
 """
 
+    def chamada_news(self, base: str) -> str:
+        """Caixa de assinatura da newsletter. Com o Buttondown configurado, assina ali mesmo."""
+        u = self.cfg.get("buttondown_usuario")
+        h, m = self.cfg["envio"]["hora_local"].split(":")
+        hora = f"{int(h)}h" + ("" if m == "00" else m)
+        if u:
+            acao = (f'<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/{e(u)}" method="post" target="_blank">'
+                    f'<input type="email" name="email" required placeholder="seu@email.com" autocomplete="email" aria-label="Seu e-mail">'
+                    f'<input type="hidden" value="1" name="embed"><button class="cta" type="submit">Assinar grátis</button></form>')
+        else:
+            acao = f'<a class="cta" href="{base}assine.html">Quero receber</a>'
+        return (f'<section class="card news"><div class="news-top"><span class="news-ic">{svg(I_EMAIL)}</span>'
+                f'<div><h2>Receba toda segunda, às {hora}</h2><p>O essencial da semana no seu e-mail, em 2 minutos de leitura. Grátis.</p></div></div>{acao}</section>')
+
     def rodape(self) -> str:
         return (f'<footer class="foot"><div class="wrap">{e(self.cfg["lema"])} As matérias resumem estudos publicados e não substituem a leitura '
-                f'do artigo original nem a avaliação de cada paciente. Editor responsável: {e(self.cfg["editor"]["nome"])}.</div></footer>')
+                f'do artigo original nem a avaliação de cada paciente.</div></footer>')
 
     # ------------------------------------------------------------ edição
 
     def linha(self, it: dict, base: str) -> str:
         return (f'<li><a class="row" data-id="{it["id"]}" href="{base}materias/{it["id"]}.html">{SELO[it["muda"]]}'
-                f'<span class="txt">{e(it["o"])}<small>{e(it["j"])} · {fmt_pub(it.get("pub"))}</small></span>{CHEV}</a></li>')
+                f'<span class="txt">{e(it["o"])}<small>{TIER_CURTO[it["tier"]]} · {e(it["j"])} · {fmt_pub(it.get("pub"))}</small></span>{CHEV}</a></li>')
 
     def post(self, it: dict, base: str) -> str:
         url = f'{base}materias/{it["id"]}.html'
         return (f'<article class="card post" data-id="{it["id"]}"><div class="meta"><span class="tagarea">{e(self.area[it["sec"]]["s"])}</span>'
                 f'<span>{e(it["j"])}</span><span>{fmt_pub(it.get("pub"))}</span></div>'
-                f'<h3><a href="{url}">{e(it["t"])}</a></h3><div class="ev">{e(it["ev"])}</div><p>{e(it["s30"])}</p>{badge(it["muda"])}'
+                f'<h3><a href="{url}">{e(it["t"])}</a></h3><div class="ev">{e(it["ev"])}</div><p>{self.marcar(it["s30"], set())}</p>{badge(it["muda"])}'
                 f'<div class="actions"><button class="act" type="button" data-salvar="{it["id"]}" aria-pressed="false">{svg(I_MARCADOR)}<span>Salvar</span></button>'
                 f'<button class="act" type="button" data-compartilhar data-url="{url}" data-titulo="{e(it["t"])}">{svg(I_COMPARTILHAR)}<span>Compartilhar</span></button>'
                 f'<a class="act go" href="{url}">Matéria completa {svg(I_SETA)}</a></div></article>')
@@ -216,9 +275,11 @@ class Site:
 <div class="tally">{tally}</div>
 <p class="progresso" id="progresso" data-total="{len(ed["itens"])}" hidden></p>
 {v2}
+{self.chamada_news(base)}
 <button class="more10" type="button" data-ir-modo="10"><div><b>Leia mais</b><span>O resumo de 30 segundos de cada estudo, em cerca de {fmt_tempo(t10)}</span></div>{svg(I_SETA)}</button>
 </div>
 <div class="v10">{v10}
+{self.chamada_news(base)}
 <button class="more10" type="button" data-ir-modo="2"><div><b>Voltar ao resumo</b><span>A edição inteira em {fmt_tempo(t2)}</span></div>{svg(I_SETA)}</button>
 </div>
 </div>
@@ -237,50 +298,72 @@ class Site:
 
     # ------------------------------------------------------------ matéria
 
-    def materia(self, it: dict, ed: dict) -> str:
+    def materia(self, it: dict, ed: dict, ant: dict | None = None, prox: dict | None = None) -> str:
         rel = f"materias/{it['id']}.html"
         base = "../"
         a = self.area[it["sec"]]
         f = it["f"]
         n = palavras(" ".join([it["t"], it["s30"], it["q"], *it["r"], it["c"], it["p"], *f.values()]))
+        vistos: set = set()
+        mk = lambda t: self.marcar(t, vistos)  # noqa: E731  (primeira ocorrência de cada sigla vira termo explicado)
+        keys = "".join(f'<div class="key"><b>{e(v)}</b><span>{mk(r)}</span></div>' for v, r in it["k"])
+        s30 = mk(it["s30"])
+        q = mk(it["q"])
+        res = "".join(f"<li>{mk(x)}</li>" for x in it["r"])
+        conf = mk(it["c"])
+        prat = mk(it["p"])
         fichas = [("População", f["pop"]), ("Desenho", f["des"]), ("Intervenção ou exposição", f["int"]),
                   ("Desfecho primário", f["desf"]), ("Principal limitação", f["lim"]), ("Conflitos de interesse", f["coi"])]
+        ficha = "".join(f"<div><dt>{k}</dt><dd>{mk(v)}</dd></div>" for k, v in fichas)
         reg = it.get("registro")
         if reg:
-            fichas.append(("Registro do ensaio", f'<a href="{e(reg["url"])}" rel="noopener">{e(reg["nct"])}</a>'
-                           + (f' ({e(reg["status"].lower().replace("_", " "))})' if reg.get("status") else "")
-                           + (f'; patrocinador: {e(reg["patrocinador"])}' if reg.get("patrocinador") else "")))
-        ficha = "".join(f"<div><dt>{k}</dt><dd>{v if k == 'Registro do ensaio' else e(v)}</dd></div>" for k, v in fichas)
+            ficha += ("<div><dt>Registro do ensaio</dt><dd>" + f'<a href="{e(reg["url"])}" rel="noopener">{e(reg["nct"])}</a>'
+                      + (f' ({e(reg["status"].lower().replace("_", " "))})' if reg.get("status") else "")
+                      + (f'; patrocinador: {e(reg["patrocinador"])}' if reg.get("patrocinador") else "") + "</dd></div>")
         ctx = ""
         if it.get("contexto"):
             c = it["contexto"]
             refs = "".join(f'<li><a href="{e(r["url"])}" rel="noopener">{e(r["titulo"])}</a> {e(r.get("fonte", ""))} {e(r.get("ano", ""))}</li>' for r in c.get("refs", []))
             ctx = (f'<section class="ctx"><h2>No contexto da evidência</h2><p class="small muted" style="margin:0 0 6px">{e(ALINHAMENTO.get(c["alinhamento"], ""))}</p>'
-                   f'<p>{e(c["texto"])}</p>{f"<ol>{refs}</ol>" if refs else ""}<p class="small muted" style="margin:6px 0 0">Fonte: análise do {e(c.get("fonte", "OpenEvidence"))}, resumida pelo Labirinto.</p></section>')
+                   f'<p>{mk(c["texto"])}</p>{f"<ol>{refs}</ol>" if refs else ""}<p class="small muted" style="margin:6px 0 0">Fonte: análise do {e(c.get("fonte", "OpenEvidence"))}, resumida pelo Labirinto.</p></section>')
         rel_its = [i for i in ed["itens"] if i["sec"] == it["sec"] and i["id"] != it["id"]]
         relacionados = "".join(f'<a href="{i["id"]}.html">{e(i["o"])}</a>' for i in rel_its)
         doi = f"https://doi.org/{it['doi']}" if it.get("doi") else f"https://pubmed.ncbi.nlm.nih.gov/{it['pmid']}/"
+        seq = ""
+        if ant or prox:
+            seq = '<nav class="seq" aria-label="Continue lendo">'
+            if ant:
+                seq += (f'<a class="ant" href="{ant["id"]}.html"><small>{svg(I_VOLTAR)} Anterior · {e(self.area[ant["sec"]]["s"])}</small>'
+                        f'<span>{e(ant["o"])}</span></a>')
+            if prox:
+                seq += (f'<a class="prox" href="{prox["id"]}.html"><small>Próximo · {e(self.area[prox["sec"]]["s"])} {svg(I_SETA)}</small>'
+                        f'<span>{e(prox["o"])}</span></a>')
+            seq += "</nav>"
+        posicao = next((k for k, i in enumerate(ed["itens"], 1) if i["id"] == it["id"]), 0)
         corpo = f"""<div class="wrap matgrid mat">
 <article>
-<div class="meta">{e(a["n"])} · {e(it["j"])}, {fmt_pub(it.get("pub"))}. {e(it["ev"])}. Leitura de {fmt_tempo(tempo_leitura_seg(n, self.ppm))}.</div>
+<div class="meta"><span class="tagarea">{e(a["s"])}</span> {TIER_CURTO[it["tier"]]} · {e(it["j"])} · {fmt_pub(it.get("pub"))} · {fmt_tempo(tempo_leitura_seg(n, self.ppm))} de leitura</div>
 <h1>{e(it["t"])}</h1>
-<div class="keys">{"".join(f'<div class="key"><b>{e(v)}</b><span>{e(r)}</span></div>' for v, r in it["k"])}</div>
-<section class="s30"><b>Em 30 segundos</b><p>{e(it["s30"])}</p>{badge(it["muda"])}</section>
-<h2>Pergunta clínica</h2><p>{e(it["q"])}</p>
-<h2>Resultados</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in it["r"])}</ul>
-<h2>Quanto confiar</h2><p>{e(it["c"])}</p>
-<h2>Na prática</h2><p>{e(it["p"])}</p>
+<div class="keys">{keys}</div>
+<section class="s30"><b>Em 30 segundos</b><p>{s30}</p>{badge(it["muda"])}</section>
+<h2>Pergunta clínica</h2><p>{q}</p>
+<h2>Resultados</h2><ul>{res}</ul>
+<h2>Quanto confiar</h2><p>{conf}</p>
+<h2>Na prática</h2><p>{prat}</p>
 {ctx}
+<h2 class="fichatit">Ficha do estudo</h2><dl class="ficha">{ficha}</dl>
+{self.entenda(vistos, base)}
 <div class="matbar">
 <button class="act" type="button" data-salvar="{it["id"]}" aria-pressed="false">{svg(I_MARCADOR)}<span>Salvar</span></button>
 <button class="act" type="button" data-compartilhar data-titulo="{e(it["t"])}">{svg(I_COMPARTILHAR)}<span>Compartilhar</span></button>
 <a class="act" href="{e(doi)}" rel="noopener">{svg(I_LINK)}<span>Original</span></a>
 </div>
-<p class="note">Matéria escrita a partir do resumo do artigo (<a href="https://pubmed.ncbi.nlm.nih.gov/{it["pmid"]}/" rel="noopener">PMID {it["pmid"]}</a>), publicada na <a href="{base}edicoes/{ed["id"]}.html">edição nº {ed["num"]}</a>. O selo “Muda algo agora?” indica o que o estudo sustenta e não é recomendação para um paciente específico.</p>
+<p class="note">Matéria escrita a partir do resumo do artigo (<a href="https://pubmed.ncbi.nlm.nih.gov/{it["pmid"]}/" rel="noopener">PMID {it["pmid"]}</a>), estudo {posicao} de {len(ed["itens"])} da <a href="{base}edicoes/{ed["id"]}.html">edição nº {ed["num"]}</a>. O selo “Muda algo agora?” indica o que o estudo sustenta e não é recomendação para um paciente específico.</p>
+{seq}
 </article>
 <aside>
-<h2 style="font-size:21px;margin:22px 0 8px">Ficha do estudo</h2><dl class="ficha">{ficha}</dl>
 {f'<h2 style="font-size:19px;margin:22px 0 4px">Mais em {e(a["n"].lower())}</h2><div class="related">{relacionados}</div>' if relacionados else ""}
+{self.chamada_news(base)}
 </aside>
 </div>
 {self.rodape()}"""
@@ -318,31 +401,43 @@ class Site:
     def sobre(self, eds: list[dict]) -> str:
         c = self.cfg
         areas = ", ".join(a["n"] for a in self.areas)
+        news = "Receber por e-mail toda segunda" if c.get("buttondown_usuario") else "Newsletter por e-mail"
         corpo = f"""<div class="wrap page prose">
 <h1>{e(c["nome"])}</h1><p class="muted">{e(c["lema"])}</p>
 <ul class="menu">
 <li><a href="arquivo.html">{svg(I_ARQUIVO)}Edições anteriores ({len(eds)})</a></li>
-<li><a href="assine.html">{svg(I_SINO)}{"Receber por e-mail toda segunda" if c.get("buttondown_usuario") else "Newsletter por e-mail (em breve)"}</a></li>
-<li><a href="instalar.html">{svg(I_CELULAR)}Salvar o app na tela inicial</a></li>
-<li><a href="#expediente">{svg(I_INFO)}Expediente e método</a></li>
+<li><a href="assine.html">{svg(I_SINO)}{news}</a></li>
+<li><a href="instalar.html">{svg(I_CELULAR)}Salvar na tela de início</a></li>
+<li><a href="glossario.html">{svg(I_LIVRO)}Glossário: números e siglas</a></li>
+<li><a href="#metodo">{svg(I_INFO)}Como funciona</a></li>
 </ul>
-<h2 id="expediente">Expediente</h2>
-<p><b>Editor responsável:</b> {e(c["editor"]["nome"])}, {e(c["editor"]["descricao"])}.</p>
+<h2>O que é</h2>
+<p>Um resumo semanal, independente e gratuito, do que foi publicado em otorrinolaringologia. Toda segunda de manhã, os estudos que mais importam para a prática, em português, para ler no intervalo entre um paciente e outro.</p>
 <h2>Três profundidades de leitura</h2>
 <ul><li><b>Em 2 minutos:</b> o essencial da semana e uma linha por estudo, com o selo “Muda algo agora?”.</li>
 <li><b>Em 10 minutos:</b> o resumo de 30 segundos de cada estudo, por área.</li>
-<li><b>Matéria completa:</b> números-chave, pergunta clínica, ficha do estudo, resultados, quanto confiar e o que muda na prática.</li></ul>
+<li><b>Matéria completa:</b> números-chave, pergunta clínica, resultados, quanto confiar, o que muda na prática e a ficha do estudo. Toque numa sigla sublinhada para ver o que ela significa.</li></ul>
 <h2>Áreas</h2><p>{e(areas)}.</p>
-<h2>Como as matérias são escolhidas e escritas</h2>
-<ul><li>Toda semana, busca no PubMed em {len(config("fontes")["especialidade"])} revistas da especialidade e nas principais revistas gerais, para temas de otorrinolaringologia. Artigos retratados, cartas, editoriais e relatos de caso ficam de fora.</li>
-<li>Cada artigo recebe duas notas independentes de 0 a 100 (editor clínico e metodologista), considerando peso clínico, informação nova, força da evidência, alcance e aplicabilidade. Entram os melhores, com limite por área.</li>
-<li>A matéria é escrita só com o resumo do artigo. Um validador confere se cada número aparece no resumo, e um revisor padroniza a terminologia médica em português do Brasil segundo um glossário próprio.</li>
-<li>Quando disponível, o bloco “No contexto da evidência” situa o estudo em relação às diretrizes e à literatura prévia, com base em análise do OpenEvidence.</li>
-<li>O selo “Muda algo agora?” diz o que o estudo sustenta (sim, pode fomentar a discussão ou não). Não é recomendação para um paciente específico.</li>
-<li>O editor recebe a prévia no domingo à noite e pode retirar estudos ou segurar a edição antes da publicação, na segunda de manhã.</li></ul>
+<h2 id="metodo">Como os estudos são escolhidos e escritos</h2>
+<ul><li>Toda semana, a busca no PubMed cobre {len(config("fontes")["especialidade"])} revistas da especialidade e as principais revistas gerais, nos temas de otorrinolaringologia. Ficam de fora artigos retratados, cartas, editoriais e relatos de caso.</li>
+<li>Todos os artigos encontrados recebem duas notas independentes de 0 a 100, uma com olhar clínico e outra metodológico: peso clínico, informação nova, força da evidência, alcance e aplicabilidade. Entram os mais bem avaliados, com limite por área.</li>
+<li>Cada matéria é escrita só a partir do resumo do artigo. Um validador confere se cada número citado aparece no resumo, e a terminologia segue um glossário de português médico do Brasil.</li>
+<li>Quando disponível, o bloco “No contexto da evidência” situa o estudo em relação às diretrizes e à literatura anterior, com base no OpenEvidence.</li>
+<li>O selo “Muda algo agora?” diz o que o estudo sustenta: sim, pode fomentar a discussão ou não. Não é recomendação para um paciente específico.</li>
+<li>Uma revisão editorial confere cada edição antes da publicação.</li></ul>
 <h2>Correções</h2><p>Correções de substância ficam registradas no fim da matéria, com data e motivo. As matérias resumem estudos publicados e não substituem a leitura do artigo original nem a avaliação de cada paciente.</p>
 </div>{self.rodape()}"""
         return self.pagina("sobre.html", "Sobre", corpo, "mais", topo="Mais")
+
+    def glossario(self) -> str:
+        def bloco(tipo: str) -> str:
+            its = sorted((d for d in self.siglas if d["tipo"] == tipo), key=lambda d: d["s"].lower())
+            return "".join(f'<div id="g-{re.sub(r"[^a-z0-9]+", "-", d["s"].lower())}"><dt>{e(d["s"])}<span>{e(d["nome"])}</span></dt><dd>{e(d["explica"])}</dd></div>' for d in its)
+        corpo = f"""<div class="wrap page prose"><h1>Glossário</h1>
+<p class="muted">O que significam os números e as siglas que aparecem nas matérias. Nas matérias, toque numa sigla sublinhada para ver a explicação ali mesmo.</p>
+<h2>Como ler os números</h2><dl class="glos">{bloco("numeros")}</dl>
+<h2>Siglas e escalas</h2><dl class="glos">{bloco("siglas")}</dl></div>{self.rodape()}"""
+        return self.pagina("glossario.html", "Glossário", corpo, "mais", topo="Glossário")
 
     def arquivo(self, eds: list[dict]) -> str:
         linhas = "".join(
@@ -368,30 +463,13 @@ a edição nova aparece lá toda segunda de manhã.</p>
 <p class="small muted">Você recebe um e-mail de confirmação. O envio é feito pelo Buttondown.</p></div>"""
         return self.pagina("assine.html", "Assinar", corpo, "mais", topo="Assinar")
 
-    def guia_instalar(self, base: str, aberto: bool) -> str:
-        k = lambda ic, fill=False: f'<span class="ki">{svg(ic, fill)}</span>'
-        return f"""<div class="wrap"><details class="inst" id="inst" hidden{" open" if aberto else ""}>
-<summary><img src="{base}icons/icon-192.png" alt="" width="40" height="40"><span><b>Salve o Labirinto na tela inicial</b><small>Abre como app, em tela cheia. Leva 10 segundos.</small></span>{CHEV}</summary>
-<div class="so" role="group" aria-label="Seu celular"><button type="button" data-so="ios" aria-pressed="true">iPhone</button><button type="button" data-so="android" aria-pressed="false">Android</button></div>
-<div class="passo" data-painel="ios">
-<ol>
-<li>Toque em {k(I_PONTOS_H, True)} ao lado do endereço e depois em <b>Compartilhar</b> {k(I_COMPARTILHAR)}. <span class="muted">Em iPhones com iOS mais antigo, o botão Compartilhar já fica na barra de baixo.</span></li>
-<li>Role a lista e toque em <b>Adicionar à Tela de Início</b> {k(I_ADD)}.</li>
-<li>Deixe ligada a opção de abrir como app web e toque em <b>Adicionar</b>.</li>
-</ol>
-<p class="dica">Abriu pelo WhatsApp ou Instagram? Primeiro toque em <b>Abrir no Safari</b>.</p>
-</div>
-<div class="passo" data-painel="android" hidden>
-<button class="cta inst-um" type="button" id="inst-agora" hidden>{svg(I_CELULAR)} Instalar agora</button>
-<ol>
-<li>No Chrome, toque no menu {k(I_PONTOS_V, True)} no canto superior direito.</li>
-<li>Toque em <b>Adicionar à tela inicial</b> {k(I_ADD)} (ou <b>Instalar app</b>).</li>
-<li>Confirme em <b>Instalar</b>.</li>
-</ol>
-<p class="dica">No Samsung Internet: menu ≡ → <b>Adicionar página a</b> → <b>Tela inicial</b>. Abriu pelo WhatsApp? Toque em ⋮ → <b>Abrir no Chrome</b>.</p>
-</div>
-<div class="inst-rodape"><a href="{base}instalar.html">Ver o passo a passo com imagens</a><button type="button" id="inst-fechar">Não mostrar mais</button></div>
-</details></div>"""
+    def faixa(self, base: str) -> str:
+        """Linha fina no topo: salvar o site na tela de início, com o ícone do app ao lado."""
+        return (f'<div class="faixa" id="faixa" hidden><a class="fx-link" href="{base}instalar.html">'
+                f'<img src="{base}icons/icon-192.png" alt="" width="34" height="34">'
+                f'<span><b>Salve o Labirinto na tela de início</b><small id="fx-como">Toque em ⋯ › Compartilhar › Adicionar à Tela de Início</small></span></a>'
+                f'<button class="fx-instalar" type="button" id="inst-agora" hidden>Instalar</button>'
+                f'<button class="fx-x" type="button" id="fx-fechar" aria-label="Não mostrar mais">{svg(I_X)}</button></div>')
 
     def instalar(self) -> str:
         def tela(conteudo: str, legenda: str, n: int) -> str:
@@ -439,7 +517,7 @@ def manifest(cfg: dict) -> dict:
     return {
         "name": cfg["nome"], "short_name": cfg["nome"], "description": cfg["lema_curto"], "lang": "pt-BR",
         "start_url": "./index.html", "scope": "./", "display": "standalone", "orientation": "portrait",
-        "background_color": "#ffffff", "theme_color": "#ffffff", "categories": ["medical", "news", "education"],
+        "background_color": "#ffffff", "theme_color": "#13294b", "categories": ["medical", "news", "education"],
         "icons": [
             {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -497,8 +575,9 @@ def main(argv=None):
     escrever("index.html", site.edicao(atual, "index.html", agenda))
     for ed in eds:
         escrever(f"edicoes/{ed['id']}.html", site.edicao(ed, f"edicoes/{ed['id']}.html", agenda))
-        for it in ed["itens"]:
-            escrever(f"materias/{it['id']}.html", site.materia(it, ed))
+        its = ed["itens"]
+        for k, it in enumerate(its):
+            escrever(f"materias/{it['id']}.html", site.materia(it, ed, its[k - 1] if k else None, its[k + 1] if k + 1 < len(its) else None))
     escrever("busca.html", site.busca())
     escrever("salvos.html", site.salvos())
     escrever("agenda.html", site.agenda(agenda, hoje))
@@ -506,12 +585,13 @@ def main(argv=None):
     escrever("arquivo.html", site.arquivo(eds))
     escrever("assine.html", site.assine())
     escrever("instalar.html", site.instalar())
+    escrever("glossario.html", site.glossario())
     escrever("offline.html", site.simples("offline.html", "Sem conexão", "Você está sem internet. As edições e matérias que você já abriu, e as salvas, continuam disponíveis."))
     escrever("404.html", site.simples("404.html", "Página não encontrada", "O endereço pode ter mudado. Volte para a edição da semana ou use a busca."))
     escrever("busca.json", json.dumps(indice_busca(eds, site.area), ensure_ascii=False, separators=(",", ":")))
     escrever("manifest.webmanifest", json.dumps(manifest(cfg), ensure_ascii=False, indent=1))
     escrever("feed.xml", feed(site, eds))
-    paginas = ["", "busca.html", "agenda.html", "sobre.html", "arquivo.html", "assine.html", "instalar.html"] + \
+    paginas = ["", "busca.html", "agenda.html", "sobre.html", "arquivo.html", "assine.html", "instalar.html", "glossario.html"] + \
               [f"edicoes/{ed['id']}.html" for ed in eds] + [f"materias/{i['id']}.html" for ed in eds for i in ed["itens"]]
     escrever("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
              + "".join(f"<url><loc>{site.url}/{p}</loc></url>" for p in paginas) + "</urlset>\n")

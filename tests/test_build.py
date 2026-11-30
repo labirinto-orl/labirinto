@@ -32,10 +32,17 @@ class TestSite(unittest.TestCase):
             self.assertEqual(man["display"], "standalone")
             self.assertNotIn("__VERSAO__", (out / "sw.js").read_text())
             self.assertIn('class="estreia"', idx)
-            self.assertIn('id="inst"', idx)                       # guia de instalação na edição
+            self.assertIn('id="faixa"', idx)                      # linha "salve na tela de início" no topo
+            self.assertIn('class="card news"', idx)               # assinatura da newsletter em destaque
             mat = (out / "materias" / f"{ed['itens'][0]['id']}.html").read_text()
-            self.assertNotIn('id="inst"', mat)                    # e não nas matérias
             self.assertIn("data-materia=", mat)
+            self.assertIn('class="sg"', mat)                      # siglas tocáveis
+            self.assertIn('class="entenda"', mat)                 # "Entenda os números e as siglas"
+            self.assertIn('class="seq"', mat)                     # próximo estudo
+            self.assertTrue((out / "glossario.html").exists())
+            self.assertNotIn("editor", json.loads(Path("config/site.json").read_text()))  # o site não identifica ninguém
+            for pag in out.rglob("*.html"):
+                self.assertNotIn("Editor responsável", pag.read_text(), pag.name)
             self.assertIn("data-tamanho", mat)
             self.assertIn("https://gabriel.github.io/labirinto/materias/", (out / "feed.xml").read_text())
             self.assertIn("gabriel.github.io/labirinto", (out / "instalar.html").read_text())

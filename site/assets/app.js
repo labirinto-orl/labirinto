@@ -158,10 +158,11 @@ $$("[data-tamanho]").forEach(b => b.addEventListener("click", () => {
   toast(["Texto no tamanho normal", "Texto maior", "Texto bem maior"][f]);
 }));
 
-/* guia para salvar na tela inicial */
+/* faixa no topo: salvar na tela de início (e a página ilustrada instalar.html) */
 let pedido = null;
 const ua = navigator.userAgent;
 const ehAndroid = /android/i.test(ua);
+const ehApp = /Instagram|FBAN|FBAV|WhatsApp|Line\//i.test(ua);
 const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 let fechado = false; try { fechado = localStorage.getItem("labirinto-instalar") === "nao"; } catch (e) {}
 const escolherSO = so => {
@@ -170,15 +171,16 @@ const escolherSO = so => {
 };
 $$("[data-so]").forEach(b => b.addEventListener("click", () => escolherSO(b.dataset.so)));
 escolherSO(ehAndroid ? "android" : "ios");
-const guia = $("#inst");
+const faixa = $("#faixa");
 const celular = matchMedia("(pointer: coarse)").matches || innerWidth < 1000;
-if (guia && !instalado && !fechado && celular) {
-  guia.hidden = false;
-  let visto = false; try { visto = localStorage.getItem("labirinto-guia-visto") === "1"; localStorage.setItem("labirinto-guia-visto", "1"); } catch (e) {}
-  if (visto && !pedido) guia.open = false;  /* aberto só na primeira visita; depois fica recolhido no topo */
+if (faixa && !instalado && !fechado && celular) {
+  const como = $("#fx-como");
+  if (como) como.textContent = ehApp ? (ehAndroid ? "Primeiro toque em ⋮ › Abrir no Chrome" : "Primeiro toque em ⋯ › Abrir no Safari")
+    : ehAndroid ? "Toque em ⋮ › Adicionar à tela inicial" : "Toque em ⋯ › Compartilhar › Adicionar à Tela de Início";
+  faixa.hidden = false;
 }
-$("#inst-fechar")?.addEventListener("click", () => {
-  guia.hidden = true;
+$("#fx-fechar")?.addEventListener("click", () => {
+  if (faixa) faixa.hidden = true;
   try { localStorage.setItem("labirinto-instalar", "nao"); } catch (e) {}
   toast("Tudo bem. O passo a passo fica no menu Mais.");
 });
@@ -186,10 +188,36 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido
 document.addEventListener("click", async e => {
   const b = e.target.closest("#inst-agora"); if (!b || !pedido) return;
   pedido.prompt(); const r = await pedido.userChoice; pedido = null;
-  if (r.outcome === "accepted") { if (guia) guia.hidden = true; toast("Pronto! O Labirinto está na sua tela inicial."); }
+  if (r.outcome === "accepted") { if (faixa) faixa.hidden = true; toast("Pronto! O Labirinto está na sua tela de início."); }
 });
-window.addEventListener("appinstalled", () => { if (guia) guia.hidden = true; });
+window.addEventListener("appinstalled", () => { if (faixa) faixa.hidden = true; });
 if (instalado && $("#inst-pronto")) $("#inst-pronto").hidden = false;
+
+/* siglas: toque para ver o que significam */
+let balao = null, aberto = null;
+const fecharBalao = () => { if (balao) balao.remove(); balao = null; if (aberto) aberto.setAttribute("aria-expanded", "false"); aberto = null; };
+const abrirBalao = el => {
+  fecharBalao(); aberto = el; el.setAttribute("aria-expanded", "true");
+  balao = document.createElement("div"); balao.className = "balao"; balao.setAttribute("role", "tooltip");
+  balao.innerHTML = `<b>${esc(el.textContent)}: ${esc(el.dataset.nome)}</b>${esc(el.dataset.def)}`;
+  document.body.appendChild(balao);
+  const r = el.getBoundingClientRect(), w = balao.offsetWidth, h = balao.offsetHeight;
+  const x = Math.min(Math.max(r.left + r.width / 2 - w / 2, 12), innerWidth - w - 12);
+  const cima = r.bottom + h + 10 > innerHeight - 80;
+  balao.style.left = (x + scrollX) + "px";
+  balao.style.top = ((cima ? r.top - h - 8 : r.bottom + 8) + scrollY) + "px";
+};
+document.addEventListener("click", e => {
+  const el = e.target.closest("abbr.sg");
+  if (el) { e.preventDefault(); if (aberto === el) fecharBalao(); else abrirBalao(el); return; }
+  if (!e.target.closest(".balao")) fecharBalao();
+});
+document.addEventListener("keydown", e => {
+  const el = e.target.closest && e.target.closest("abbr.sg");
+  if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrirBalao(el); }
+  if (e.key === "Escape") fecharBalao();
+});
+addEventListener("scroll", () => { if (balao) fecharBalao(); }, { passive: true });
 
 /* offline */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
