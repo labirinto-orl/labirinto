@@ -8,7 +8,7 @@ import urllib.request
 
 from .util import log
 
-UA = {"User-Agent": "Labirinto/1.0 (mailto:%s)" % os.environ.get("NCBI_EMAIL", "contato@labirinto.com.br")}
+UA = {"User-Agent": "Labirinto/1.0 (mailto:%s)" % os.environ.get("NCBI_EMAIL", "contato@labirinto-orl.org")}
 
 
 def _json(url: str, dados: dict | None = None, cabecalhos: dict | None = None, timeout: int = 60):

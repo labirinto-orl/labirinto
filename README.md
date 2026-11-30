@@ -24,12 +24,14 @@ Site semanal que se monta sozinho: toda semana o robô busca os estudos novos de
 | Robô | Quando roda | O que faz |
 | --- | --- | --- |
 | **0. Começar** | Quando você manda | Confere chave, crédito, PubMed e GitHub Pages; mostra o que falta em português e publica o site |
-| **1. Preparar edição** | Domingo, 19h17 | Monta a edição e manda a prévia por e-mail |
-| **2. Publicar edição** | Segunda, 6h23, e a cada resposta sua ao e-mail da prévia | Lê seus comandos e publica (ou segura) |
+| **1. Preparar edição** | Domingo, 19h17 (nova tentativa às 22h47 se a primeira falhar) | Monta a edição e manda a prévia por e-mail. Disparado à mão com a caixa **ensaio** marcada, faz tudo e manda uma prévia de teste, sem publicar nem guardar nada |
+| **2. Publicar edição** | Segunda, 6h23 (nova tentativa às 9h53), e a cada resposta sua ao e-mail da prévia | Lê seus comandos e publica (ou segura); às 9h53 também atualiza o site |
 | **3. Atualizar o site** | Quando algo muda em `data/`, `config/` ou `site/` | Gera e publica o site |
 | **Conferir edição** | Quando você manda | Refaz a busca do período de uma edição, dá nota a todos os artigos e mostra o que ficou de fora |
 | **Reforçar edição** | Quando você manda | Tira estudos de uma edição e escreve matérias para outros, pelo PMID |
 | **Testes** | A cada mudança | Confere o código |
+
+**Se algo der errado, você recebe um e-mail** com o título “⚠️ Labirinto: …”, dizendo o motivo em português (por exemplo, falta de crédito na API do Claude ou o PubMed fora do ar) e o que fazer. O aviso fecha sozinho quando a próxima edição sai. Sem esse e-mail, está tudo funcionando.
 
 ## Contas e custos
 

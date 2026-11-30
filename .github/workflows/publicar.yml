@@ -2,9 +2,12 @@ name: 2. Publicar edição (segunda)
 
 # Roda na segunda de manhã e também sempre que o editor responde ao e-mail da prévia
 # (SEGURAR, REMOVER n, MANTER n, PUBLICAR). Só os comentários do dono do repositório contam.
+# A segunda execução da manhã (9:53) é uma rede de segurança: publica se a primeira não conseguiu e
+# atualiza o site de qualquer forma (a agenda tira os eventos que já passaram).
 on:
   schedule:
-    - cron: "23 9 * * 1"   # segunda, 06:23 em Brasília (09:23 UTC)
+    - cron: "23 9 * * 1"    # segunda, 06:23 em Brasília (09:23 UTC)
+    - cron: "53 12 * * 1"   # segunda, 09:53 em Brasília: nova tentativa e atualização do site
   workflow_dispatch:
   issue_comment:
     types: [created]
@@ -27,6 +30,7 @@ jobs:
        github.event.issue.state == 'open' &&
        github.event.comment.author_association == 'OWNER')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       publicou: ${{ steps.agir.outputs.publicou }}
     steps:
@@ -49,15 +53,24 @@ jobs:
           git config user.name "Labirinto (automático)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           export LABIRINTO_URL=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null || true)
+          mkdir -p tmp
           if [ -z "$ISSUE" ]; then
             ISSUE=$(gh issue list --label edicao --state open --json number --jq 'sort_by(.number) | last | .number // empty')
           fi
           if [ -z "$ISSUE" ]; then
             echo "Nenhuma prévia aguardando publicação."
             echo "publicou=nao" >> "$GITHUB_OUTPUT"
+            if [ "$EVENTO" = "schedule" ]; then
+              python -m pipeline.editor faltou > tmp/faltou.md
+              ABERTO=$(gh issue list --label alerta --state open --json number --jq '.[0].number // empty')
+              if [ -s tmp/faltou.md ] && [ -z "$ABERTO" ]; then
+                gh label create alerta --color d93f0b --description "Algo precisa da sua atenção" --force
+                gh issue create --title "⚠️ Labirinto: a edição desta semana não saiu" --body-file tmp/faltou.md \
+                  --label alerta --assignee "$GITHUB_REPOSITORY_OWNER"
+              fi
+            fi
             exit 0
           fi
-          mkdir -p tmp
           gh issue view "$ISSUE" --json number,body,comments > tmp/issue.json
           git fetch origin '+refs/heads/edicao/*:refs/remotes/origin/edicao/*'
           python -m pipeline.editor revisar --issue tmp/issue.json --evento "$EVENTO"
@@ -69,9 +82,17 @@ jobs:
               python -m pipeline.checar
               git add data/edicoes
               git commit -m "Edição nº $EDICAO_NUM ($EDICAO_ID)"
-              git push origin HEAD:main
+              GRAVOU=nao
+              for tentativa in 1 2 3; do
+                if git pull --rebase origin main && git push origin HEAD:main; then GRAVOU=sim; break; fi
+                sleep 10
+              done
+              if [ "$GRAVOU" != sim ]; then echo "::error::Não consegui gravar a edição no repositório."; exit 1; fi
               git push origin --delete "edicao/$EDICAO_ID" || true
               gh issue close "$ISSUE" --comment "$(cat tmp/resposta.md)"
+              for n in $(gh issue list --label alerta --state open --json number --jq '.[].number'); do
+                gh issue close "$n" --comment "Resolvido: a edição nº $EDICAO_NUM foi publicada."
+              done
               echo "publicou=sim" >> "$GITHUB_OUTPUT"
               ;;
             responder)
@@ -85,5 +106,27 @@ jobs:
 
   site:
     needs: revisar
-    if: needs.revisar.outputs.publicou == 'sim'
+    if: needs.revisar.outputs.publicou == 'sim' || github.event.schedule == '53 12 * * 1'
     uses: ./.github/workflows/site.yml
+
+  alertar:
+    needs: [revisar, site]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Avisar o editor por e-mail que a publicação falhou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "O robô de publicação **falhou** nesta execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "- Se a prévia desta semana continua aberta, responda \`PUBLICAR\` nela para tentar de novo."
+            echo "- Se a edição já aparece em https://labirinto-orl.org, está tudo certo e este aviso pode ser fechado."
+            echo "- Se a edição não aparece no site, abra **Actions → 3. Atualizar o site → Run workflow**."
+            echo
+            echo "Às 9h53 de segunda o robô também tenta de novo sozinho."
+          } > alerta.md
+          gh label create alerta --repo "$GITHUB_REPOSITORY" --color d93f0b --description "Algo precisa da sua atenção" --force
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ Labirinto: a publicação da edição falhou" \
+            --body-file alerta.md --label alerta --assignee "$GITHUB_REPOSITORY_OWNER"

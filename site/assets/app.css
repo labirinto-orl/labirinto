@@ -219,7 +219,11 @@ form.sub input[type=email]{width:100%;font:16px "Public Sans",system-ui,sans-ser
 .keys{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px 16px;padding:2px 16px;scrollbar-width:none}
 .keys::-webkit-scrollbar{display:none}
 .key{flex:0 0 min(64%,230px);scroll-snap-align:start;background:var(--brandsoft);border-radius:16px;padding:13px 15px;display:grid;gap:3px;align-content:start}
-.key b{font:600 26px/1.05 Newsreader,Georgia,serif;color:var(--brand)}
+.key b{font:600 26px/1.05 Newsreader,Georgia,serif;color:var(--brand);overflow-wrap:anywhere}
+.key b.longo{font-size:20px;line-height:1.15}
+.correcoes{margin:22px 0 0;padding:12px 15px;border-left:3px solid var(--brand);background:var(--brandsoft);border-radius:0 12px 12px 0}
+.correcoes h2{font-size:17px;margin:0 0 6px}
+.correcoes ul{margin:0;padding-left:18px;font-size:15px}
 .key span{font-size:13.5px;color:var(--mute);line-height:1.35}
 .s30{background:var(--bg2);border-radius:18px;padding:15px 17px;margin-bottom:6px}
 .s30 b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}

@@ -126,6 +126,23 @@ def id_semana(d: dt.date) -> str:
     return f"{ano}-W{semana:02d}"
 
 
+def hoje_brasilia() -> dt.date:
+    """Data de hoje no horário de Brasília (UTC-3; o Brasil não tem horário de verão desde 2019)."""
+    return (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).date()
+
+
+def segunda_alvo(hoje: dt.date, publicadas: set[str] | frozenset[str] = frozenset()) -> dt.date:
+    """Segunda-feira da edição a preparar.
+
+    De terça a domingo, é a próxima segunda. Na própria segunda, é o mesmo dia enquanto a edição dele ainda não
+    saiu (por exemplo, numa nova tentativa de madrugada); depois de publicada, passa para a segunda seguinte.
+    """
+    seg = hoje + dt.timedelta(days=(7 - hoje.weekday()) % 7)
+    while id_semana(seg) in publicadas:
+        seg += dt.timedelta(days=7)
+    return seg
+
+
 _SOLTAS = {"a", "o", "as", "os", "ao", "aos", "de", "da", "do", "das", "dos", "e", "em", "na", "no", "nas", "nos", "com", "por", "para", "que", "um", "uma"}
 
 

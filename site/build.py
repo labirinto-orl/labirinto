@@ -17,8 +17,14 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline.util import (publico, DADOS, RAIZ, config, data_longa, edicoes, fmt_pub, fmt_tempo, ler_json,  # noqa: E402
+from pipeline.util import (publico, DADOS, RAIZ, config, data_longa, edicoes, fmt_pub, ler_json,  # noqa: E402
                            palavras, palavras_completa, palavras_resumo, tempo_leitura_seg, url_site)
+
+
+def fmt_tempo(seg: int) -> str:
+    """Tempo de leitura para o leitor, em minutos redondos ("9 min"); menos de um minuto vira "1 min"."""
+    return f"{max(1, round(seg / 60))} min"
+
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 MUDA = {"sim": "Sim", "disc": "Pode fomentar a discussão", "nao": "Não"}
@@ -131,9 +137,9 @@ class Site:
                 f'<dl>{itens}</dl><p class="small"><a href="{base}glossario.html">Ver o glossário completo</a></p></details>')
 
     def pagina(self, rel: str, titulo: str, corpo: str, aba: str, descricao: str = "", topo: str | None = None,
-               classe: str = "", og_tipo: str = "website", materia: str = "") -> str:
+               classe: str = "", og_tipo: str = "website", materia: str = "", absoluto: bool = False) -> str:
         prof = rel.count("/")
-        base = "../" * prof
+        base = f"{self.url}/" if absoluto else "../" * prof
         nome = self.cfg["nome"]
         desc = descricao or self.cfg["lema_curto"]
         titulo_html = f"{titulo} · {nome}" if titulo != nome else f"{nome}: {self.cfg['lema_curto']}"
@@ -301,7 +307,7 @@ class Site:
         n = palavras(" ".join([it["t"], it["s30"], it["q"], *it["r"], it["c"], it["p"], *f.values()]))
         vistos: set = set()
         mk = lambda t: self.marcar(t, vistos)  # noqa: E731  (primeira ocorrência de cada sigla vira termo explicado)
-        keys = "".join(f'<div class="key"><b>{e(v)}</b><span>{mk(r)}</span></div>' for v, r in it["k"])
+        keys = "".join(f'<div class="key"><b{" class=longo" if len(v) > 10 else ""}>{e(v)}</b><span>{mk(r)}</span></div>' for v, r in it["k"])
         s30 = mk(it["s30"])
         q = mk(it["q"])
         res = "".join(f"<li>{mk(x)}</li>" for x in it["r"])
@@ -347,13 +353,14 @@ class Site:
 <h2>Na prática</h2><p>{prat}</p>
 {ctx}
 <h2 class="fichatit">Ficha do estudo</h2><dl class="ficha">{ficha}</dl>
+{self.correcoes(it)}
 {self.entenda(vistos, base)}
 <div class="matbar">
 <button class="act" type="button" data-salvar="{it["id"]}" aria-pressed="false">{svg(I_MARCADOR)}<span>Salvar</span></button>
 <button class="act" type="button" data-compartilhar data-titulo="{e(it["t"])}">{svg(I_COMPARTILHAR)}<span>Compartilhar</span></button>
 <a class="act" href="{e(doi)}" rel="noopener">{svg(I_LINK)}<span>Original</span></a>
 </div>
-<p class="note">Matéria escrita a partir do resumo do artigo (<a href="https://pubmed.ncbi.nlm.nih.gov/{it["pmid"]}/" rel="noopener">PMID {it["pmid"]}</a>), estudo {posicao} de {len(ed["itens"])} da <a href="{base}edicoes/{ed["id"]}.html">edição nº {ed["num"]}</a>. O selo “Muda algo agora?” indica o que o estudo sustenta e não é recomendação para um paciente específico.</p>
+<p class="note">Matéria escrita com auxílio de inteligência artificial a partir do resumo do artigo (<a href="https://pubmed.ncbi.nlm.nih.gov/{it["pmid"]}/" rel="noopener">PMID {it["pmid"]}</a>), com os números conferidos automaticamente contra o resumo; estudo {posicao} de {len(ed["itens"])} da <a href="{base}edicoes/{ed["id"]}.html">edição nº {ed["num"]}</a>. O selo “Muda algo agora?” indica o que o estudo sustenta e não é recomendação para um paciente específico.</p>
 {seq}
 </article>
 <aside>
@@ -363,6 +370,15 @@ class Site:
 </div>
 {self.rodape()}"""
         return self.pagina(rel, it["t"], corpo, "edicao", descricao=it["s30"], topo=a["n"], og_tipo="article", materia=it["id"])
+
+    @staticmethod
+    def correcoes(it: dict) -> str:
+        """Correções registradas na matéria: lista de {"data": "AAAA-MM-DD", "texto": "..."}."""
+        cs = it.get("correcoes") or []
+        if not cs:
+            return ""
+        linhas = "".join(f'<li><b>{e(c["data"][8:10])}/{e(c["data"][5:7])}/{e(c["data"][:4])}:</b> {e(c["texto"])}</li>' for c in cs)
+        return f'<section class="correcoes"><h2>Correções</h2><ul>{linhas}</ul></section>'
 
     # ------------------------------------------------------------ páginas fixas
 
@@ -384,7 +400,7 @@ class Site:
         return self.pagina("salvos.html", "Salvos", corpo, "salvos", topo="Salvos")
 
     def agenda(self, agenda: list[dict], hoje: dt.date) -> str:
-        futuros = [g for g in agenda if dt.date.fromisoformat(g["fim"]) >= hoje]
+        futuros = sorted((g for g in agenda if dt.date.fromisoformat(g["fim"]) >= hoje), key=lambda g: (g["inicio"], g["n"]))
         meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
         blocos, atual = [], None
         for g in futuros:
@@ -436,12 +452,12 @@ class Site:
 <li><b>Matéria completa:</b> números-chave, pergunta clínica, resultados, quanto confiar, o que muda na prática e a ficha do estudo. Toque numa sigla sublinhada para ver o que ela significa.</li></ul>
 <h2>Áreas</h2><p>{e(areas)}.</p>
 <h2 id="metodo">Como os estudos são escolhidos e escritos</h2>
-<ul><li>Toda semana, a busca no PubMed cobre {len(config("fontes")["especialidade"])} revistas da especialidade e as principais revistas gerais, nos temas de otorrinolaringologia. Ficam de fora artigos retratados, cartas, editoriais e relatos de caso.</li>
-<li>Todos os artigos encontrados recebem duas notas independentes de 0 a 100, uma com olhar clínico e outra metodológico: peso clínico, informação nova, força da evidência, alcance e aplicabilidade. Entram os mais bem avaliados, com limite por área.</li>
-<li>Cada matéria é escrita só a partir do resumo do artigo. Um validador confere se cada número citado aparece no resumo, e a terminologia segue um glossário de português médico do Brasil.</li>
+<ul><li>Toda semana, a busca no PubMed cobre {len(config("fontes")["especialidade"])} revistas da especialidade, as principais revistas gerais nos temas de otorrinolaringologia e diretrizes e consensos de otorrino publicados em qualquer revista. Ficam de fora artigos retratados, cartas, editoriais e relatos de caso.</li>
+<li>Todos os artigos encontrados recebem duas notas independentes de 0 a 100, uma com olhar clínico e outra metodológico: peso clínico, informação nova, força da evidência, alcance e aplicabilidade. Entram os mais bem avaliados, com limite por área, e diretrizes e consensos formais têm prioridade.</li>
+<li>As notas e as matérias são produzidas com auxílio de inteligência artificial (Claude, da Anthropic), sempre a partir do título e do resumo publicados de cada artigo. Um validador automático confere se cada número citado aparece no resumo, e a terminologia segue um glossário de português médico do Brasil.</li>
 <li>Quando disponível, o bloco “No contexto da evidência” situa o estudo em relação às diretrizes e à literatura anterior, com base no OpenEvidence.</li>
 <li>O selo “Muda algo agora?” diz o que o estudo sustenta: sim, pode fomentar a discussão ou não. Não é recomendação para um paciente específico.</li>
-<li>Uma revisão editorial confere cada edição antes da publicação.</li></ul>
+<li>Antes de ir ao ar, cada edição passa por essas checagens automáticas e fica disponível para revisão editorial.</li></ul>
 <h2>Correções</h2><p>Correções de substância ficam registradas no fim da matéria, com data e motivo. As matérias resumem estudos publicados e não substituem a leitura do artigo original nem a avaliação de cada paciente.</p>
 </div>{self.rodape()}"""
         return self.pagina("sobre.html", "Sobre", corpo, "mais", topo="Mais")
@@ -506,9 +522,11 @@ class Site:
 </div>{self.rodape()}"""
         return self.pagina("instalar.html", "Salvar na tela inicial", corpo, "mais", topo="Instalar o app")
 
-    def simples(self, rel: str, titulo: str, texto: str) -> str:
-        corpo = f'<div class="wrap page"><h1>{e(titulo)}</h1><p class="muted">{texto}</p><p><a class="cta" href="index.html">Ir para a edição</a></p></div>'
-        return self.pagina(rel, titulo, corpo, "edicao", topo=titulo)
+    def simples(self, rel: str, titulo: str, texto: str, absoluto: bool = False) -> str:
+        """Página curta. Com absoluto=True os endereços não dependem da pasta (necessário na 404, servida em qualquer pasta)."""
+        base = f"{self.url}/" if absoluto else ""
+        corpo = f'<div class="wrap page"><h1>{e(titulo)}</h1><p class="muted">{texto}</p><p><a class="cta" href="{base}index.html">Ir para a edição</a></p></div>'
+        return self.pagina(rel, titulo, corpo, "edicao", topo=titulo, absoluto=absoluto)
 
 
 # ---------------------------------------------------------------- arquivos auxiliares
@@ -586,7 +604,7 @@ def main(argv=None):
     escrever("instalar.html", site.instalar())
     escrever("glossario.html", site.glossario())
     escrever("offline.html", site.simples("offline.html", "Sem conexão", "Você está sem internet. As edições e matérias que você já abriu, e as salvas, continuam disponíveis."))
-    escrever("404.html", site.simples("404.html", "Página não encontrada", "O endereço pode ter mudado. Volte para a edição da semana ou use a busca."))
+    escrever("404.html", site.simples("404.html", "Página não encontrada", "O endereço pode ter mudado. Volte para a edição da semana ou use a busca.", absoluto=True))
     escrever("busca.json", json.dumps(indice_busca(eds, site.area), ensure_ascii=False, separators=(",", ":")))
     escrever("manifest.webmanifest", json.dumps(manifest(cfg), ensure_ascii=False, indent=1))
     escrever("feed.xml", feed(site, eds))

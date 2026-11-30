@@ -8,8 +8,8 @@ import argparse
 import datetime as dt
 
 from . import claude, fontes_externas as fx, prompts, pubmed, redacao, triagem
-from .util import (EDICOES, TMP, config, data_curta, edicoes, fmt_pub, fmt_tempo, id_semana, log,
-                   palavras_completa, palavras_resumo, proxima_segunda, salvar_json, tempo_leitura_seg)
+from .util import (EDICOES, TMP, config, data_curta, edicoes, fmt_pub, fmt_tempo, hoje_brasilia, id_semana, log,
+                   palavras_completa, palavras_resumo, salvar_json, segunda_alvo, tempo_leitura_seg)
 from .validar import numeros_sem_fonte, termos_proibidos
 
 SIMBOLO = {"sim": "▲", "disc": "○", "nao": "×"}
@@ -26,7 +26,13 @@ def abertura(itens: list[dict], areas: list[dict], glossario: dict, modelo: str)
         usuario = prompts.usuario_edicao(itens, areas)
         if problemas:
             usuario += "\n\nCorrija: " + "; ".join(problemas)
-        resp = claude.chamar(modelo, prompts.sistema_edicao(glossario), usuario, prompts.ESQUEMA_EDICAO, max_tokens=3000)
+        try:
+            resp = claude.chamar(modelo, prompts.sistema_edicao(glossario), usuario, prompts.ESQUEMA_EDICAO, max_tokens=3000)
+        except claude.ErroFatal:
+            raise
+        except Exception as erro:
+            log(f"Abertura: erro na API ({type(erro).__name__}: {erro})")
+            break
         ess = resp["essencial"][:3]
         leads = {l["area"]: l["texto"] for l in resp["leads"]}
         problemas = []
@@ -61,27 +67,43 @@ def janela_busca(hoje: dt.date, anteriores: list[dict], sel: dict) -> dt.date:
 
 
 def previa(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, list[str]]], n_cand: int, t2: int, t10: int,
-           cobertura: dict | None = None, avaliados: list[dict] | None = None) -> str:
-    """Texto da prévia que chega ao editor por e-mail (issue do GitHub). Os estudos vão numerados para o REMOVER."""
+           cobertura: dict | None = None, avaliados: list[dict] | None = None, ensaio: bool = False) -> str:
+    """Texto da prévia que chega ao editor por e-mail (issue do GitHub). Os estudos vão numerados para o REMOVER.
+
+    No ensaio, a marca é outra (labirinto:ensaio=...), para o robô de publicação nunca confundir o teste com uma prévia.
+    """
     nomes = {a["id"]: a["n"] for a in areas}
     dia = f"{ed['data'][8:10]}/{ed['data'][5:7]}"
+    if ensaio:
+        topo = [
+            f"<!-- labirinto:ensaio={ed['id']} -->",
+            f"## Ensaio: como ficaria a prévia do Labirinto nº {ed['num']} ({dia})",
+            "",
+            "**Isto é só um teste do robô. Nada foi publicado nem guardado, e os comandos abaixo não valem aqui.** "
+            "A prévia de verdade chega no domingo à noite, neste mesmo formato.",
+            "",
+        ]
+    else:
+        topo = [
+            f"<!-- labirinto:edicao={ed['id']} -->",
+            f"## Labirinto nº {ed['num']}: prévia da edição de {dia}",
+            "",
+            f"**Não precisa fazer nada.** A edição é publicada sozinha na segunda, {dia}, por volta das 6h30.",
+            "",
+            "Se quiser mudar algo, responda este e-mail (ou comente aqui) com uma destas palavras, cada uma na sua linha:",
+            "",
+            "| Escreva | Para |",
+            "| --- | --- |",
+            "| `SEGURAR` | não publicar esta edição |",
+            "| `REMOVER 4` | tirar o estudo nº 4 (vários: `REMOVER 4, 9`) |",
+            "| `MANTER 4` | desfazer a remoção do nº 4 |",
+            "| `PUBLICAR` | publicar agora, sem esperar a segunda |",
+            "",
+            "O robô responde em 1 ou 2 minutos confirmando o que entendeu.",
+            "",
+        ]
     linhas = [
-        f"<!-- labirinto:edicao={ed['id']} -->",
-        f"## Labirinto nº {ed['num']}: prévia da edição de {dia}",
-        "",
-        f"**Não precisa fazer nada.** A edição é publicada sozinha na segunda, {dia}, por volta das 6h30.",
-        "",
-        "Se quiser mudar algo, responda este e-mail (ou comente aqui) com uma destas palavras, cada uma na sua linha:",
-        "",
-        "| Escreva | Para |",
-        "| --- | --- |",
-        "| `SEGURAR` | não publicar esta edição |",
-        "| `REMOVER 4` | tirar o estudo nº 4 (vários: `REMOVER 4, 9`) |",
-        "| `MANTER 4` | desfazer a remoção do nº 4 |",
-        "| `PUBLICAR` | publicar agora, sem esperar a segunda |",
-        "",
-        "O robô responde em 1 ou 2 minutos confirmando o que entendeu.",
-        "",
+        *topo,
         f"Leitura estimada: resumo em {fmt_tempo(t2)} e versão completa em {fmt_tempo(t10)}. "
         f"{len(ed['itens'])} estudos escolhidos entre {n_cand} candidatos publicados de {ed['janela']}. "
         f"Custo da API nesta edição: cerca de US$ {claude.custo_estimado():.2f}.",
@@ -118,79 +140,111 @@ def previa(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, 
     return "\n".join(linhas) + "\n"
 
 
+def falhar(motivo: str):
+    """Para a preparação com uma explicação em português, que vai para o aviso por e-mail."""
+    TMP.mkdir(exist_ok=True)
+    (TMP / "erro.md").write_text(motivo + "\n", encoding="utf-8")
+    raise SystemExit(motivo)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--hoje", help="data de referência (AAAA-MM-DD); padrão: hoje")
+    ap.add_argument("--hoje", help="data de referência (AAAA-MM-DD); padrão: hoje, em Brasília")
+    ap.add_argument("--ensaio", action="store_true", help="faz tudo, mas marca a prévia como teste")
+    ap.add_argument("--so-alvo", action="store_true", help="só diz qual edição seria preparada (id=...)")
     args = ap.parse_args(argv)
-    hoje = dt.date.fromisoformat(args.hoje) if args.hoje else (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).date()
+    hoje = dt.date.fromisoformat(args.hoje) if args.hoje else hoje_brasilia()
+
+    anteriores = edicoes()
+    segunda = segunda_alvo(hoje, {e["id"] for e in anteriores})
+    if args.so_alvo:
+        print(f"id={id_semana(segunda)}\ndata={segunda.isoformat()}")
+        return
 
     site, areas, fontes, glossario = config("site"), config("areas"), config("fontes"), config("glossario")
-    anteriores = edicoes()
     publicados = {i["pmid"] for e in anteriores for i in e["itens"]}
     sel, modelos, ppm = site["selecao"], site["modelos"], site["leitura"]["palavras_por_minuto"]
 
-    segunda = proxima_segunda(hoje)
     inicio = janela_busca(hoje, anteriores, sel)
-    log(f"Buscando estudos publicados de {inicio:%d/%m} a {hoje:%d/%m}")
-    cands = pubmed.candidatos(fontes, inicio, hoje, publicados)
+    log(f"Edição de {segunda:%d/%m} ({id_semana(segunda)}); buscando estudos publicados de {inicio:%d/%m} a {hoje:%d/%m}")
+    try:
+        cands = pubmed.candidatos(fontes, inicio, hoje, publicados)
+    except Exception as erro:
+        falhar(f"O PubMed não respondeu ({erro}). Costuma ser manutenção passageira do NCBI.")
     if not cands:
-        raise SystemExit("Nenhum candidato encontrado no PubMed nesta semana.")
+        falhar("O PubMed não trouxe nenhum artigo novo de otorrino no período. Isso é muito raro; vale olhar se a busca mudou.")
 
-    notas = triagem.avaliar(cands, areas, modelos["triagem"])
-    cobertura = triagem.resumo_cobertura(cands, notas)
-    avaliados = triagem.consolidar(cands, notas)
-    escolhidos = triagem.selecionar(avaliados, sel)
-    log(f"{len(escolhidos)} estudos escolhidos para redação")
+    try:
+        notas = triagem.avaliar(cands, areas, modelos["triagem"])
+        cobertura = triagem.resumo_cobertura(cands, notas)
+        avaliados = triagem.consolidar(cands, notas)
+        escolhidos = triagem.selecionar(avaliados, sel)
+        log(f"{len(escolhidos)} estudos escolhidos para redação")
 
-    area_por_id = {a["id"]: a for a in areas}
-    itens, recusados = [], []
-    ids = {i["id"] for e in anteriores for i in e["itens"]}  # endereços já usados em edições anteriores
-    for reg in escolhidos:
-        if len(itens) >= sel["max_itens"]:
-            break
-        cr = fx.checar_doi(reg.get("doi", ""))
-        if cr.get("retratado"):
-            log(f"PMID {reg['pmid']} retratado no Crossref; descartado")
-            continue
-        materia, problemas = redacao.escrever(reg, area_por_id[reg["area"]], glossario, modelos)
-        if materia is None:
-            recusados.append((reg, problemas))
-            continue
-        item = redacao.montar_item(reg, materia, ids)
-        if reg.get("nct"):
-            registro = fx.registro_ensaio(reg["nct"][0])
-            if registro:
-                item["registro"] = registro
-        itens.append(item)
+        area_por_id = {a["id"]: a for a in areas}
+        itens, recusados = [], []
+        ids = {i["id"] for e in anteriores for i in e["itens"]}  # endereços já usados em edições anteriores
+        for reg in escolhidos:
+            if len(itens) >= sel["max_itens"]:
+                break
+            cr = fx.checar_doi(reg.get("doi", ""))
+            if cr.get("retratado"):
+                log(f"PMID {reg['pmid']} retratado no Crossref; descartado")
+                continue
+            try:
+                materia, problemas = redacao.escrever(reg, area_por_id[reg["area"]], glossario, modelos)
+            except claude.ErroFatal:
+                raise
+            except Exception as erro:  # um estudo com problema técnico não derruba a edição inteira
+                log(f"PMID {reg['pmid']}: erro ao escrever ({type(erro).__name__}: {erro}); estudo pulado")
+                recusados.append((reg, [f"erro técnico ao escrever ({type(erro).__name__})"]))
+                continue
+            if materia is None:
+                recusados.append((reg, problemas))
+                continue
+            item = redacao.montar_item(reg, materia, ids)
+            if reg.get("nct"):
+                registro = fx.registro_ensaio(reg["nct"][0])
+                if registro:
+                    item["registro"] = registro
+            itens.append(item)
 
-    if len(itens) < 5:
-        raise SystemExit(f"Só {len(itens)} matérias passaram na validação; edição não montada.")
+        if len(itens) < 5:
+            falhar(f"Só {len(itens)} matérias passaram nas checagens (o mínimo é 5), então a edição não foi montada.")
 
-    itens = ordenar(itens, areas)
-    ed = {"num": (anteriores[-1]["num"] + 1) if anteriores else 1, "id": id_semana(segunda), "data": segunda.isoformat(),
-          "janela": f"{inicio.strftime('%d/%m')} a {hoje.strftime('%d/%m')}",
-          "periodo": {"inicio": inicio.isoformat(), "fim": hoje.isoformat()}, "essencial": [], "leads": {}, "itens": itens}
+        itens = ordenar(itens, areas)
+        ed = {"num": (anteriores[-1]["num"] + 1) if anteriores else 1, "id": id_semana(segunda), "data": segunda.isoformat(),
+              "janela": f"{inicio.strftime('%d/%m')} a {hoje.strftime('%d/%m')}",
+              "periodo": {"inicio": inicio.isoformat(), "fim": hoje.isoformat()}, "essencial": [], "leads": {}, "itens": itens}
 
-    # Ajuste do tempo de leitura: sai o estudo de menor nota até caber nos limites de 2 e 10 minutos.
-    lim2, lim10 = site["leitura"]["limite_resumo_seg"], site["leitura"]["limite_completo_seg"]
-    for _ in range(6):
-        ed["essencial"], ed["leads"] = abertura(ed["itens"], areas, glossario, modelos["revisao"])
-        t2, t10 = tempos(ed, areas, ppm)
-        if t2 <= lim2 and t10 <= lim10:
-            break
-        candidatos_saida = [i for i in ed["itens"] if i.get("desenho") != "diretriz"] or ed["itens"]
-        pior = min(candidatos_saida, key=lambda i: i.get("nota") or 0)  # diretrizes nunca saem por falta de espaço
-        log(f"Leitura {fmt_tempo(t2)}/{fmt_tempo(t10)} acima do limite; retirando {pior['id']}")
-        ed["itens"].remove(pior)
+        # Ajuste do tempo de leitura: sai o estudo de menor nota até caber nos limites de 2 e 10 minutos.
+        lim2, lim10 = site["leitura"]["limite_resumo_seg"], site["leitura"]["limite_completo_seg"]
+        for _ in range(6):
+            ed["essencial"], ed["leads"] = abertura(ed["itens"], areas, glossario, modelos["revisao"])
+            t2, t10 = tempos(ed, areas, ppm)
+            if t2 <= lim2 and t10 <= lim10:
+                break
+            candidatos_saida = [i for i in ed["itens"] if i.get("desenho") != "diretriz"] or ed["itens"]
+            pior = min(candidatos_saida, key=lambda i: i.get("nota") or 0)  # diretrizes nunca saem por falta de espaço
+            log(f"Leitura {fmt_tempo(t2)}/{fmt_tempo(t10)} acima do limite; retirando {pior['id']}")
+            ed["itens"].remove(pior)
 
-    oe = site.get("openevidence", {})
-    if oe.get("ativo") and fx.openevidence_disponivel():
-        melhores = sorted(ed["itens"], key=lambda i: -(i.get("nota") or 0))[:oe.get("max_analises_por_edicao", 10)]
-        regs = {r["pmid"]: r for r in escolhidos}
-        for item in melhores:
-            ctx = redacao.contexto_openevidence(regs[item["pmid"]], item, glossario, modelos, oe)
-            if ctx:
-                item["contexto"] = ctx
+        oe = site.get("openevidence", {})
+        if oe.get("ativo") and fx.openevidence_disponivel():
+            melhores = sorted(ed["itens"], key=lambda i: -(i.get("nota") or 0))[:oe.get("max_analises_por_edicao", 10)]
+            regs = {r["pmid"]: r for r in escolhidos}
+            for item in melhores:
+                try:
+                    ctx = redacao.contexto_openevidence(regs[item["pmid"]], item, glossario, modelos, oe)
+                except claude.ErroFatal:
+                    raise
+                except Exception as erro:  # o contexto é opcional
+                    log(f"PMID {item['pmid']}: contexto do OpenEvidence falhou ({erro})")
+                    ctx = None
+                if ctx:
+                    item["contexto"] = ctx
+    except claude.ErroFatal as erro:
+        falhar(str(erro))
 
     t2, t10 = tempos(ed, areas, ppm)
     ed["gerado_em"] = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z"
@@ -198,9 +252,10 @@ def main(argv=None):
     salvar_json(EDICOES / f"{ed['id']}.json", ed)
 
     TMP.mkdir(exist_ok=True)
-    (TMP / "previa.md").write_text(previa(ed, areas, site, recusados, len(cands), t2, t10, cobertura, avaliados), encoding="utf-8")
+    (TMP / "previa.md").write_text(previa(ed, areas, site, recusados, len(cands), t2, t10, cobertura, avaliados, ensaio=args.ensaio),
+                                   encoding="utf-8")
     (TMP / "saida.env").write_text(
-        f"EDICAO_ID={ed['id']}\nEDICAO_NUM={ed['num']}\n"
+        f"EDICAO_ID={ed['id']}\nEDICAO_NUM={ed['num']}\nENSAIO={1 if args.ensaio else 0}\n"
         f"TITULO=Labirinto nº {ed['num']} ({data_curta(segunda)}): prévia da edição\n", encoding="utf-8")
     log(f"Edição nº {ed['num']} pronta: {len(ed['itens'])} estudos; leitura {fmt_tempo(t2)} / {fmt_tempo(t10)}")
 

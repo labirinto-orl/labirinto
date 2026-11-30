@@ -22,13 +22,15 @@ import json
 import re
 import subprocess
 
-from .util import EDICOES, TMP, config, ler_json, log, salvar_json, url_site
+from .util import EDICOES, TMP, config, edicoes, hoje_brasilia, id_semana, ler_json, log, salvar_json, url_site
 
 MARCA = re.compile(r"<!--\s*labirinto:edicao=([0-9]{4}-W[0-9]{2})\s*-->")
 COMANDO = re.compile(r"^\s*[*`]*(remover|manter)[*`]*\b[\s:]*((?:\d+|[,;]|\se\s|\s)+)[.!]?\s*$"
                      r"|^\s*[*`]*(segurar|publicar)[*`]*\b[^\d]{0,40}$", re.IGNORECASE)
 CITACAO = re.compile(r"^\s*>|^\s*(em|on)\s.*(escreveu|wrote)\s*:?\s*$|^\s*-----", re.IGNORECASE)
 MINIMO_ITENS = 5
+AVISO_SEGURADA = ("Hoje a edição **não foi publicada** porque está segurada. "
+                  "Para publicar, responda `PUBLICAR`. Se não fizer nada, a prévia do próximo domingo substitui esta.")
 
 
 def comandos(texto: str) -> list[tuple[str, list[int]]]:
@@ -95,8 +97,9 @@ def decidir(evento: str, comentarios: list[dict], ed: dict) -> tuple[str, str]:
     else:  # segunda de manhã (agenda) ou disparo manual
         publicar_agora = not st["segurada"]
         if st["segurada"]:
-            return "responder", ("Hoje a edição **não foi publicada** porque está segurada. "
-                                 "Para publicar, responda `PUBLICAR`. Se não fizer nada, a prévia do próximo domingo substitui esta.")
+            ja_avisou = any("não foi publicada** porque está segurada" in (c.get("body") or "")
+                            for c in comentarios if c.get("authorAssociation") != "OWNER")
+            return ("nada", "") if ja_avisou else ("responder", AVISO_SEGURADA)
 
     if publicar_agora:
         if restantes < MINIMO_ITENS:
@@ -139,6 +142,23 @@ def aplicar(edicao_id: str, remover: list[int]) -> dict:
     return ed
 
 
+def faltou(hoje=None, publicadas: set[str] | None = None) -> str:
+    """Texto do aviso quando a edição desta segunda não saiu; vazio quando está tudo em dia (ou não é segunda)."""
+    hoje = hoje or hoje_brasilia()
+    if hoje.weekday() != 0:
+        return ""
+    alvo = id_semana(hoje)
+    publicadas = publicadas if publicadas is not None else {e["id"] for e in edicoes()}
+    if alvo in publicadas:
+        return ""
+    return (f"A edição desta segunda ({hoje:%d/%m}) **não saiu**: não havia prévia pronta para publicar.\n\n"
+            "Isso acontece quando o robô de domingo não conseguiu preparar a edição (o motivo costuma estar num aviso "
+            "anterior, como falta de crédito na API do Claude ou o PubMed fora do ar).\n\n"
+            "**Para resolver:** na aba **Actions** do repositório, abra **1. Preparar edição**, clique em **Run workflow** "
+            "e, quando a prévia chegar por e-mail, responda `PUBLICAR`. Se preferir, peça ajuda ao Claude.\n\n"
+            "O site continua no ar com a edição anterior.\n")
+
+
 def _edicao_do_ramo(edicao_id: str) -> dict:
     texto = subprocess.run(["git", "show", f"origin/edicao/{edicao_id}:data/edicoes/{edicao_id}.json"],
                            check=True, capture_output=True, text=True).stdout
@@ -154,8 +174,12 @@ def main(argv=None):
     a = sub.add_parser("aplicar")
     a.add_argument("--edicao", required=True)
     a.add_argument("--remover", default="")
+    sub.add_parser("faltou")
     args = ap.parse_args(argv)
 
+    if args.cmd == "faltou":
+        print(faltou(), end="")
+        return
     if args.cmd == "aplicar":
         aplicar(args.edicao, [int(n) for n in re.findall(r"\d+", args.remover)])
         return

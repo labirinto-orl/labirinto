@@ -16,7 +16,7 @@ MESES_EN = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
 
-def _get(endpoint: str, params: dict, tentativas: int = 4) -> str:
+def _get(endpoint: str, params: dict, tentativas: int = 7) -> str:
     params = dict(params, tool="labirinto", email=os.environ.get("NCBI_EMAIL", ""))
     if os.environ.get("NCBI_API_KEY"):
         params["api_key"] = os.environ["NCBI_API_KEY"]
@@ -27,8 +27,8 @@ def _get(endpoint: str, params: dict, tentativas: int = 4) -> str:
                 texto = r.read().decode("utf-8")
             time.sleep(0.12 if "api_key" in params else 0.4)
             return texto
-        except Exception as e:  # rede instável ou limite de requisições
-            espera = 2 ** n
+        except Exception as e:  # rede instável, limite de requisições ou manutenção do NCBI
+            espera = min(2 ** n, 60)
             log(f"PubMed falhou ({e}); nova tentativa em {espera}s")
             time.sleep(espera)
     raise RuntimeError(f"PubMed indisponível: {endpoint}")
@@ -52,7 +52,10 @@ def buscar(consulta: str, inicio: dt.date, fim: dt.date) -> list[str]:
         "db": "pubmed", "term": consulta, "retmode": "json", "retmax": 3000,
         "datetype": "edat", "mindate": inicio.strftime("%Y/%m/%d"), "maxdate": fim.strftime("%Y/%m/%d"),
     })
-    return json.loads(texto)["esearchresult"]["idlist"]
+    resultado = json.loads(texto).get("esearchresult") or {}
+    if "idlist" not in resultado:
+        raise RuntimeError(f"PubMed recusou a busca: {texto[:300]}")
+    return resultado["idlist"]
 
 
 def baixar(pmids: list[str], lote: int = 150) -> list[dict]:

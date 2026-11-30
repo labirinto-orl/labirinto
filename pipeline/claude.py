@@ -19,6 +19,29 @@ PRECO_POR_MTOK = {  # US$ por milhão de tokens (entrada, saída) — confira em
 _cliente = None
 
 
+class ErroFatal(RuntimeError):
+    """Erro que não adianta repetir: conta sem crédito, chave recusada, sem permissão ou modelo inexistente."""
+
+
+def motivo_fatal(erro: Exception) -> str | None:
+    """Explicação em português quando o erro da API não se resolve tentando de novo; None nos demais casos."""
+    status = getattr(erro, "status_code", None)
+    nome = type(erro).__name__
+    texto = str(erro).lower()
+    if status == 400 and ("credit" in texto or "billing" in texto):
+        return ("A conta da API do Claude está sem crédito. Adicione crédito em platform.claude.com → Settings → Billing "
+                "(dá para ligar a recarga automática ali mesmo).")
+    if status == 401 or nome == "AuthenticationError":
+        return ("A chave da API do Claude foi recusada (apagada, vencida ou colada errada). Crie uma nova em "
+                "platform.claude.com → Settings → API keys e substitua o segredo ANTHROPIC_API_KEY no GitHub.")
+    if status == 403 or nome == "PermissionDeniedError":
+        return "A chave da API do Claude não tem permissão para usar o modelo. Confira o workspace da chave no Claude Console."
+    if status == 404 or nome == "NotFoundError":
+        return ("O modelo configurado em config/site.json não existe mais para esta conta (os modelos são aposentados "
+                "com aviso prévio). É preciso trocar o nome do modelo nesse arquivo.")
+    return None
+
+
 def _sdk():
     global _cliente
     if _cliente is None:
@@ -69,6 +92,9 @@ def chamar(modelo: str, sistema: str, usuario: str, esquema: dict, max_tokens: i
                 if motivo == "max_tokens":
                     limite = min(limite * 2, 16000)
         except Exception as e:
+            motivo = motivo_fatal(e)
+            if motivo:
+                raise ErroFatal(motivo) from e
             if tentativa == 3:
                 raise
             log(f"Erro na API do Claude ({type(e).__name__}: {e}); repetindo")

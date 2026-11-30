@@ -7,13 +7,24 @@ from .util import log
 LOTE = 20
 
 
+def _chamar_lote(modelo: str, perfil: str, lote: list[dict], areas: list[dict], esquema: dict, max_tokens: int) -> dict:
+    """Avalia um lote. Uma falha passageira não derruba a semana: o lote fica para a repescagem."""
+    try:
+        return claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(lote, areas), esquema, max_tokens=max_tokens)
+    except claude.ErroFatal:
+        raise
+    except Exception as erro:
+        log(f"Triagem {perfil}: lote de {len(lote)} falhou ({type(erro).__name__}: {erro}); fica para a repescagem")
+        return {"avaliacoes": []}
+
+
 def avaliar(candidatos: list[dict], areas: list[dict], modelo: str) -> dict[str, dict]:
     esquema = prompts.esquema_triagem(areas)
     notas: dict[str, dict] = {}
     for perfil, ordem in (("A", candidatos), ("B", list(reversed(candidatos)))):
         for i in range(0, len(ordem), LOTE):
             lote = ordem[i:i + LOTE]
-            resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(lote, areas), esquema, max_tokens=7000)
+            resp = _chamar_lote(modelo, perfil, lote, areas, esquema, 7000)
             for av in resp["avaliacoes"]:
                 notas.setdefault(av["pmid"], {})[perfil] = av
         for tentativa in range(2):  # repesca: nenhum artigo pode ficar sem nota
@@ -22,7 +33,7 @@ def avaliar(candidatos: list[dict], areas: list[dict], modelo: str) -> dict[str,
                 break
             log(f"Triagem {perfil}: {len(faltam)} sem nota; nova tentativa")
             for i in range(0, len(faltam), 10):
-                resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(faltam[i:i + 10], areas), esquema, max_tokens=4000)
+                resp = _chamar_lote(modelo, perfil, faltam[i:i + 10], areas, esquema, 4000)
                 for av in resp["avaliacoes"]:
                     notas.setdefault(av["pmid"], {})[perfil] = av
         log(f"Triagem {perfil}: {sum(1 for n in notas.values() if perfil in n)} de {len(candidatos)} avaliados")
