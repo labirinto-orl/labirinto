@@ -26,7 +26,7 @@ def abertura(itens: list[dict], areas: list[dict], glossario: dict, modelo: str)
         usuario = prompts.usuario_edicao(itens, areas)
         if problemas:
             usuario += "\n\nCorrija: " + "; ".join(problemas)
-        resp = claude.chamar(modelo, prompts.sistema_edicao(glossario), usuario, prompts.ESQUEMA_EDICAO, max_tokens=1500)
+        resp = claude.chamar(modelo, prompts.sistema_edicao(glossario), usuario, prompts.ESQUEMA_EDICAO, max_tokens=3000)
         ess = resp["essencial"][:3]
         leads = {l["area"]: l["texto"] for l in resp["leads"]}
         problemas = []

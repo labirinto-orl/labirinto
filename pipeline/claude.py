@@ -42,7 +42,7 @@ def _extrair_json(texto: str) -> dict:
         raise
 
 
-def chamar(modelo: str, sistema: str, usuario: str, esquema: dict, max_tokens: int = 4000) -> dict:
+def chamar(modelo: str, sistema: str, usuario: str, esquema: dict, max_tokens: int = 6000) -> dict:
     """Envia uma mensagem e devolve o JSON validado pelo esquema (structured outputs)."""
     limite = max_tokens
     for tentativa in range(4):

@@ -38,7 +38,7 @@ def contexto_openevidence(reg: dict, materia: dict, glossario: dict, modelos: di
     analise = fx.openevidence_analise(fx.pergunta_openevidence(reg), oe.get("modelo", "oe-v2"))
     if not analise or not analise.get("text"):
         return None
-    ctx = claude.chamar(modelos["revisao"], prompts.sistema_contexto(glossario), prompts.usuario_contexto(materia, analise), prompts.ESQUEMA_CONTEXTO, max_tokens=800)
+    ctx = claude.chamar(modelos["revisao"], prompts.sistema_contexto(glossario), prompts.usuario_contexto(materia, analise), prompts.ESQUEMA_CONTEXTO, max_tokens=2000)
     if ctx["alinhamento"] == "sem_dados":
         return None
     if numeros_sem_fonte([ctx["texto"]], analise["text"]):
