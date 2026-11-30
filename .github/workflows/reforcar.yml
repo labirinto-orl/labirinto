@@ -1,0 +1,63 @@
+name: Reforçar edição (trocar estudos)
+
+# Tira estudos de uma edição e escreve matérias para outros, pelo PMID. Republica o site.
+on:
+  workflow_dispatch:
+    inputs:
+      edicao:
+        description: "Edição (ex.: 2026-W49)"
+        required: true
+      adicionar:
+        description: "PMIDs a acrescentar, separados por vírgula"
+        required: false
+        default: ""
+      remover:
+        description: "Endereços (ids) das matérias a tirar, separados por vírgula"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: edicao
+  cancel-in-progress: false
+
+jobs:
+  reforcar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Trocar os estudos
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENEVIDENCE_API_KEY: ${{ secrets.OPENEVIDENCE_API_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+          EDICAO: ${{ inputs.edicao }}
+          ADICIONAR: ${{ inputs.adicionar }}
+          REMOVER: ${{ inputs.remover }}
+        run: |
+          python -m pipeline.reforcar --edicao "$EDICAO" --adicionar "$ADICIONAR" --remover "$REMOVER"
+          python -m pipeline.checar
+          cat tmp/reforco.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Salvar
+        env:
+          EDICAO: ${{ inputs.edicao }}
+        run: |
+          git config user.name "Labirinto (automático)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/edicoes
+          git commit -m "Reforço da edição $EDICAO" || exit 0
+          git push
+
+  site:
+    needs: reforcar
+    uses: ./.github/workflows/site.yml

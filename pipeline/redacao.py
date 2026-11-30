@@ -58,6 +58,6 @@ def montar_item(reg: dict, materia: dict, ids_usados: set[str]) -> dict:
         "o": materia["o"], "t": materia["t"], "k": [[k["valor"], k["rotulo"]] for k in materia["k"]],
         "s30": materia["s30"], "q": materia["q"], "f": materia["f"], "r": materia["r"],
         "c": materia["c"], "p": materia["p"], "doi": reg.get("doi", ""), "pmid": reg["pmid"],
-        "nota": reg.get("nota"),
+        "nota": reg.get("nota"), "desenho": reg.get("desenho"),
     }
     return item

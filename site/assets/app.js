@@ -103,6 +103,14 @@ if (dadosMapa) {
   svg.addEventListener("mouseleave", () => tip.style.opacity = 0); svg.addEventListener("focusout", () => tip.style.opacity = 0);
 }
 
+/* agenda: filtros Brasil, exterior e cursos */
+$$("[data-f-ag]").forEach(b => b.addEventListener("click", () => {
+  const f = b.dataset.fAg;
+  $$("[data-f-ag]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $$(".agenda li[data-filtro]").forEach(li => li.hidden = !!f && !li.dataset.filtro.split(" ").includes(f));
+  $$(".mes").forEach(m => m.hidden = !$$("li[data-filtro]", m).some(li => !li.hidden));
+}));
+
 /* busca e salvos (índice busca.json) */
 let indice = null;
 const carregar = async () => { if (indice) return indice; const r = await fetch(BASE + "busca.json"); indice = await r.json(); return indice; };
@@ -184,13 +192,18 @@ $("#fx-fechar")?.addEventListener("click", () => {
   try { localStorage.setItem("labirinto-instalar", "nao"); } catch (e) {}
   toast("Tudo bem. O passo a passo fica no menu Mais.");
 });
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; $$("#inst-agora").forEach(b => b.hidden = false); });
-document.addEventListener("click", async e => {
-  const b = e.target.closest("#inst-agora"); if (!b || !pedido) return;
-  pedido.prompt(); const r = await pedido.userChoice; pedido = null;
-  if (r.outcome === "accepted") { if (faixa) faixa.hidden = true; toast("Pronto! O Labirinto está na sua tela de início."); }
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); pedido = e;
+  $$("[data-instalar]").forEach(b => b.hidden = false);
+  $$("[data-como-instalar]").forEach(a => a.classList.add("sec"));
 });
-window.addEventListener("appinstalled", () => { if (faixa) faixa.hidden = true; });
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-instalar]"); if (!b || !pedido) return;
+  pedido.prompt(); const r = await pedido.userChoice; pedido = null;
+  if (r.outcome === "accepted") { if (faixa) faixa.hidden = true; $$(".appcard").forEach(c => c.hidden = true); toast("Pronto! O Labirinto está na sua tela de início."); }
+});
+window.addEventListener("appinstalled", () => { if (faixa) faixa.hidden = true; $$(".appcard").forEach(c => c.hidden = true); });
+if (instalado) $$(".appcard").forEach(c => c.hidden = true);
 if (instalado && $("#inst-pronto")) $("#inst-pronto").hidden = false;
 
 /* siglas: toque para ver o que significam */

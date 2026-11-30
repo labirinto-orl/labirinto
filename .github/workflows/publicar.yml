@@ -4,7 +4,7 @@ name: 2. Publicar edição (segunda)
 # (SEGURAR, REMOVER n, MANTER n, PUBLICAR). Só os comentários do dono do repositório contam.
 on:
   schedule:
-    - cron: "23 9 * * 1"   # segunda, 06:23 em Brasília (09:23 UTC); a newsletter sai às 07:00
+    - cron: "23 9 * * 1"   # segunda, 06:23 em Brasília (09:23 UTC)
   workflow_dispatch:
   issue_comment:
     types: [created]
@@ -87,30 +87,3 @@ jobs:
     needs: revisar
     if: needs.revisar.outputs.publicou == 'sim'
     uses: ./.github/workflows/site.yml
-
-  newsletter:
-    needs: [revisar, site]
-    if: needs.revisar.outputs.publicou == 'sim'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: main
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Agendar a newsletter para as 07:00 (só se o Buttondown estiver configurado)
-        env:
-          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          export LABIRINTO_URL=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null || true)
-          python -m pipeline.newsletter
-      - name: Registrar o envio
-        run: |
-          [ -f data/enviadas.json ] || exit 0
-          git config user.name "Labirinto (automático)"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/enviadas.json
-          git commit -m "Newsletter agendada" || exit 0
-          git push

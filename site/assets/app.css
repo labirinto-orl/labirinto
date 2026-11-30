@@ -13,6 +13,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html{scroll-padding-top:calc(var(--top) + 60px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Public Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:var(--tab);-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -136,6 +137,18 @@ body:not(.m10) .v10,body.m10 .v2{display:none}
 .more10 span{font-size:14px;opacity:.85}
 .more10 svg{width:22px;height:22px;flex:none}
 
+/* convite para salvar na tela de início (no lugar da newsletter) */
+.appcard{margin-top:22px;background:linear-gradient(160deg,var(--brandsoft),var(--card) 70%);border-color:color-mix(in srgb,var(--brand) 18%,var(--line));display:grid;gap:10px}
+.appcard[hidden]{display:none}
+.appcard img{border-radius:12px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.appcard h2{font-size:20px;color:var(--brand);margin-bottom:2px}
+.appcard p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.appcard .cta{width:100%}
+.appcard .cta.sec{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.mat .appcard h2{font-size:20px;margin:0 0 2px}
+.mat .appcard p{font-size:14.5px;margin:0;line-height:1.45}
+@media(display-mode:standalone){.appcard,.instbtn{display:none!important}}
+@media(min-width:1000px){.appcard{display:none}}
 /* newsletter */
 .news{margin-top:22px;background:linear-gradient(160deg,var(--brandsoft),var(--card) 70%);border-color:color-mix(in srgb,var(--brand) 18%,var(--line))}
 .news-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
@@ -316,3 +329,14 @@ footer.foot{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 28px
 @media(max-width:999px){.side .agmini{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}@view-transition{navigation:none}}
 @media(display-mode:standalone){.faixa{display:none!important}}
+
+/* agenda por mês, com filtros */
+.mes{margin-top:22px}
+.mes h2{font-size:20px;margin-bottom:10px;color:var(--brand)}
+.tipo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 6px 4px 0;background:var(--bg2);color:var(--mute)}
+.tipo.t-curso{background:var(--bluesoft);color:var(--blue)}
+.tipo.t-prova{background:var(--redsoft);color:var(--red)}
+.tipo.t-br{background:#e6f4ea;color:#1e7a3c}
+@media(prefers-color-scheme:dark){.tipo.t-br{background:#16301f;color:#7fd39a}}
+.sitelink{color:var(--brand2);font-weight:600;text-decoration:none;font-size:14px}
+.agenda li[hidden]{display:none}

@@ -106,3 +106,33 @@ class TestConferencia(unittest.TestCase):
             self.assertIn("✅ todos", txt)
             self.assertIn("Conferência da edição nº 1", txt)
             self.assertIn("Artigos avaliados por área", txt)
+
+
+class TestReforco(unittest.TestCase):
+    def test_troca_estudos_e_prioriza_diretriz(self):
+        from pipeline import reforcar, triagem
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "edicoes").mkdir()
+            ed = copy.deepcopy(ED1)
+            ed["itens"] = [i for i in ed["itens"] if i["pmid"] not in {"43063986", "43032763"}]
+            (d / "edicoes" / "2026-W49.json").write_text(json.dumps(ed, ensure_ascii=False))
+            tirar = ed["itens"][0]["id"]
+            with mock.patch.object(pubmed, "baixar", lambda pmids: [r for r in pubmed.ler_xml(XML) if r["pmid"] in pmids]), \
+                 mock.patch.object(claude, "chamar", claude_falso), \
+                 mock.patch.object(fontes_externas, "checar_doi", lambda doi: {"ok": True}), \
+                 mock.patch.object(fontes_externas, "registro_ensaio", lambda nct: None), \
+                 mock.patch.object(reforcar, "EDICOES", d / "edicoes"), \
+                 mock.patch.object(reforcar, "TMP", d / "tmp"), \
+                 mock.patch.object(reforcar, "edicoes", lambda: []):
+                reforcar.main(["--edicao", "2026-W49", "--adicionar", "43063986", "--remover", tirar])
+            novo = json.loads((d / "edicoes" / "2026-W49.json").read_text())
+            self.assertNotIn(tirar, {i["id"] for i in novo["itens"]})
+            self.assertIn("43063986", {i["pmid"] for i in novo["itens"]})
+            self.assertIn("Entrou", (d / "tmp" / "reforco.md").read_text())
+        # diretrizes entram mesmo com a área cheia
+        av = [{"pmid": str(n), "area": "oto", "nota": 90 - n, "desenho": "ecr"} for n in range(5)] + \
+             [{"pmid": "d", "area": "oto", "nota": 70, "desenho": "diretriz"}]
+        av.sort(key=lambda r: -r["nota"])
+        sel = triagem.selecionar(av, {"max_itens": 26, "max_por_area": 4, "nota_minima": 60})
+        self.assertIn("d", {r["pmid"] for r in sel})

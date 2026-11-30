@@ -27,7 +27,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           OPENEVIDENCE_API_KEY: ${{ secrets.OPENEVIDENCE_API_KEY }}
           NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
         run: |

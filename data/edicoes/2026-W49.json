@@ -67,7 +67,8 @@
       "c": "Baixa a moderada. O desfecho primário foi negativo; o benefício nas altas frequências é secundário e vem de amostra pequena.",
       "p": "Ainda não justifica o uso rotineiro. É uma via local promissora para estudos maiores e reforça a importância da monitorização audiológica, combinada com a oncologia, durante o tratamento com cisplatina.",
       "doi": "10.1002/lary.71028",
-      "pmid": "42971568"
+      "pmid": "42971568",
+      "nota": 62
     },
     {
       "id": "terapia-sonora-zumbido",
@@ -112,7 +113,8 @@
       "c": "Moderada a baixa: ensaio pequeno, efeito modesto e intervalo de confiança amplo. A janela de 3 a 6 meses deriva de análise exploratória.",
       "p": "Útil no aconselhamento: ao optar por terapia sonora, programar reavaliação em 3 a 6 meses antes de considerar falha terapêutica. Não substitui abordagens já recomendadas em diretrizes, como a terapia cognitivo-comportamental.",
       "doi": "10.1097/AUD.0000000000001910",
-      "pmid": "43018463"
+      "pmid": "43018463",
+      "nota": 61
     },
     {
       "id": "fluoreto-sodio-otosclerose",
@@ -157,7 +159,8 @@
       "c": "Baixa a moderada: o limite inferior do intervalo de confiança para estabilização toca 1,0 e os estudos são heterogêneos.",
       "p": "Pode embasar a oferta seletiva de fluoreto de sódio a pacientes que preferem o tratamento clínico, com seguimento audiométrico. A dose ideal permanece indefinida.",
       "doi": "10.1002/ohn.70508",
-      "pmid": "42992535"
+      "pmid": "42992535",
+      "nota": 60
     },
     {
       "id": "betaistina-tontura-residual-vppb",
@@ -245,7 +248,8 @@
       "c": "Moderada para a associação; a magnitude exata do efeito é incerta.",
       "p": "A avaliação vestibular na perda auditiva súbita ajuda a estimar o prognóstico discutido com o paciente. Não altera o tratamento.",
       "doi": "10.1007/s00405-026-10804-w",
-      "pmid": "43026347"
+      "pmid": "43026347",
+      "nota": 58
     },
     {
       "id": "reabilitacao-vestibular-aplicativo-schwannoma",
@@ -333,7 +337,8 @@
       "c": "Moderada: efeito de grande magnitude em ensaio cego, mas pequeno e curto demais para responder sobre o uso crônico.",
       "p": "Abre espaço para discutir a associação, por tempo limitado, em pacientes refratários ao corticosteroide tópico. Fora de protocolo, continua valendo a orientação de evitar descongestionante tópico prolongado.",
       "doi": "10.1001/jamaoto.2026.3297",
-      "pmid": "42954986"
+      "pmid": "42954986",
+      "nota": 58
     },
     {
       "id": "indice-gravidade-rinossinusite-cronica",
@@ -378,7 +383,8 @@
       "c": "Moderada para o conceito; baixa para decisões individuais até a validação externa.",
       "p": "Reforça que gravidade dos sintomas, perfil de queixas e exames de imagem devem ser considerados em conjunto no aconselhamento pré-operatório. Ainda não serve para indicar ou contraindicar a cirurgia.",
       "doi": "10.1001/jamaoto.2026.3451",
-      "pmid": "43018980"
+      "pmid": "43018980",
+      "nota": 50
     },
     {
       "id": "dupilumabe-rsccpn-pediatrica",
@@ -423,7 +429,8 @@
       "c": "Baixa: associação em base de prontuários; não comprova que o dupilumabe evite cirurgias.",
       "p": "Respalda a discussão sobre imunobiológico em casos pediátricos selecionados, respeitando a faixa etária aprovada em bula e a cobertura do plano de saúde.",
       "doi": "10.1002/ohn.70523",
-      "pmid": "43042972"
+      "pmid": "43042972",
+      "nota": 52
     },
     {
       "id": "antirrefluxo-voz-refluxo-laringofaringeo",
@@ -467,7 +474,8 @@
       "c": "Baixa: em estudos antes e depois sem grupo controle, a melhora espontânea e a regressão à média podem explicar parte do efeito.",
       "p": "Não muda a conduta. Se o inibidor da bomba de prótons for prescrito, o ganho vocal esperado é pequeno e parcial; a abordagem deve permanecer multidimensional.",
       "doi": "10.1016/j.jvoice.2026.10.015",
-      "pmid": "42982683"
+      "pmid": "42982683",
+      "nota": 48
     },
     {
       "id": "prp-prf-laringe",
@@ -512,7 +520,8 @@
       "c": "Baixa a moderada: resultados promissores, provenientes de poucos estudos com desenho não detalhado no resumo.",
       "p": "A membrana de PRF é uma opção a considerar no fechamento faríngeo após laringectomia total, preferencialmente em protocolo. Para o PRP na voz, faltam ensaios comparativos.",
       "doi": "10.1016/j.jvoice.2026.10.045",
-      "pmid": "43057916"
+      "pmid": "43057916",
+      "nota": 60
     },
     {
       "id": "balao-paclitaxel-estenose-traqueal",
@@ -602,7 +611,8 @@
       "c": "Moderada para a ausência de benefício funcional, dentro das limitações de um ensaio pequeno.",
       "p": "A fonoterapia comportamental continua sendo o pilar do tratamento. Este estudo não respalda a indicação do laser como acelerador da recuperação vocal.",
       "doi": "10.1016/j.jvoice.2026.10.017",
-      "pmid": "42982684"
+      "pmid": "42982684",
+      "nota": 44
     },
     {
       "id": "medidas-aerodinamicas-voz",
@@ -646,7 +656,8 @@
       "c": "Moderada para as diferenças entre diagnósticos; baixa para o efeito da duração da terapia.",
       "p": "A avaliação aerodinâmica complementa objetivamente a videolaringoestroboscopia e a avaliação perceptivo-auditiva, sendo útil para documentar a evolução. Não substitui o exame laríngeo.",
       "doi": "10.1044/2026_JSLHR-26-00440",
-      "pmid": "43050618"
+      "pmid": "43050618",
+      "nota": 43
     },
     {
       "id": "rastreamento-disfagia-idosos",
@@ -735,7 +746,8 @@
       "c": "Moderada para o desfecho de peso; baixa para benefícios clinicamente relevantes ao paciente, que não foram demonstrados.",
       "p": "Pode ser discutido com a oncologia como adjuvante em casos selecionados, sem substituir o suporte nutricional e fonoaudiológico. O ganho de massa gorda sem ganho de massa muscular limita o entusiasmo.",
       "doi": "10.1002/hed.70558",
-      "pmid": "43053594"
+      "pmid": "43053594",
+      "nota": 72
     },
     {
       "id": "agonistas-glp1-sobrevida-cabeca-pescoco",
@@ -779,7 +791,8 @@
       "c": "Baixa: associação observacional; os próprios autores recomendam estudos prospectivos e intervencionais.",
       "p": "Não justifica a prescrição de agonistas de GLP-1 com finalidade oncológica. Trata-se de hipótese a ser testada em ensaios clínicos.",
       "doi": "10.1001/jamaoto.2026.3648",
-      "pmid": "43056129"
+      "pmid": "43056129",
+      "nota": 48
     },
     {
       "id": "dispositivos-energia-tireoidectomia",
@@ -823,7 +836,8 @@
       "c": "Moderada para eficiência operatória; menor para desfechos raros, como paralisia e sangramento.",
       "p": "Respalda o uso de dispositivos de energia, em especial do bisturi harmônico, quando disponíveis. A escolha deve considerar o benefício absoluto, o custo e a experiência do cirurgião.",
       "doi": "10.1002/hed.70524",
-      "pmid": "42947529"
+      "pmid": "42947529",
+      "nota": 61
     },
     {
       "id": "crescimento-apos-tonsilectomia",
@@ -867,7 +881,8 @@
       "c": "Baixa: estudo pequeno, retrospectivo e sem grupo controle.",
       "p": "Útil no aconselhamento aos pais: o ganho de peso pós-operatório concentra-se nas crianças com menor IMC e no primeiro ano. Não altera a indicação cirúrgica.",
       "doi": "10.1002/lary.71052",
-      "pmid": "43013258"
+      "pmid": "43013258",
+      "nota": 42
     },
     {
       "id": "consenso-crupe-recorrente",
@@ -913,7 +928,8 @@
       "c": "Opinião de especialistas estruturada: útil para padronizar condutas, mas não substitui dados prospectivos.",
       "p": "Bom roteiro para o ambulatório: endoscopia direcionada aos casos atípicos, menos exames de imagem e menos tratamento empírico sem critério.",
       "doi": "10.1002/lary.71022",
-      "pmid": "42963314"
+      "pmid": "42963314",
+      "nota": 69
     },
     {
       "id": "perda-auditiva-leve-unilateral-idade-escolar",
@@ -958,7 +974,8 @@
       "c": "Moderada para a defasagem funcional; baixa para o efeito da amplificação, que é associativo.",
       "p": "Perda auditiva leve ou unilateral não deve ser subestimada: justifica acompanhamento ao longo da vida escolar, estímulo ao uso consistente do AASI e articulação com a fonoaudiologia e a escola.",
       "doi": "10.1097/AUD.0000000000001911",
-      "pmid": "43018462"
+      "pmid": "43018462",
+      "nota": 58
     },
     {
       "id": "orforglipron-apneia-obstrutiva",
@@ -1003,7 +1020,8 @@
       "c": "Alta para o desfecho primário: dois ensaios grandes, cegos e consistentes. Como o IAH basal médio era de 50,7 e 57,6 eventos/h, a redução média de cerca de 17 eventos/h sugere que muitos pacientes permanecem com AOS residual relevante.",
       "p": "Reforça o controle do peso como alvo terapêutico na AOS associada à obesidade, agora com opção oral. Não substitui o CPAP ou a cirurgia quando indicados; o uso para AOS no Brasil depende de aprovação regulatória e disponibilidade.",
       "doi": "10.1001/jama.2026.24080",
-      "pmid": "43002161"
+      "pmid": "43002161",
+      "nota": 88
     },
     {
       "id": "mortalidade-cardiovascular-aos",
@@ -1049,7 +1067,8 @@
       "c": "Moderada para os fatores de risco; baixa para o efeito do CPAP, sujeito a viés de adesão.",
       "p": "No paciente com AOS, vale reforçar o controle da pressão arterial, das arritmias, do diabetes e do tabagismo, além do tratamento da apneia.",
       "doi": "10.1093/sleep/zsag284",
-      "pmid": "42949055"
+      "pmid": "42949055",
+      "nota": 64
     },
     {
       "id": "edema-equimose-rinoplastia",
@@ -1094,7 +1113,8 @@
       "c": "Moderada para o corticosteroide; baixa para a associação.",
       "p": "O corticosteroide perioperatório tem o melhor respaldo; o ácido tranexâmico é complemento razoável para a equimose. Suplementos e resfriamento local não mostraram benefício consistente.",
       "doi": "10.1093/asj/sjag252",
-      "pmid": "43017812"
+      "pmid": "43017812",
+      "nota": 66
     },
     {
       "id": "antibioticoprofilaxia-plastica-facial",
@@ -1139,7 +1159,8 @@
       "c": "Moderada: grande número de pacientes e resultado homogêneo para o esquema prolongado, mas com inclusão de estudos observacionais.",
       "p": "Respalda a dose única perioperatória como padrão e o abandono da antibioticoterapia prolongada de rotina nos procedimentos de cirurgia plástica facial, salvo indicação específica.",
       "doi": "10.1055/a-3010-5633",
-      "pmid": "43063986"
+      "pmid": "43063986",
+      "nota": 65
     },
     {
       "id": "cartilagem-costal-autologa-homologa-rinoplastia",
@@ -1184,7 +1205,8 @@
       "c": "Baixa: estudo retrospectivo, com escolha não aleatória do enxerto.",
       "p": "Útil no aconselhamento: as duas origens funcionam; o enxerto autólogo pode proporcionar melhor resultado respiratório, ao custo da morbidade da área doadora.",
       "doi": "10.1177/26893614261499033",
-      "pmid": "43035971"
+      "pmid": "43035971",
+      "nota": 45
     }
   ]
 }

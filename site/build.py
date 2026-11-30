@@ -25,8 +25,8 @@ MUDA = {"sim": "Sim", "disc": "Pode fomentar a discussão", "nao": "Não"}
 TALLY = {"sim": ("muda algo agora", "mudam algo agora"), "disc": ("pode fomentar a discussão", "podem fomentar a discussão"),
          "nao": ("não muda nada agora", "não mudam nada agora")}
 TIERS = [["Metanálise", "MA"], ["Ensaio clínico randomizado", "ECR"], ["Estudo prospectivo", "Prosp."],
-         ["Estudo retrospectivo", "Retro."], ["Consenso ou outro", "Cons."]]
-TIER_CURTO = ["Metanálise", "Ensaio randomizado", "Prospectivo", "Retrospectivo", "Consenso ou outro"]
+         ["Estudo retrospectivo", "Retro."], ["Diretriz, consenso ou outro", "Dir."]]
+TIER_CURTO = ["Metanálise", "Ensaio randomizado", "Prospectivo", "Retrospectivo", "Diretriz ou consenso"]
 ALINHAMENTO = {"confirma": "Confirma a evidência prévia", "amplia": "Amplia a evidência prévia", "diverge": "Diverge da evidência prévia"}
 
 
@@ -145,7 +145,7 @@ class Site:
         if topo is None:
             barra = (f'<a class="brand" href="{base}index.html" aria-label="{e(nome)}, início">{LOGO}{e(nome)}</a>'
                      f'<nav class="topnav" aria-label="Seções">{nav}</nav><span class="spacer"></span>'
-                     f'<a class="iconbtn" href="{base}assine.html" aria-label="Assinar a newsletter">{svg(I_SINO)}</a>')
+                     f'<a class="iconbtn instbtn" href="{base}instalar.html" aria-label="Salvar na tela de início">{svg(I_ADD)}</a>')
         else:
             fonte = ('<button class="iconbtn fonte" type="button" data-tamanho aria-label="Tamanho do texto">'
                      '<span aria-hidden="true">A<small>A</small></span></button>') if og_tipo == "article" else ""
@@ -195,19 +195,12 @@ class Site:
 </html>
 """
 
-    def chamada_news(self, base: str) -> str:
-        """Caixa de assinatura da newsletter. Com o Buttondown configurado, assina ali mesmo."""
-        u = self.cfg.get("buttondown_usuario")
-        h, m = self.cfg["envio"]["hora_local"].split(":")
-        hora = f"{int(h)}h" + ("" if m == "00" else m)
-        if u:
-            acao = (f'<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/{e(u)}" method="post" target="_blank">'
-                    f'<input type="email" name="email" required placeholder="seu@email.com" autocomplete="email" aria-label="Seu e-mail">'
-                    f'<input type="hidden" value="1" name="embed"><button class="cta" type="submit">Assinar grátis</button></form>')
-        else:
-            acao = f'<a class="cta" href="{base}assine.html">Quero receber</a>'
-        return (f'<section class="card news"><div class="news-top"><span class="news-ic">{svg(I_EMAIL)}</span>'
-                f'<div><h2>Receba toda segunda, às {hora}</h2><p>O essencial da semana no seu e-mail, em 2 minutos de leitura. Grátis.</p></div></div>{acao}</section>')
+    def chamada_app(self, base: str) -> str:
+        """Convite para salvar o site na tela de início (some quando já está instalado)."""
+        return (f'<section class="card appcard"><div class="news-top"><img src="{base}icons/icon-192.png" alt="" width="48" height="48">'
+                f'<div><h2>Leve o Labirinto no celular</h2><p>Salve na tela de início e abra como um app. A edição nova aparece toda segunda de manhã.</p></div></div>'
+                f'<button class="cta" type="button" data-instalar hidden>{svg(I_CELULAR)} Instalar agora</button>'
+                f'<a class="cta" href="{base}instalar.html" data-como-instalar>{svg(I_CELULAR)} Como salvar (10 segundos)</a></section>')
 
     def rodape(self) -> str:
         return (f'<footer class="foot"><div class="wrap">{e(self.cfg["lema"])} As matérias resumem estudos publicados e não substituem a leitura '
@@ -277,11 +270,11 @@ class Site:
 <div class="tally">{tally}</div>
 <p class="progresso" id="progresso" data-total="{len(ed["itens"])}" hidden></p>
 {v2}
-{self.chamada_news(base)}
+{self.chamada_app(base)}
 <button class="more10" type="button" data-ir-modo="10"><div><b>Leia mais</b><span>O resumo de 30 segundos de cada estudo, em cerca de {fmt_tempo(t10)}</span></div>{svg(I_SETA)}</button>
 </div>
 <div class="v10">{v10}
-{self.chamada_news(base)}
+{self.chamada_app(base)}
 <button class="more10" type="button" data-ir-modo="2"><div><b>Voltar ao resumo</b><span>A edição inteira em {fmt_tempo(t2)}</span></div>{svg(I_SETA)}</button>
 </div>
 </div>
@@ -365,7 +358,7 @@ class Site:
 </article>
 <aside>
 {f'<h2 style="font-size:19px;margin:22px 0 4px">Mais em {e(a["n"].lower())}</h2><div class="related">{relacionados}</div>' if relacionados else ""}
-{self.chamada_news(base)}
+{self.chamada_app(base)}
 </aside>
 </div>
 {self.rodape()}"""
@@ -392,23 +385,45 @@ class Site:
 
     def agenda(self, agenda: list[dict], hoje: dt.date) -> str:
         futuros = [g for g in agenda if dt.date.fromisoformat(g["fim"]) >= hoje]
-        itens = "".join(
-            f'<li><div class="when"><b>{e(g["d"].split(" ")[0])}</b><span>{e(" ".join(g["d"].split(" ")[1:]))} {g["inicio"][:4]}</span></div>'
-            f'<div><h3>{e(g["n"])}</h3><p>{e(g["l"])}. {e(g["a"])}.</p>'
-            + (f'<p><a href="{e(g["u"])}" rel="noopener" style="color:var(--red);font-weight:600;text-decoration:none">Site do evento</a></p>' if g.get("u") else "")
-            + "</div></li>" for g in futuros)
-        corpo = f'<div class="wrap page"><h1>Agenda</h1><p class="muted">Congressos de otorrinolaringologia e áreas afins, e datas importantes da especialidade. Confirme no site oficial antes de se programar.</p><ul class="agenda">{itens or "<li>Nenhum evento cadastrado.</li>"}</ul></div>'
+        meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
+        blocos, atual = [], None
+        for g in futuros:
+            ini = dt.date.fromisoformat(g["inicio"])
+            chave = (ini.year, ini.month)
+            if chave != atual:
+                if atual:
+                    blocos.append("</ul></section>")
+                atual = chave
+                blocos.append(f'<section class="mes"><h2>{meses[ini.month - 1]} de {ini.year}</h2><ul class="agenda">')
+            tipo = g.get("tipo", "Congresso")
+            filtros = " ".join(filter(None, ["brasil" if g.get("brasil") else "exterior", "curso" if tipo == "Curso" else ""]))
+            dia = g["d"].split(" ")
+            blocos.append(
+                f'<li data-filtro="{filtros}"><div class="when"><b>{e(dia[0])}</b><span>{e(" ".join(dia[1:]))}</span></div>'
+                f'<div><span class="tipo t-{e(tipo.lower())}">{e(tipo)}</span>{"<span class=\"tipo t-br\">Brasil</span>" if g.get("brasil") else ""}'
+                f'<h3>{e(g["n"])}</h3><p>{e(g["l"])} · {e(g["a"])}</p>'
+                + (f'<p><a class="sitelink" href="{e(g["u"])}" rel="noopener">Site do evento</a></p>' if g.get("u") else "")
+                + "</div></li>")
+        if atual:
+            blocos.append("</ul></section>")
+        n_br = sum(1 for g in futuros if g.get("brasil"))
+        chips = ('<div class="chips" role="group" aria-label="Filtrar eventos">'
+                 '<button class="chip" type="button" data-f-ag="" aria-pressed="true">Todos</button>'
+                 f'<button class="chip" type="button" data-f-ag="brasil" aria-pressed="false">No Brasil ({n_br})</button>'
+                 '<button class="chip" type="button" data-f-ag="exterior" aria-pressed="false">No exterior</button>'
+                 '<button class="chip" type="button" data-f-ag="curso" aria-pressed="false">Cursos</button></div>')
+        corpo = (f'<div class="wrap page"><h1>Agenda</h1><p class="muted">{len(futuros)} congressos, cursos e datas importantes de otorrinolaringologia '
+                 f'no Brasil e no mundo. Confirme no site oficial antes de se programar.</p>{chips}'
+                 f'{"".join(blocos) or "<p>Nenhum evento cadastrado.</p>"}</div>{self.rodape()}')
         return self.pagina("agenda.html", "Agenda", corpo, "agenda", topo="Agenda")
 
     def sobre(self, eds: list[dict]) -> str:
         c = self.cfg
         areas = ", ".join(a["n"] for a in self.areas)
-        news = "Receber por e-mail toda segunda" if c.get("buttondown_usuario") else "Newsletter por e-mail"
         corpo = f"""<div class="wrap page prose">
 <h1>{e(c["nome"])}</h1><p class="muted">{e(c["lema"])}</p>
 <ul class="menu">
 <li><a href="arquivo.html">{svg(I_ARQUIVO)}Edições anteriores ({len(eds)})</a></li>
-<li><a href="assine.html">{svg(I_SINO)}{news}</a></li>
 <li><a href="instalar.html">{svg(I_CELULAR)}Salvar na tela de início</a></li>
 <li><a href="glossario.html">{svg(I_LIVRO)}Glossário: números e siglas</a></li>
 <li><a href="#metodo">{svg(I_INFO)}Como funciona</a></li>
@@ -448,29 +463,12 @@ class Site:
         corpo = f'<div class="wrap page"><h1>Edições anteriores</h1><ul class="rows">{linhas}</ul></div>'
         return self.pagina("arquivo.html", "Edições anteriores", corpo, "mais", topo="Edições")
 
-    def assine(self) -> str:
-        u = self.cfg.get("buttondown_usuario")
-        if not u:
-            corpo = f"""<div class="wrap page prose"><h1>Newsletter: em breve</h1>
-<p class="muted">Em breve você poderá receber o Labirinto por e-mail toda segunda. Enquanto isso, salve o app na tela inicial:
-a edição nova aparece lá toda segunda de manhã.</p>
-<p><a class="cta" href="instalar.html">{svg(I_CELULAR)} Salvar na tela inicial</a></p>
-<p class="small muted">Usa um leitor de RSS? Assine <a href="feed.xml">o feed do Labirinto</a>.</p></div>"""
-            return self.pagina("assine.html", "Assinar", corpo, "mais", topo="Assinar")
-        corpo = f"""<div class="wrap page prose"><h1>Receba toda segunda às {e(self.cfg["envio"]["hora_local"])}</h1>
-<p class="muted">O resumo de 2 minutos no corpo do e-mail e o link para a versão de 10 minutos. Gratuito; cancele quando quiser.</p>
-<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/{e(u)}" method="post" target="_blank">
-<label class="sr" for="email">E-mail</label><input type="email" name="email" id="email" required placeholder="seu@email.com.br" autocomplete="email">
-<input type="hidden" value="1" name="embed"><button class="cta" type="submit">Assinar grátis</button></form>
-<p class="small muted">Você recebe um e-mail de confirmação. O envio é feito pelo Buttondown.</p></div>"""
-        return self.pagina("assine.html", "Assinar", corpo, "mais", topo="Assinar")
-
     def faixa(self, base: str) -> str:
         """Linha fina no topo: salvar o site na tela de início, com o ícone do app ao lado."""
         return (f'<div class="faixa" id="faixa" hidden><a class="fx-link" href="{base}instalar.html">'
                 f'<img src="{base}icons/icon-192.png" alt="" width="34" height="34">'
                 f'<span><b>Salve o Labirinto na tela de início</b><small id="fx-como">Toque em ⋯ › Compartilhar › Adicionar à Tela de Início</small></span></a>'
-                f'<button class="fx-instalar" type="button" id="inst-agora" hidden>Instalar</button>'
+                f'<button class="fx-instalar" type="button" data-instalar hidden>Instalar</button>'
                 f'<button class="fx-x" type="button" id="fx-fechar" aria-label="Não mostrar mais">{svg(I_X)}</button></div>')
 
     def instalar(self) -> str:
@@ -502,7 +500,7 @@ a edição nova aparece lá toda segunda de manhã.</p>
 <div class="so" role="group" aria-label="Seu celular"><button type="button" data-so="ios" aria-pressed="true">iPhone</button><button type="button" data-so="android" aria-pressed="false">Android</button></div>
 <section data-painel="ios"><div class="passos">{ios}</div>
 <p class="dica">Se o site abriu dentro do WhatsApp ou do Instagram, toque primeiro em <b>Abrir no Safari</b>. No Chrome do iPhone, o botão Compartilhar fica ao lado do endereço.</p></section>
-<section data-painel="android" hidden><button class="cta inst-um" type="button" id="inst-agora" hidden>{svg(I_CELULAR)} Instalar agora</button><div class="passos">{android}</div>
+<section data-painel="android" hidden><button class="cta inst-um" type="button" data-instalar hidden>{svg(I_CELULAR)} Instalar agora</button><div class="passos">{android}</div>
 <p class="dica">No Samsung Internet: menu ≡ → <b>Adicionar página a</b> → <b>Tela inicial</b>. Se o site abriu dentro do WhatsApp, toque em ⋮ → <b>Abrir no Chrome</b> antes.</p></section>
 <p class="pronto" id="inst-pronto" hidden>Tudo certo: você já está usando o Labirinto como app.</p>
 </div>{self.rodape()}"""
@@ -585,7 +583,6 @@ def main(argv=None):
     escrever("agenda.html", site.agenda(agenda, hoje))
     escrever("sobre.html", site.sobre(eds))
     escrever("arquivo.html", site.arquivo(eds))
-    escrever("assine.html", site.assine())
     escrever("instalar.html", site.instalar())
     escrever("glossario.html", site.glossario())
     escrever("offline.html", site.simples("offline.html", "Sem conexão", "Você está sem internet. As edições e matérias que você já abriu, e as salvas, continuam disponíveis."))
@@ -593,7 +590,7 @@ def main(argv=None):
     escrever("busca.json", json.dumps(indice_busca(eds, site.area), ensure_ascii=False, separators=(",", ":")))
     escrever("manifest.webmanifest", json.dumps(manifest(cfg), ensure_ascii=False, indent=1))
     escrever("feed.xml", feed(site, eds))
-    paginas = ["", "busca.html", "agenda.html", "sobre.html", "arquivo.html", "assine.html", "instalar.html", "glossario.html"] + \
+    paginas = ["", "busca.html", "agenda.html", "sobre.html", "arquivo.html", "instalar.html", "glossario.html"] + \
               [f"edicoes/{ed['id']}.html" for ed in eds] + [f"materias/{i['id']}.html" for ed in eds for i in ed["itens"]]
     escrever("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
              + "".join(f"<url><loc>{site.url}/{p}</loc></url>" for p in paginas) + "</urlset>\n")

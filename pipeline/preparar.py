@@ -178,7 +178,8 @@ def main(argv=None):
         t2, t10 = tempos(ed, areas, ppm)
         if t2 <= lim2 and t10 <= lim10:
             break
-        pior = min(ed["itens"], key=lambda i: i.get("nota") or 0)
+        candidatos_saida = [i for i in ed["itens"] if i.get("desenho") != "diretriz"] or ed["itens"]
+        pior = min(candidatos_saida, key=lambda i: i.get("nota") or 0)  # diretrizes nunca saem por falta de espaço
         log(f"Leitura {fmt_tempo(t2)}/{fmt_tempo(t10)} acima do limite; retirando {pior['id']}")
         ed["itens"].remove(pior)
 

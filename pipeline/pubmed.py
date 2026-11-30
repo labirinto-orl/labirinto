@@ -40,7 +40,10 @@ def montar_consultas(fontes: dict) -> list[str]:
     ger = " OR ".join(f'"{j}"[ta]' for j in fontes["gerais"])
     termos = " OR ".join(f'"{t}"[tiab]' if " " in t else f"{t}[tiab]" for t in fontes["termos"])
     base = f"hasabstract NOT ({tipos})"
-    return [f"({esp}) AND {base}", f"({ger}) AND ({termos}) AND {base}"]
+    diretrizes = ('"Practice Guideline"[pt] OR "Guideline"[pt] OR "Consensus Development Conference"[pt] OR guideline[ti] '
+                  'OR guidelines[ti] OR consensus[ti] OR "position statement"[ti] OR "clinical practice"[ti] OR recommendations[ti]')
+    # diretrizes e consensos de otorrino publicados em QUALQUER revista, além das acompanhadas
+    return [f"({esp}) AND {base}", f"({ger}) AND ({termos}) AND {base}", f"({diretrizes}) AND ({termos}) AND {base}"]
 
 
 def buscar(consulta: str, inicio: dt.date, fim: dt.date) -> list[str]:

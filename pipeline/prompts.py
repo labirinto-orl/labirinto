@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import json
 
-DESENHOS = ["metanalise", "ecr", "prospectivo", "retrospectivo", "consenso", "transversal", "outro"]
-TIER_DE_DESENHO = {"metanalise": 0, "ecr": 1, "prospectivo": 2, "retrospectivo": 3, "transversal": 3, "consenso": 4, "outro": 4}
+DESENHOS = ["diretriz", "metanalise", "ecr", "prospectivo", "retrospectivo", "consenso", "transversal", "outro"]
+TIER_DE_DESENHO = {"diretriz": 4, "metanalise": 0, "ecr": 1, "prospectivo": 2, "retrospectivo": 3, "transversal": 3, "consenso": 4, "outro": 4}
 
 LIMITES = {"t": 26, "o": 16, "s30": 75, "q": 40, "c": 45, "p": 50, "r_item": 40, "k_valor": 4, "k_rotulo": 8}
 
@@ -16,6 +16,8 @@ RUBRICA = """Dê uma nota de 0 a 100 considerando cinco eixos:
 3. Força da evidência: metanálise de ensaios e ensaio clínico randomizado acima de coorte prospectiva, coorte retrospectiva, estudo transversal e série de casos; ajuste pelo tamanho da amostra, pela raridade da doença e pelo tempo de seguimento.
 4. Alcance: interessa a muitos otorrinolaringologistas ou só a um nicho muito restrito?
 5. Aplicabilidade: dá para usar na prática na semana seguinte?
+
+Prioridade máxima para documentos robustos, que orientam a prática: diretrizes de prática clínica e consensos formais de sociedades científicas (por exemplo AAO-HNS, ABORL-CCF, EPOS, ICAR, EAACI, NICE, sociedades europeias e asiáticas), declarações de posição oficiais, revisões sistemáticas com metanálise e ensaios clínicos randomizados de bom tamanho. Uma diretriz ou consenso formal de sociedade reconhecida, com metodologia explícita, recebe nota de pelo menos 80; diretrizes brasileiras interessam especialmente aos leitores. Use o desenho "diretriz" para diretrizes, consensos formais de sociedades e declarações de posição; use "consenso" para consensos informais de especialistas.
 
 Notas baixas (abaixo de 40) para: estudo em animais ou ciência básica sem desfecho clínico, revisão narrativa, inquérito de padrões de prática, bibliometria, modelo de inteligência artificial sem validação clínica, protocolo de estudo, relato ou série de casos pequena, estudo que só repete o que já se sabe.
 Use a área "fora" para artigos que não são de otorrinolaringologia nem de suas interfaces diretas."""

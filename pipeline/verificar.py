@@ -3,7 +3,7 @@
 Roda no GitHub (workflow "0. Começar"). Lê a chave da API do Claude, testa uma chamada mínima (custa uma
 fração de centavo), confere o PubMed, o GitHub Pages e as issues, e escreve um resumo na página do robô.
 
-Variáveis: ANTHROPIC_API_KEY, BUTTONDOWN_API_KEY (opcional), PAGES ("tipo endereço", vazio se desligado),
+Variáveis: ANTHROPIC_API_KEY, OPENEVIDENCE_API_KEY (opcional), PAGES ("tipo endereço", vazio se desligado),
 ISSUES ("true"/"false"), GITHUB_STEP_SUMMARY e GITHUB_OUTPUT (preenchidas pelo GitHub).
 """
 from __future__ import annotations
@@ -106,11 +106,6 @@ def main():
     item("PubMed", ok_pm, txt_pm)
     issues = os.environ.get("ISSUES", "true") == "true"
     item("Prévias por e-mail (Issues)", issues, "Ligadas." if issues else "Em **Settings → General → Features**, marque **Issues**.")
-    if os.environ.get("BUTTONDOWN_API_KEY"):
-        item("Newsletter (Buttondown)", bool(site.get("buttondown_usuario")),
-             "Chave encontrada." if site.get("buttondown_usuario") else "Chave encontrada, mas falta o nome de usuário do Buttondown em config/site.json.", obrigatorio=False)
-    else:
-        item("Newsletter (Buttondown)", None, "Opcional, ainda não configurada.", obrigatorio=False)
     oe = os.environ.get("OPENEVIDENCE_API_KEY")
     item("OpenEvidence", True if oe else None, "Chave encontrada." if oe else "Opcional, sem chave por enquanto.", obrigatorio=False)
 

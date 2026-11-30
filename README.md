@@ -2,7 +2,7 @@
 
 **O seu atalho semanal para o que foi publicado em Otorrinolaringologia.**
 
-Site semanal que se monta sozinho: toda semana o robô busca os estudos novos de otorrino no PubMed, escolhe os mais relevantes, escreve as matérias em português médico e publica o site (e a newsletter, se configurada). O editor recebe a prévia por e-mail no domingo à noite e só responde se quiser mudar algo.
+Site semanal que se monta sozinho: toda semana o robô busca os estudos novos de otorrino no PubMed, escolhe os mais relevantes, escreve as matérias em português médico e publica o site, feito para ser salvo na tela de início do celular e usado como app. O editor recebe a prévia por e-mail no domingo à noite e só responde se quiser mudar algo.
 
 > **Para colocar no ar, siga o passo a passo detalhado** (documento “Labirinto: passo a passo para colocar o site no ar”). Resumo: publicar a pasta no GitHub, criar o segredo `ANTHROPIC_API_KEY`, ligar *Settings → Pages → Source: GitHub Actions* e rodar **0. Começar** na aba *Actions*.
 
@@ -18,7 +18,6 @@ Site semanal que se monta sozinho: toda semana o robô busca os estudos novos de
 | | A prévia chega ao editor **por e-mail** (é uma *issue* do GitHub), com os estudos numerados. |
 | Até segunda cedo | O editor pode responder o e-mail com `SEGURAR`, `REMOVER 4`, `MANTER 4` ou `PUBLICAR`. O robô confirma em 1 ou 2 minutos. |
 | Segunda, ~06h30 | Se a edição não estiver segurada, ela é publicada no site. |
-| Segunda, 07h00 | A newsletter sai pelo Buttondown (só se estiver configurada). |
 
 ## Robôs (aba Actions)
 
@@ -29,6 +28,7 @@ Site semanal que se monta sozinho: toda semana o robô busca os estudos novos de
 | **2. Publicar edição** | Segunda, 6h23, e a cada resposta sua ao e-mail da prévia | Lê seus comandos e publica (ou segura) |
 | **3. Atualizar o site** | Quando algo muda em `data/`, `config/` ou `site/` | Gera e publica o site |
 | **Conferir edição** | Quando você manda | Refaz a busca do período de uma edição, dá nota a todos os artigos e mostra o que ficou de fora |
+| **Reforçar edição** | Quando você manda | Tira estudos de uma edição e escreve matérias para outros, pelo PMID |
 | **Testes** | A cada mudança | Confere o código |
 
 ## Contas e custos
@@ -37,7 +37,6 @@ Site semanal que se monta sozinho: toda semana o robô busca os estudos novos de
 | --- | --- | --- |
 | GitHub | Guardar o código, rodar os robôs e hospedar o site (GitHub Pages) | Gratuito com repositório público |
 | Claude API (platform.claude.com) | Triagem, redação e revisão das matérias | Cerca de US$ 1 a 2 por edição (o valor aparece em cada prévia) |
-| Buttondown (opcional) | Newsletter por e-mail | Tem plano gratuito para começar |
 | Domínio próprio (opcional) | Endereço como labirinto.com.br, em vez de SEU-USUARIO.github.io/labirinto | Cerca de R$ 40 por ano no registro.br |
 | OpenEvidence API (opcional) | Bloco “No contexto da evidência” | Sob consulta; acesso limitado |
 
@@ -45,7 +44,6 @@ Site semanal que se monta sozinho: toda semana o robô busca os estudos novos de
 
 ## Opcionais
 
-- **Newsletter.** Crie a conta no Buttondown, crie o segredo `BUTTONDOWN_API_KEY` e escreva o seu nome de usuário do Buttondown em `buttondown_usuario`, no `config/site.json`. A página “Assinar” passa a mostrar o formulário.
 - **Domínio próprio.** No registro.br, na zona DNS, crie quatro registros **A** para `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153` e um **CNAME** `www` para `SEU-USUARIO.github.io`. Em *Settings → Pages → Custom domain*, informe o domínio e marque *Enforce HTTPS*. Os links do site se ajustam sozinhos.
 - **E-mail para o PubMed.** Em *Secrets and variables → Actions → Variables*, a variável `NCBI_EMAIL` com seu e-mail (o NCBI pede). Opcional: segredo `NCBI_API_KEY`.
 - **OpenEvidence.** Quando tiver acesso, crie o segredo `OPENEVIDENCE_API_KEY`.
@@ -75,7 +73,6 @@ O site é um PWA: no iPhone, Safari → Compartilhar → **Adicionar à Tela de 
 python -m unittest discover -s tests -t .   # testes (sem internet e sem chave)
 python site/build.py                        # gera o site em public/
 python -m http.server -d public 8000        # abre em http://localhost:8000
-python -m pipeline.newsletter --previa      # mostra o e-mail da última edição
 python -m pipeline.checar                   # confere as edições
 ```
 
@@ -85,7 +82,7 @@ python -m pipeline.checar                   # confere as edições
 config/            configurações editáveis (site, áreas, revistas, glossário)
 data/edicoes/      uma edição por semana, em JSON (o conteúdo do site)
 data/agenda.json   congressos e datas
-pipeline/          busca no PubMed, triagem, redação, revisão, validação, newsletter
+pipeline/          busca no PubMed, triagem, redação, revisão, validação, conferência
 site/              gerador do site estático, CSS, JavaScript, service worker e ícones
 tests/             testes automáticos
 .github/workflows/ robôs: começar, preparar, publicar, atualizar o site, testes

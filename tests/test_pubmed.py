@@ -23,7 +23,8 @@ class TestPubMed(unittest.TestCase):
 
     def test_consultas(self):
         consultas = pubmed.montar_consultas(config("fontes"))
-        self.assertEqual(len(consultas), 2)
+        self.assertEqual(len(consultas), 3)
+        self.assertIn("Practice Guideline", consultas[2])  # diretrizes de qualquer revista
         self.assertIn('"Laryngoscope"[ta]', consultas[0])
         self.assertIn('NOT ("Case Reports"[pt]', consultas[0])
         self.assertIn('tinnitus[tiab]', consultas[1])

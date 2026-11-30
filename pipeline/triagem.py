@@ -60,7 +60,14 @@ def selecionar(avaliados: list[dict], selecao: dict, folga: int = 6) -> list[dic
     por_area: dict[str, int] = {}
     escolhidos = []
     limite = selecao["max_itens"] + folga
+    # diretrizes e consensos formais bem avaliados entram sempre, sem disputar o teto da área
     for r in avaliados:
+        if r.get("desenho") == "diretriz" and r["nota"] >= selecao["nota_minima"]:
+            escolhidos.append(r)
+            por_area[r["area"]] = por_area.get(r["area"], 0) + 1
+    for r in avaliados:
+        if r in escolhidos:
+            continue
         if r["nota"] < selecao["nota_minima"]:
             break
         if por_area.get(r["area"], 0) >= selecao["max_por_area"]:

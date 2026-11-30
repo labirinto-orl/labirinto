@@ -33,7 +33,8 @@ class TestSite(unittest.TestCase):
             self.assertNotIn("__VERSAO__", (out / "sw.js").read_text())
             self.assertIn('class="estreia"', idx)
             self.assertIn('id="faixa"', idx)                      # linha "salve na tela de início" no topo
-            self.assertIn('class="card news"', idx)               # assinatura da newsletter em destaque
+            self.assertIn('class="card appcard"', idx)            # convite para salvar na tela de início
+            self.assertNotIn("assine.html", idx)                  # sem newsletter
             mat = (out / "materias" / f"{ed['itens'][0]['id']}.html").read_text()
             self.assertIn("data-materia=", mat)
             self.assertIn('class="sg"', mat)                      # siglas tocáveis
@@ -47,7 +48,7 @@ class TestSite(unittest.TestCase):
             self.assertIn("https://gabriel.github.io/labirinto/materias/", (out / "feed.xml").read_text())
             self.assertIn("gabriel.github.io/labirinto", (out / "instalar.html").read_text())
             self.assertFalse((out / "CNAME").exists())             # sem domínio próprio ainda
-            self.assertIn("em breve", (out / "assine.html").read_text())
+            self.assertFalse((out / "assine.html").exists())
             for icone in ("icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "og.png"):
                 self.assertTrue((out / "icons" / icone).exists(), icone)
 
