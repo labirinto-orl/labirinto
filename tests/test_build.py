@@ -47,7 +47,7 @@ class TestSite(unittest.TestCase):
             self.assertIn("data-tamanho", mat)
             self.assertIn("https://gabriel.github.io/labirinto/materias/", (out / "feed.xml").read_text())
             self.assertIn("gabriel.github.io/labirinto", (out / "instalar.html").read_text())
-            self.assertFalse((out / "CNAME").exists())             # sem domínio próprio ainda
+            self.assertEqual((out / "CNAME").read_text().strip(), "labirinto-orl.org")
             self.assertFalse((out / "assine.html").exists())
             for icone in ("icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "og.png"):
                 self.assertTrue((out / "icons" / icone).exists(), icone)
