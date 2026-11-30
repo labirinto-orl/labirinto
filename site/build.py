@@ -86,6 +86,8 @@ class Site:
         self.areas = config("areas")
         self.area = {a["id"]: a for a in self.areas}
         self.url = url.rstrip("/")
+        # versão dos arquivos de estilo e script: muda quando eles mudam, para o celular não ficar com a versão antiga
+        self.versao = hashlib.sha1(b"".join((ASSETS / n).read_bytes() for n in ("app.css", "app.js"))).hexdigest()[:8]
         self.host = (urlparse(self.url).netloc + urlparse(self.url).path).rstrip("/") or "labirinto"
         self.ppm = self.cfg["leitura"]["palavras_por_minuto"]
         self.siglas = []
@@ -177,9 +179,9 @@ class Site:
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{base}assets/app.css">
+<link rel="stylesheet" href="{base}assets/app.css?v={self.versao}">
 <link rel="alternate" type="application/rss+xml" title="{e(nome)}" href="{base}feed.xml">
-<script src="{base}assets/app.js" defer></script>
+<script src="{base}assets/app.js?v={self.versao}" defer></script>
 </head>
 <body class="{classe}"{f' data-materia="{e(materia)}"' if materia else ""}>
 <header class="appbar"><div class="wrap">{barra}</div></header>
