@@ -60,7 +60,8 @@ def janela_busca(hoje: dt.date, anteriores: list[dict], sel: dict) -> dt.date:
     return max(min(continuacao, minimo), limite)
 
 
-def previa(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, list[str]]], n_cand: int, t2: int, t10: int) -> str:
+def previa(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, list[str]]], n_cand: int, t2: int, t10: int,
+           cobertura: dict | None = None, avaliados: list[dict] | None = None) -> str:
     """Texto da prévia que chega ao editor por e-mail (issue do GitHub). Os estudos vão numerados para o REMOVER."""
     nomes = {a["id"]: a["n"] for a in areas}
     dia = f"{ed['data'][8:10]}/{ed['data'][5:7]}"
@@ -99,6 +100,20 @@ def previa(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, 
     if recusados:
         linhas += ["", "### Recusados pelo validador", "Estudos bem avaliados que ficaram de fora porque a matéria não passou nas checagens:"]
         linhas += [f"- PMID {r['pmid']} ({r['titulo'][:90]}): {'; '.join(p)[:200]}" for r, p in recusados]
+    if cobertura:
+        sem = cobertura["sem_nota"]
+        linhas += ["", "### Conferência",
+                   f"- {cobertura['avaliados']} de {cobertura['candidatos']} artigos receberam as duas notas"
+                   + (" (todos)." if not sem else f"; sem nota: {', '.join(sem[:20])}."),
+                   f"- {cobertura['fora_do_escopo']} ficaram fora do escopo de otorrino."]
+    if avaliados:
+        dentro = {i["pmid"] for i in ed["itens"]}
+        fora = [r for r in avaliados if r["pmid"] not in dentro][:30]
+        if fora:
+            linhas += ["", f"<details><summary>Os {len(fora)} mais bem avaliados que ficaram de fora</summary>", ""]
+            linhas += [f"- {r['nota']:.0f} · {nomes.get(r['area'], r['area'])} · {r['titulo'][:110]} "
+                       f"([PubMed](https://pubmed.ncbi.nlm.nih.gov/{r['pmid']}/))" for r in fora]
+            linhas += ["", "</details>"]
     linhas += ["", "▲ muda algo agora · ○ pode fomentar a discussão · × não muda agora"]
     return "\n".join(linhas) + "\n"
 
@@ -121,7 +136,9 @@ def main(argv=None):
     if not cands:
         raise SystemExit("Nenhum candidato encontrado no PubMed nesta semana.")
 
-    avaliados = triagem.consolidar(cands, triagem.avaliar(cands, areas, modelos["triagem"]))
+    notas = triagem.avaliar(cands, areas, modelos["triagem"])
+    cobertura = triagem.resumo_cobertura(cands, notas)
+    avaliados = triagem.consolidar(cands, notas)
     escolhidos = triagem.selecionar(avaliados, sel)
     log(f"{len(escolhidos)} estudos escolhidos para redação")
 
@@ -180,7 +197,7 @@ def main(argv=None):
     salvar_json(EDICOES / f"{ed['id']}.json", ed)
 
     TMP.mkdir(exist_ok=True)
-    (TMP / "previa.md").write_text(previa(ed, areas, site, recusados, len(cands), t2, t10), encoding="utf-8")
+    (TMP / "previa.md").write_text(previa(ed, areas, site, recusados, len(cands), t2, t10, cobertura, avaliados), encoding="utf-8")
     (TMP / "saida.env").write_text(
         f"EDICAO_ID={ed['id']}\nEDICAO_NUM={ed['num']}\n"
         f"TITULO=Labirinto nº {ed['num']} ({data_curta(segunda)}): prévia da edição\n", encoding="utf-8")

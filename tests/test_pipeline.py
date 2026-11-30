@@ -90,3 +90,19 @@ class TestPipelineSimulado(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestConferencia(unittest.TestCase):
+    def test_auditoria_avalia_todos(self):
+        from pipeline import auditar, triagem
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            with mock.patch.object(pubmed, "candidatos", lambda *a, **k: registros()), \
+                 mock.patch.object(claude, "chamar", claude_falso), \
+                 mock.patch.object(auditar, "TMP", d), \
+                 mock.patch.object(auditar, "edicoes", lambda: [ED1]):
+                auditar.main([])
+            txt = (d / "auditoria.md").read_text()
+            self.assertIn("✅ todos", txt)
+            self.assertIn("Conferência da edição nº 1", txt)
+            self.assertIn("Artigos avaliados por área", txt)

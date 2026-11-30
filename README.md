@@ -28,6 +28,7 @@ Site semanal que se monta sozinho: toda semana o robô busca os estudos novos de
 | **1. Preparar edição** | Domingo, 19h17 | Monta a edição e manda a prévia por e-mail |
 | **2. Publicar edição** | Segunda, 6h23, e a cada resposta sua ao e-mail da prévia | Lê seus comandos e publica (ou segura) |
 | **3. Atualizar o site** | Quando algo muda em `data/`, `config/` ou `site/` | Gera e publica o site |
+| **Conferir edição** | Quando você manda | Refaz a busca do período de uma edição, dá nota a todos os artigos e mostra o que ficou de fora |
 | **Testes** | A cada mudança | Confere o código |
 
 ## Contas e custos
@@ -60,6 +61,7 @@ Edite o arquivo da edição em `data/edicoes/` pelo próprio site do GitHub (íc
 | `config/site.json` | Nome, lema, editor, horário de envio, número de estudos, nota mínima, janela de busca, limites de leitura (2 e 10 min) e modelos do Claude |
 | `config/areas.json` | As 9 áreas e a descrição usada para classificar os artigos |
 | `config/fontes.json` | Revistas acompanhadas, termos de busca e tipos de publicação excluídos |
+| `config/siglas.json` | Siglas e números explicados ao tocar (IAH, OR, IC 95%…) e a página Glossário |
 | `config/glossario.json` | Padrão de terminologia médica: regras de estilo, termos preferidos e termos proibidos (o validador barra esses) |
 | `data/agenda.json` | Congressos e datas da agenda (eventos passados somem sozinhos) |
 

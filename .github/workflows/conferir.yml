@@ -1,0 +1,31 @@
+name: Conferir edição (todos os artigos foram avaliados?)
+
+# Refaz a busca do período de uma edição, dá nota a todos os artigos e mostra o que ficou de fora.
+# Não muda o site. Custo baixo (só a triagem).
+on:
+  workflow_dispatch:
+    inputs:
+      edicao:
+        description: "Edição a conferir (ex.: 2026-W49). Vazio = a mais recente."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Conferir
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+        run: python -m pipeline.auditar --edicao "${{ inputs.edicao }}"

@@ -16,8 +16,26 @@ def avaliar(candidatos: list[dict], areas: list[dict], modelo: str) -> dict[str,
             resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(lote, areas), esquema, max_tokens=3000)
             for av in resp["avaliacoes"]:
                 notas.setdefault(av["pmid"], {})[perfil] = av
-        log(f"Triagem {perfil}: {sum(1 for n in notas.values() if perfil in n)} avaliados")
+        for tentativa in range(2):  # repesca: nenhum artigo pode ficar sem nota
+            faltam = [c for c in candidatos if perfil not in notas.get(c["pmid"], {})]
+            if not faltam:
+                break
+            log(f"Triagem {perfil}: {len(faltam)} sem nota; nova tentativa")
+            for i in range(0, len(faltam), 10):
+                resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(faltam[i:i + 10], areas), esquema, max_tokens=2000)
+                for av in resp["avaliacoes"]:
+                    notas.setdefault(av["pmid"], {})[perfil] = av
+        log(f"Triagem {perfil}: {sum(1 for n in notas.values() if perfil in n)} de {len(candidatos)} avaliados")
     return notas
+
+
+def resumo_cobertura(candidatos: list[dict], notas: dict[str, dict]) -> dict:
+    """Quantos candidatos receberam as duas notas, quantos ficaram fora do escopo e quais ficaram sem nota."""
+    pmids = [c["pmid"] for c in candidatos]
+    duas = [p for p in pmids if {"A", "B"} <= set(notas.get(p, {}))]
+    fora = [p for p in duas if "fora" in (notas[p]["A"]["area"], notas[p]["B"]["area"])]
+    return {"candidatos": len(pmids), "avaliados": len(duas), "fora_do_escopo": len(fora),
+            "sem_nota": [p for p in pmids if p not in set(duas)]}
 
 
 def consolidar(candidatos: list[dict], notas: dict[str, dict]) -> list[dict]:
