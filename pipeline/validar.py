@@ -119,8 +119,11 @@ def validar_materia(m: dict, fonte: str, glossario: dict, checar_tamanho: bool =
                 problemas.append(f"resultado {i + 1} longo demais")
         for k in m.get("k", []):
             valor, rotulo = (k["valor"], k["rotulo"]) if isinstance(k, dict) else k
-            if palavras(valor) > LIMITES["k_valor"] or palavras(rotulo) > LIMITES["k_rotulo"]:
-                problemas.append(f'número-chave "{valor}" longo demais')
+            if palavras(valor) > LIMITES["k_valor"]:
+                problemas.append(f'o valor do número-chave "{valor}" tem {palavras(valor)} palavras (máximo {LIMITES["k_valor"]})')
+            if palavras(rotulo) > LIMITES["k_rotulo"]:
+                problemas.append(f'o rótulo do número-chave "{valor}" tem {palavras(rotulo)} palavras (máximo {LIMITES["k_rotulo"]}); '
+                                 f'encurte o rótulo, não o valor')
     faltam = numeros_sem_fonte(textos_materia(m), fonte)
     if faltam:
         problemas.append("números que não aparecem no resumo: " + ", ".join(faltam) + " (remova ou use o valor exato do resumo)")

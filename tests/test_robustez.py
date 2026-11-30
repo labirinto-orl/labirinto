@@ -167,6 +167,18 @@ class TestRobos(unittest.TestCase):
         self.assertIn("anthropic==2.14.0", linhas)
 
 
+class TestValidador(unittest.TestCase):
+    def test_diz_se_o_problema_e_o_rotulo_ou_o_valor(self):
+        from pipeline.validar import validar_materia
+        ed = json.loads((RAIZ / "data/edicoes/2026-W49.json").read_text())
+        it = dict(ed["itens"][0])
+        gl = json.loads((RAIZ / "config/glossario.json").read_text())
+        it["k"] = [["0,81", "razão de chances para o desfecho primário composto em doze meses de seguimento"]] + it["k"][1:]
+        probs = " ".join(validar_materia(it, "0,81 " + it["s30"], gl, checar_tamanho=True))
+        self.assertIn('o rótulo do número-chave "0,81"', probs)
+        self.assertNotIn('o valor do número-chave "0,81"', probs)
+
+
 class TestLinks(unittest.TestCase):
     def test_coleta_so_externos(self):
         with tempfile.TemporaryDirectory() as d:
