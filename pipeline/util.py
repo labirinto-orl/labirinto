@@ -51,7 +51,14 @@ def url_site(cfg: dict | None = None) -> str:
     próprio), depois "url" em config/site.json. Vazio quando nenhum dos dois existe (por exemplo, no computador).
     """
     cfg = cfg if cfg is not None else config("site")
-    return (os.environ.get("LABIRINTO_URL") or cfg.get("url") or "").strip().rstrip("/")
+    return publico((os.environ.get("LABIRINTO_URL") or cfg.get("url") or "").strip().rstrip("/"))
+
+
+def publico(url: str) -> str:
+    """Endereços públicos sempre em https (o GitHub Pages entrega https em todo domínio)."""
+    if url.startswith("http://") and not url.startswith(("http://localhost", "http://127.0.0.1")):
+        return "https://" + url[len("http://"):]
+    return url
 
 
 def edicoes() -> list[dict]:

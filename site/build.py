@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline.util import (DADOS, RAIZ, config, data_longa, edicoes, fmt_pub, fmt_tempo, ler_json,  # noqa: E402
+from pipeline.util import (publico, DADOS, RAIZ, config, data_longa, edicoes, fmt_pub, fmt_tempo, ler_json,  # noqa: E402
                            palavras, palavras_completa, palavras_resumo, tempo_leitura_seg, url_site)
 
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -558,7 +558,7 @@ def main(argv=None):
     ap.add_argument("--hoje", default=None)
     args = ap.parse_args(argv)
     cfg = config("site")
-    site = Site(args.url_base or url_site(cfg) or "http://localhost:8000")
+    site = Site(publico(args.url_base.rstrip("/")) if args.url_base else (url_site(cfg) or "http://localhost:8000"))
     out = Path(args.saida)
     if out.exists():
         shutil.rmtree(out)
