@@ -46,30 +46,58 @@ def ordenar(itens: list[dict], areas: list[dict]) -> list[dict]:
     return sorted(itens, key=lambda i: (ordem.get(i["sec"], 99), -(i.get("nota") or 0)))
 
 
-def previa_pr(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, list[str]]], n_cand: int, t2: int, t10: int) -> str:
+def janela_busca(hoje: dt.date, anteriores: list[dict], sel: dict) -> dt.date:
+    """Início da busca: o dia seguinte ao fim da edição anterior, para não deixar buracos entre as edições.
+
+    Nunca menos que `dias_busca` dias nem mais que `dias_busca_max` dias para trás.
+    """
+    minimo = hoje - dt.timedelta(days=sel["dias_busca"])
+    limite = hoje - dt.timedelta(days=sel.get("dias_busca_max", 21))
+    fim_anterior = (anteriores[-1].get("periodo") or {}).get("fim") if anteriores else None
+    if not fim_anterior:
+        return minimo
+    continuacao = dt.date.fromisoformat(fim_anterior) + dt.timedelta(days=1)
+    return max(min(continuacao, minimo), limite)
+
+
+def previa(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, list[str]]], n_cand: int, t2: int, t10: int) -> str:
+    """Texto da prévia que chega ao editor por e-mail (issue do GitHub). Os estudos vão numerados para o REMOVER."""
     nomes = {a["id"]: a["n"] for a in areas}
+    dia = f"{ed['data'][8:10]}/{ed['data'][5:7]}"
     linhas = [
-        f"## Labirinto nº {ed['num']}: prévia da edição de {ed['data'][8:10]}/{ed['data'][5:7]}",
+        f"<!-- labirinto:edicao={ed['id']} -->",
+        f"## Labirinto nº {ed['num']}: prévia da edição de {dia}",
         "",
-        f"Esta edição sai **sozinha na segunda às {site['envio']['hora_local']}**. Para segurar, adicione a etiqueta `segurar` "
-        "ou feche este pull request. Para corrigir um texto, edite o arquivo da edição nesta mesma página (aba *Files changed*, ícone de lápis).",
+        f"**Não precisa fazer nada.** A edição é publicada sozinha na segunda, {dia}, por volta das 6h30.",
         "",
-        f"Leitura estimada: resumo {fmt_tempo(t2)} e versão completa {fmt_tempo(t10)}. "
-        f"{len(ed['itens'])} estudos escolhidos entre {n_cand} candidatos. Custo estimado da API: US$ {claude.custo_estimado():.2f}.",
+        "Se quiser mudar algo, responda este e-mail (ou comente aqui) com uma destas palavras, cada uma na sua linha:",
+        "",
+        "| Escreva | Para |",
+        "| --- | --- |",
+        "| `SEGURAR` | não publicar esta edição |",
+        "| `REMOVER 4` | tirar o estudo nº 4 (vários: `REMOVER 4, 9`) |",
+        "| `MANTER 4` | desfazer a remoção do nº 4 |",
+        "| `PUBLICAR` | publicar agora, sem esperar a segunda |",
+        "",
+        "O robô responde em 1 ou 2 minutos confirmando o que entendeu.",
+        "",
+        f"Leitura estimada: resumo em {fmt_tempo(t2)} e versão completa em {fmt_tempo(t10)}. "
+        f"{len(ed['itens'])} estudos escolhidos entre {n_cand} candidatos publicados de {ed['janela']}. "
+        f"Custo da API nesta edição: cerca de US$ {claude.custo_estimado():.2f}.",
         "",
         "### O essencial",
-        *[f"- {e}" for e in ed["essencial"]],
+        *[f"- {x}" for x in ed["essencial"]],
     ]
     atual = None
-    for i in ed["itens"]:
+    for n, i in enumerate(ed["itens"], 1):
         if i["sec"] != atual:
             atual = i["sec"]
             linhas += ["", f"### {nomes[atual]}"]
         extra = f" · contexto OpenEvidence: {i['contexto']['alinhamento']}" if i.get("contexto") else ""
-        linhas.append(f"- {SIMBOLO[i['muda']]} {i['o']} *({i['j']}, {fmt_pub(i.get('pub'))}; nota {i.get('nota')})* "
-                      f"[PubMed](https://pubmed.ncbi.nlm.nih.gov/{i['pmid']}/){extra}")
+        linhas.append(f"**{n}.** {SIMBOLO[i['muda']]} {i['o']} *({i['j']}, {fmt_pub(i.get('pub'))}; nota {i.get('nota')})* "
+                      f"[PubMed](https://pubmed.ncbi.nlm.nih.gov/{i['pmid']}/){extra}  ")
     if recusados:
-        linhas += ["", "### Recusados pelo validador", "Estudos bem avaliados que ficaram fora porque a matéria não passou nas checagens:"]
+        linhas += ["", "### Recusados pelo validador", "Estudos bem avaliados que ficaram de fora porque a matéria não passou nas checagens:"]
         linhas += [f"- PMID {r['pmid']} ({r['titulo'][:90]}): {'; '.join(p)[:200]}" for r, p in recusados]
     linhas += ["", "▲ muda algo agora · ○ pode fomentar a discussão · × não muda agora"]
     return "\n".join(linhas) + "\n"
@@ -87,7 +115,8 @@ def main(argv=None):
     sel, modelos, ppm = site["selecao"], site["modelos"], site["leitura"]["palavras_por_minuto"]
 
     segunda = proxima_segunda(hoje)
-    inicio = hoje - dt.timedelta(days=sel["dias_busca"])
+    inicio = janela_busca(hoje, anteriores, sel)
+    log(f"Buscando estudos publicados de {inicio:%d/%m} a {hoje:%d/%m}")
     cands = pubmed.candidatos(fontes, inicio, hoje, publicados)
     if not cands:
         raise SystemExit("Nenhum candidato encontrado no PubMed nesta semana.")
@@ -122,7 +151,8 @@ def main(argv=None):
 
     itens = ordenar(itens, areas)
     ed = {"num": (anteriores[-1]["num"] + 1) if anteriores else 1, "id": id_semana(segunda), "data": segunda.isoformat(),
-          "janela": f"{inicio.strftime('%d/%m')} a {hoje.strftime('%d/%m')}", "essencial": [], "leads": {}, "itens": itens}
+          "janela": f"{inicio.strftime('%d/%m')} a {hoje.strftime('%d/%m')}",
+          "periodo": {"inicio": inicio.isoformat(), "fim": hoje.isoformat()}, "essencial": [], "leads": {}, "itens": itens}
 
     # Ajuste do tempo de leitura: sai o estudo de menor nota até caber nos limites de 2 e 10 minutos.
     lim2, lim10 = site["leitura"]["limite_resumo_seg"], site["leitura"]["limite_completo_seg"]
@@ -150,10 +180,10 @@ def main(argv=None):
     salvar_json(EDICOES / f"{ed['id']}.json", ed)
 
     TMP.mkdir(exist_ok=True)
-    (TMP / "pr.md").write_text(previa_pr(ed, areas, site, recusados, len(cands), t2, t10), encoding="utf-8")
+    (TMP / "previa.md").write_text(previa(ed, areas, site, recusados, len(cands), t2, t10), encoding="utf-8")
     (TMP / "saida.env").write_text(
         f"EDICAO_ID={ed['id']}\nEDICAO_NUM={ed['num']}\n"
-        f"PR_TITULO=Labirinto nº {ed['num']} ({data_curta(segunda)}): prévia da edição\n", encoding="utf-8")
+        f"TITULO=Labirinto nº {ed['num']} ({data_curta(segunda)}): prévia da edição\n", encoding="utf-8")
     log(f"Edição nº {ed['num']} pronta: {len(ed['itens'])} estudos; leitura {fmt_tempo(t2)} / {fmt_tempo(t10)}")
 
 

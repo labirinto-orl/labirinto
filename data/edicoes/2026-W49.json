@@ -1,9 +1,13 @@
 {
   "num": 1,
-  "id": "2026-W48",
-  "data": "2026-11-23",
+  "id": "2026-W49",
+  "data": "2026-11-30",
   "janela": "27/10 a 20/11",
-  "observacao": "Edição de estreia, montada a partir do protótipo e revisada manualmente.",
+  "periodo": {
+    "inicio": "2026-10-27",
+    "fim": "2026-11-20"
+  },
+  "observacao": "Edição de estreia: os estudos de maior peso clínico publicados entre 27/10 e 20/11, revisados manualmente.",
   "essencial": [
     "O estudo mais robusto da semana: dois ensaios de fase 3 com o orforglipron oral reduziram o IAH em adultos com obesidade.",
     "Para aplicar já: na cirurgia plástica facial, a antibioticoprofilaxia em dose única basta; prolongar não reduziu a infecção.",

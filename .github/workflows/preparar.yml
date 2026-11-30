@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 
 concurrency:
   group: edicao
@@ -35,7 +35,7 @@ jobs:
           python -m pipeline.checar
           cat tmp/saida.env >> "$GITHUB_ENV"
 
-      - name: Abrir a prévia para o editor (pull request)
+      - name: Mandar a prévia para o editor (chega por e-mail)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -43,9 +43,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "edicao/$EDICAO_ID"
           git add data/edicoes
-          git commit -m "Edição nº $EDICAO_NUM ($EDICAO_ID)"
+          git commit -m "Prévia da edição nº $EDICAO_NUM ($EDICAO_ID)"
           git push --force origin "edicao/$EDICAO_ID"
-          gh label create edicao --color cc2f2a --description "Edição semanal aguardando publicação" --force
-          gh label create segurar --color 1d54c4 --description "Não publicar esta edição na segunda" --force
-          gh pr create --base main --head "edicao/$EDICAO_ID" --title "$PR_TITULO" --body-file tmp/pr.md \
-            --label edicao --assignee "${{ github.repository_owner }}"
+          gh label create edicao --color cc2f2a --description "Prévia da edição semanal" --force
+          for n in $(gh issue list --label edicao --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Esta prévia foi substituída por uma mais nova."
+          done
+          gh issue create --title "$TITULO" --body-file tmp/previa.md --label edicao \
+            --assignee "${{ github.repository_owner }}"

@@ -1,6 +1,6 @@
 """Newsletter da edição via Buttondown: cria o e-mail e agenda o envio para segunda às 7h (Brasília).
 
-Uso: python -m pipeline.newsletter [--edicao 2026-W48] [--previa]
+Uso: python -m pipeline.newsletter [--edicao 2026-W49] [--previa]
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import json
 import os
 import urllib.request
 
-from .util import DADOS, EDICOES, config, edicoes, fmt_pub, ler_json, log, salvar_json
+from .util import DADOS, EDICOES, config, edicoes, fmt_pub, ler_json, log, salvar_json, url_site
 
 API = "https://api.buttondown.com/v1"
 SIMBOLO = {"sim": "▲", "disc": "○", "nao": "×"}
@@ -18,7 +18,7 @@ ENVIADAS = DADOS / "enviadas.json"
 
 
 def corpo(ed: dict, site: dict, areas: list[dict], agenda: list[dict]) -> tuple[str, str]:
-    url = site["url"].rstrip("/")
+    url = url_site(site) or "https://SEU-SITE"
     assunto = f"{site['nome']} nº {ed['num']}: o essencial da semana em otorrino"
     linhas = [f"*{site['lema']}*", "", "## O essencial", *[f"- {e}" for e in ed["essencial"]], ""]
     for a in areas:
@@ -67,6 +67,12 @@ def main(argv=None):
     assunto, texto = corpo(ed, site, areas, agenda)
     if args.previa:
         print(f"Assunto: {assunto}\n\n{texto}")
+        return
+    if not os.environ.get("BUTTONDOWN_API_KEY"):
+        log("Newsletter não configurada (sem BUTTONDOWN_API_KEY); nada a enviar")
+        return
+    if not url_site(site):
+        log("Endereço do site desconhecido; newsletter não enviada")
         return
     enviadas = ler_json(ENVIADAS) if ENVIADAS.exists() else []
     if ed["id"] in enviadas:

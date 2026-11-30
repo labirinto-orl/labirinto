@@ -2,19 +2,24 @@
   "nome": "Labirinto",
   "lema": "Labirinto: o seu atalho semanal para o que foi publicado em Otorrinolaringologia.",
   "lema_curto": "O seu atalho semanal para o que foi publicado em Otorrinolaringologia.",
-  "url": "https://labirinto.com.br",
-  "dominio_proprio": "labirinto.com.br",
+  "url": "",
+  "dominio_proprio": "",
   "editor": {
     "nome": "Gabriel Caetani",
     "descricao": "Otorrinolaringologista, Rio de Janeiro"
   },
-  "buttondown_usuario": "labirinto",
-  "envio": {"dia": "segunda", "hora_local": "07:00", "fuso_utc": -3},
+  "buttondown_usuario": "",
+  "envio": {
+    "dia": "segunda",
+    "hora_local": "07:00",
+    "fuso_utc": -3
+  },
   "selecao": {
     "max_itens": 26,
     "max_por_area": 4,
     "nota_minima": 60,
-    "dias_busca": 7
+    "dias_busca": 7,
+    "dias_busca_max": 21
   },
   "leitura": {
     "palavras_por_minuto": 220,

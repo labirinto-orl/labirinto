@@ -10,7 +10,7 @@ from pipeline import claude, fontes_externas, preparar, prompts, pubmed
 
 RAIZ = Path(__file__).resolve().parent.parent
 XML = (RAIZ / "tests/fixtures/pubmed_2_artigos.xml").read_text(encoding="utf-8")
-ED1 = json.loads((RAIZ / "data/edicoes/2026-W48.json").read_text())
+ED1 = json.loads((RAIZ / "data/edicoes/2026-W49.json").read_text())
 MATERIA = {i["pmid"]: i for i in ED1["itens"]}
 
 
@@ -57,20 +57,35 @@ class TestPipelineSimulado(unittest.TestCase):
                  mock.patch.object(preparar, "EDICOES", d / "edicoes"), \
                  mock.patch.object(preparar, "TMP", d / "tmp"), \
                  mock.patch.object(preparar, "edicoes", lambda: [ED1]):
-                preparar.main(["--hoje", "2026-11-29"])
-            ed = json.loads((d / "edicoes" / "2026-W49.json").read_text())
+                preparar.main(["--hoje", "2026-12-06"])
+            ed = json.loads((d / "edicoes" / "2026-W50.json").read_text())
             self.assertEqual(ed["num"], 2)
-            self.assertEqual(ed["data"], "2026-11-30")
+            self.assertEqual(ed["data"], "2026-12-07")
+            # continua de onde a edição de estreia parou (20/11), sem buraco entre as edições
+            self.assertEqual(ed["periodo"], {"inicio": "2026-11-21", "fim": "2026-12-06"})
+            self.assertEqual(ed["janela"], "21/11 a 06/12")
             self.assertEqual(len(ed["essencial"]), 3)
             self.assertGreaterEqual(len(ed["itens"]), 5)
             self.assertEqual(len({i["id"] for i in ed["itens"]}), len(ed["itens"]))
             self.assertFalse({i["id"] for i in ed["itens"]} & {i["id"] for i in ED1["itens"]})
             self.assertEqual([i["sec"] for i in ed["itens"]], sorted([i["sec"] for i in ed["itens"]], key=["oto", "neuro", "rino", "laringo", "fonia", "cp", "ped", "sono", "face"].index))
-            pr = (d / "tmp" / "pr.md").read_text()
-            self.assertIn("prévia da edição de 30/11", pr)
-            self.assertIn("segurar", pr)
+            pr = (d / "tmp" / "previa.md").read_text()
+            self.assertIn("<!-- labirinto:edicao=2026-W50 -->", pr)
+            self.assertIn("prévia da edição de 07/12", pr)
+            self.assertIn("`SEGURAR`", pr)
+            self.assertIn("**1.**", pr)
             env = (d / "tmp" / "saida.env").read_text()
-            self.assertIn("EDICAO_ID=2026-W49", env)
+            self.assertIn("EDICAO_ID=2026-W50", env)
+            self.assertIn("TITULO=Labirinto nº 2", env)
+
+    def test_janela_de_busca(self):
+        sel = {"dias_busca": 7, "dias_busca_max": 21}
+        d = preparar.dt.date
+        ant = [{"periodo": {"fim": "2026-11-20"}}]
+        self.assertEqual(preparar.janela_busca(d(2026, 12, 6), ant, sel), d(2026, 11, 21))   # continua a anterior
+        self.assertEqual(preparar.janela_busca(d(2026, 11, 22), ant, sel), d(2026, 11, 15))  # nunca menos de 7 dias
+        self.assertEqual(preparar.janela_busca(d(2027, 1, 31), ant, sel), d(2027, 1, 10))    # nunca mais de 21 dias
+        self.assertEqual(preparar.janela_busca(d(2026, 12, 6), [], sel), d(2026, 11, 29))
 
 
 if __name__ == "__main__":

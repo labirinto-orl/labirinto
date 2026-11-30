@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -41,6 +42,16 @@ def salvar_json(caminho: Path, dados, compacto: bool = False):
 
 def config(nome: str):
     return ler_json(CONFIG / f"{nome}.json")
+
+
+def url_site(cfg: dict | None = None) -> str:
+    """Endereço público do site, sem barra no fim.
+
+    Ordem: variável LABIRINTO_URL (os robôs do GitHub preenchem com o endereço do GitHub Pages ou do domínio
+    próprio), depois "url" em config/site.json. Vazio quando nenhum dos dois existe (por exemplo, no computador).
+    """
+    cfg = cfg if cfg is not None else config("site")
+    return (os.environ.get("LABIRINTO_URL") or cfg.get("url") or "").strip().rstrip("/")
 
 
 def edicoes() -> list[dict]:

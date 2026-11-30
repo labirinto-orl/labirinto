@@ -41,7 +41,7 @@ class TestEdicaoUm(unittest.TestCase):
     def test_todos_os_numeros_tem_fonte(self):
         gl = json.loads((RAIZ / "config/glossario.json").read_text())
         fontes = json.loads((RAIZ / "tests/fixtures/numeros_resumos.json").read_text())
-        ed = json.loads((RAIZ / "data/edicoes/2026-W48.json").read_text())
+        ed = json.loads((RAIZ / "data/edicoes/2026-W49.json").read_text())
         for it in ed["itens"]:
             with self.subTest(item=it["id"]):
                 self.assertEqual(validar_materia(it, fontes[it["pmid"]], gl), [])

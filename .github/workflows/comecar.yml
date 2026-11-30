@@ -1,0 +1,55 @@
+name: 0. Começar (verificar tudo e publicar o site)
+
+# Rode este primeiro, pela aba Actions → "0. Começar" → Run workflow.
+# Ele confere a chave, o PubMed e o GitHub Pages, mostra o que falta em português e publica o site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pages: write
+  id-token: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.v.outputs.pages }}
+      tudo: ${{ steps.v.outputs.tudo }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - id: v
+        name: Verificar a configuração
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          OPENEVIDENCE_API_KEY: ${{ secrets.OPENEVIDENCE_API_KEY }}
+          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+        run: |
+          export PAGES=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type + " " + .html_url' 2>/dev/null || true)
+          export ISSUES=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_issues 2>/dev/null || echo true)
+          python -m pipeline.verificar
+
+  site:
+    needs: verificar
+    if: needs.verificar.outputs.pages == 'sim'
+    uses: ./.github/workflows/site.yml
+
+  resultado:
+    needs: [verificar, site]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resultado
+        run: |
+          if [ "${{ needs.verificar.outputs.tudo }}" = "sim" ] && [ "${{ needs.site.result }}" = "success" ]; then
+            echo "Tudo certo: o site foi publicado."
+          else
+            echo "::error title=Falta pouco::Abra o primeiro quadro (verificar) e veja os itens marcados com ❌."
+            exit 1
+          fi

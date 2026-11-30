@@ -19,22 +19,43 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
+    outputs:
+      ligado: ${{ steps.ligado.outputs.ligado }}
     steps:
-      - uses: actions/checkout@v5
+      - id: ligado
+        name: Conferir se o GitHub Pages está ligado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null | grep -q workflow; then
+            echo "ligado=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Site ainda desligado::Em Settings > Pages, troque Source para GitHub Actions e rode '0. Começar'."
+            echo "ligado=nao" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ligado.outputs.ligado == 'sim'
+        uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v6
+      - if: steps.ligado.outputs.ligado == 'sim'
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python -m pipeline.checar
-      - run: python site/build.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - if: steps.ligado.outputs.ligado == 'sim'
+        id: pages
+        uses: actions/configure-pages@v5
+      - if: steps.ligado.outputs.ligado == 'sim'
+        run: |
+          python -m pipeline.checar
+          python site/build.py --url-base "${{ steps.pages.outputs.base_url }}"
+      - if: steps.ligado.outputs.ligado == 'sim'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: public
 
   publicar:
     needs: gerar
+    if: needs.gerar.outputs.ligado == 'sim'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

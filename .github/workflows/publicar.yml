@@ -1,13 +1,17 @@
 name: 2. Publicar edição (segunda)
 
+# Roda na segunda de manhã e também sempre que o editor responde ao e-mail da prévia
+# (SEGURAR, REMOVER n, MANTER n, PUBLICAR). Só os comentários do dono do repositório contam.
 on:
   schedule:
     - cron: "23 9 * * 1"   # segunda, 06:23 em Brasília (09:23 UTC); a newsletter sai às 07:00
   workflow_dispatch:
+  issue_comment:
+    types: [created]
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
   pages: write
   id-token: write
 
@@ -16,40 +20,77 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  aprovar:
+  revisar:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (contains(github.event.issue.labels.*.name, 'edicao') &&
+       github.event.issue.state == 'open' &&
+       github.event.comment.author_association == 'OWNER')
     runs-on: ubuntu-latest
     outputs:
-      publicou: ${{ steps.merge.outputs.publicou }}
+      publicou: ${{ steps.agir.outputs.publicou }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - id: merge
-        name: Incorporar a edição (se não estiver marcada com "segurar")
+      - run: pip install -r requirements.txt
+      - id: agir
+        name: Ler as respostas do editor e publicar (ou segurar)
         env:
           GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVENTO: ${{ github.event_name }}
+          ISSUE: ${{ github.event.issue.number }}
         run: |
-          pr=$(gh pr list --label edicao --state open --json number,labels \
-               --jq '[.[] | select(all(.labels[]; .name != "segurar"))] | sort_by(.number) | last | .number // empty')
-          if [ -z "$pr" ]; then
-            echo "Nenhuma edição pendente, ou a edição está marcada com 'segurar'."
+          set -e
+          git config user.name "Labirinto (automático)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export LABIRINTO_URL=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null || true)
+          if [ -z "$ISSUE" ]; then
+            ISSUE=$(gh issue list --label edicao --state open --json number --jq 'sort_by(.number) | last | .number // empty')
+          fi
+          if [ -z "$ISSUE" ]; then
+            echo "Nenhuma prévia aguardando publicação."
             echo "publicou=nao" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          gh pr checkout "$pr"
-          python -m pipeline.checar
-          gh pr merge "$pr" --squash --delete-branch
-          echo "publicou=sim" >> "$GITHUB_OUTPUT"
+          mkdir -p tmp
+          gh issue view "$ISSUE" --json number,body,comments > tmp/issue.json
+          git fetch origin '+refs/heads/edicao/*:refs/remotes/origin/edicao/*'
+          python -m pipeline.editor revisar --issue tmp/issue.json --evento "$EVENTO"
+          source tmp/decisao.env
+          case "$ACAO" in
+            publicar)
+              git show "origin/edicao/$EDICAO_ID:data/edicoes/$EDICAO_ID.json" > "data/edicoes/$EDICAO_ID.json"
+              python -m pipeline.editor aplicar --edicao "$EDICAO_ID" --remover "$REMOVER"
+              python -m pipeline.checar
+              git add data/edicoes
+              git commit -m "Edição nº $EDICAO_NUM ($EDICAO_ID)"
+              git push origin HEAD:main
+              git push origin --delete "edicao/$EDICAO_ID" || true
+              gh issue close "$ISSUE" --comment "$(cat tmp/resposta.md)"
+              echo "publicou=sim" >> "$GITHUB_OUTPUT"
+              ;;
+            responder)
+              gh issue comment "$ISSUE" --body-file tmp/resposta.md
+              echo "publicou=nao" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "publicou=nao" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
 
   site:
-    needs: aprovar
-    if: needs.aprovar.outputs.publicou == 'sim'
+    needs: revisar
+    if: needs.revisar.outputs.publicou == 'sim'
     uses: ./.github/workflows/site.yml
 
   newsletter:
-    needs: [aprovar, site]
-    if: needs.aprovar.outputs.publicou == 'sim'
+    needs: [revisar, site]
+    if: needs.revisar.outputs.publicou == 'sim'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -58,12 +99,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Agendar a newsletter para as 07:00
+      - name: Agendar a newsletter para as 07:00 (só se o Buttondown estiver configurado)
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-        run: python -m pipeline.newsletter
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export LABIRINTO_URL=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null || true)
+          python -m pipeline.newsletter
       - name: Registrar o envio
         run: |
+          [ -f data/enviadas.json ] || exit 0
           git config user.name "Labirinto (automático)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/enviadas.json

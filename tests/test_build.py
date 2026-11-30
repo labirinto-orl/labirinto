@@ -15,9 +15,9 @@ build = _mod.main
 class TestSite(unittest.TestCase):
     def test_gera_site_completo(self):
         with tempfile.TemporaryDirectory() as d:
-            build(["--saida", d, "--hoje", "2026-11-22"])
+            build(["--saida", d, "--hoje", "2026-11-29", "--url-base", "https://gabriel.github.io/labirinto"])
             out = Path(d)
-            ed = json.loads(Path("data/edicoes/2026-W48.json").read_text())
+            ed = json.loads(Path("data/edicoes/2026-W49.json").read_text())
             idx = (out / "index.html").read_text()
             self.assertIn("O essencial", idx)
             self.assertIn('data-modo="10"', idx)
@@ -31,6 +31,16 @@ class TestSite(unittest.TestCase):
             man = json.loads((out / "manifest.webmanifest").read_text())
             self.assertEqual(man["display"], "standalone")
             self.assertNotIn("__VERSAO__", (out / "sw.js").read_text())
+            self.assertIn('class="estreia"', idx)
+            self.assertIn('id="inst"', idx)                       # guia de instalação na edição
+            mat = (out / "materias" / f"{ed['itens'][0]['id']}.html").read_text()
+            self.assertNotIn('id="inst"', mat)                    # e não nas matérias
+            self.assertIn("data-materia=", mat)
+            self.assertIn("data-tamanho", mat)
+            self.assertIn("https://gabriel.github.io/labirinto/materias/", (out / "feed.xml").read_text())
+            self.assertIn("gabriel.github.io/labirinto", (out / "instalar.html").read_text())
+            self.assertFalse((out / "CNAME").exists())             # sem domínio próprio ainda
+            self.assertIn("em breve", (out / "assine.html").read_text())
             for icone in ("icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "og.png"):
                 self.assertTrue((out / "icons" / icone).exists(), icone)
 

@@ -12,6 +12,22 @@ const ICO = {
   chev: '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
+/* tamanho do texto nas matérias (Aa): normal, maior, bem maior */
+const raiz = document.documentElement;
+try { const f = localStorage.getItem("labirinto-fonte"); if (f && f !== "0") raiz.dataset.fonte = f; } catch (e) {}
+
+/* matérias lidas: ficam marcadas, e as áreas lidas por inteiro ficam cinza, como stories já vistos */
+const CHAVE_LIDAS = "labirinto-lidas";
+let lidas = [];
+try { lidas = JSON.parse(localStorage.getItem(CHAVE_LIDAS) || "[]"); } catch (e) { lidas = []; }
+{
+  const atual = document.body.dataset.materia;
+  if (atual && !lidas.includes(atual)) {
+    lidas = [...lidas, atual].slice(-3000);
+    try { localStorage.setItem(CHAVE_LIDAS, JSON.stringify(lidas)); } catch (e) {}
+  }
+}
+
 /* toast */
 const toast = msg => { let t = $("#toast"); if (!t) return; t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2000); };
 
@@ -90,7 +106,7 @@ if (dadosMapa) {
 /* busca e salvos (índice busca.json) */
 let indice = null;
 const carregar = async () => { if (indice) return indice; const r = await fetch(BASE + "busca.json"); indice = await r.json(); return indice; };
-const linha = it => `<li><a class="row" href="${BASE}materias/${it.id}.html">${ICO[it.muda]}<span class="txt">${esc(it.o)}<small>${esc(it.area)} · ${esc(it.j)} · nº ${it.ed}</small></span>${ICO.chev}</a></li>`;
+const linha = it => `<li><a class="row${lidas.includes(it.id) ? " lida" : ""}" data-id="${esc(it.id)}" href="${BASE}materias/${it.id}.html">${ICO[it.muda]}<span class="txt">${esc(it.o)}<small>${esc(it.area)} · ${esc(it.j)} · nº ${it.ed}</small></span>${ICO.chev}</a></li>`;
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const buscaEl = $("#q");
 if (buscaEl) {
@@ -115,6 +131,32 @@ const renderSalvos = async () => {
 };
 renderSalvos();
 marcar();
+
+/* marcar o que já foi lido */
+const marcarLidas = () => {
+  const L = new Set(lidas);
+  $$("[data-id]").forEach(el => el.classList.toggle("lida", L.has(el.dataset.id)));
+  $$(".story[data-ids]").forEach(st => st.classList.toggle("vista", st.dataset.ids.split(" ").every(id => L.has(id))));
+  const p = $("#progresso");
+  if (p) {
+    const ids = [...new Set($$(".v2 [data-id]").map(el => el.dataset.id))], n = ids.filter(id => L.has(id)).length;
+    p.hidden = !n;
+    if (n) p.innerHTML = n === ids.length ? `<span>Você leu todos os ${n} estudos desta edição. Até segunda!</span>`
+      : `<span>Você leu ${n} de ${ids.length} estudos desta edição</span><i><b style="width:${Math.round(n / ids.length * 100)}%"></b></i>`;
+  }
+};
+marcarLidas();
+window.addEventListener("pageshow", ev => {
+  if (!ev.persisted) return;
+  try { lidas = JSON.parse(localStorage.getItem(CHAVE_LIDAS) || "[]"); } catch (e) {}
+  marcarLidas();
+});
+$$("[data-tamanho]").forEach(b => b.addEventListener("click", () => {
+  const f = (+(raiz.dataset.fonte || 0) + 1) % 3;
+  if (f) raiz.dataset.fonte = f; else delete raiz.dataset.fonte;
+  try { localStorage.setItem("labirinto-fonte", String(f)); } catch (e) {}
+  toast(["Texto no tamanho normal", "Texto maior", "Texto bem maior"][f]);
+}));
 
 /* guia para salvar na tela inicial */
 let pedido = null;

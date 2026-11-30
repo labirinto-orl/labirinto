@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera o site estático (public/) a partir de config/ e data/. Sem dependências externas.
 
-Uso: python site/build.py [--saida public] [--url-base https://labirinto.com.br]
+Uso: python site/build.py [--saida public] [--url-base https://SEU-USUARIO.github.io/labirinto]
 """
 from __future__ import annotations
 
@@ -13,10 +13,11 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline.util import (DADOS, RAIZ, config, data_longa, edicoes, fmt_pub, fmt_tempo, ler_json,  # noqa: E402
-                           palavras, palavras_completa, palavras_resumo, tempo_leitura_seg)
+                           palavras, palavras_completa, palavras_resumo, tempo_leitura_seg, url_site)
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 MUDA = {"sim": "Sim", "disc": "Pode fomentar a discussão", "nao": "Não"}
@@ -79,10 +80,11 @@ class Site:
         self.areas = config("areas")
         self.area = {a["id"]: a for a in self.areas}
         self.url = url.rstrip("/")
+        self.host = (urlparse(self.url).netloc + urlparse(self.url).path).rstrip("/") or "labirinto"
         self.ppm = self.cfg["leitura"]["palavras_por_minuto"]
 
     def pagina(self, rel: str, titulo: str, corpo: str, aba: str, descricao: str = "", topo: str | None = None,
-               classe: str = "", og_tipo: str = "website") -> str:
+               classe: str = "", og_tipo: str = "website", materia: str = "") -> str:
         prof = rel.count("/")
         base = "../" * prof
         nome = self.cfg["nome"]
@@ -98,8 +100,10 @@ class Site:
                      f'<nav class="topnav" aria-label="Seções">{nav}</nav><span class="spacer"></span>'
                      f'<a class="iconbtn" href="{base}assine.html" aria-label="Assinar a newsletter">{svg(I_SINO)}</a>')
         else:
+            fonte = ('<button class="iconbtn fonte" type="button" data-tamanho aria-label="Tamanho do texto">'
+                     '<span aria-hidden="true">A<small>A</small></span></button>') if og_tipo == "article" else ""
             barra = (f'<a class="iconbtn" href="{base}index.html" data-voltar aria-label="Voltar">{svg(I_VOLTAR)}</a>'
-                     f'<span class="title">{e(topo)}</span><nav class="topnav" aria-label="Seções">{nav}</nav>'
+                     f'<span class="title">{e(topo)}</span><nav class="topnav" aria-label="Seções">{nav}</nav>{fonte}'
                      f'<button class="iconbtn" type="button" data-compartilhar data-titulo="{e(titulo)}" aria-label="Compartilhar">{svg(I_COMPARTILHAR)}</button>')
         return f"""<!DOCTYPE html>
 <html lang="pt-BR" data-base="{base}">
@@ -132,10 +136,10 @@ class Site:
 <link rel="alternate" type="application/rss+xml" title="{e(nome)}" href="{base}feed.xml">
 <script src="{base}assets/app.js" defer></script>
 </head>
-<body class="{classe}">
+<body class="{classe}"{f' data-materia="{e(materia)}"' if materia else ""}>
 <header class="appbar"><div class="wrap">{barra}</div></header>
 <main id="conteudo">
-{"" if rel == "instalar.html" else self.guia_instalar(base, aberto=(aba == "edicao" and topo is None))}
+{self.guia_instalar(base, aberto=True) if (aba == "edicao" and topo is None) else ""}
 {corpo}
 </main>
 <nav class="tabbar" aria-label="Navegação principal">{abas}</nav>
@@ -151,12 +155,12 @@ class Site:
     # ------------------------------------------------------------ edição
 
     def linha(self, it: dict, base: str) -> str:
-        return (f'<li><a class="row" href="{base}materias/{it["id"]}.html">{SELO[it["muda"]]}'
+        return (f'<li><a class="row" data-id="{it["id"]}" href="{base}materias/{it["id"]}.html">{SELO[it["muda"]]}'
                 f'<span class="txt">{e(it["o"])}<small>{e(it["j"])} · {fmt_pub(it.get("pub"))}</small></span>{CHEV}</a></li>')
 
     def post(self, it: dict, base: str) -> str:
         url = f'{base}materias/{it["id"]}.html'
-        return (f'<article class="card post"><div class="meta"><span class="tagarea">{e(self.area[it["sec"]]["s"])}</span>'
+        return (f'<article class="card post" data-id="{it["id"]}"><div class="meta"><span class="tagarea">{e(self.area[it["sec"]]["s"])}</span>'
                 f'<span>{e(it["j"])}</span><span>{fmt_pub(it.get("pub"))}</span></div>'
                 f'<h3><a href="{url}">{e(it["t"])}</a></h3><div class="ev">{e(it["ev"])}</div><p>{e(it["s30"])}</p>{badge(it["muda"])}'
                 f'<div class="actions"><button class="act" type="button" data-salvar="{it["id"]}" aria-pressed="false">{svg(I_MARCADOR)}<span>Salvar</span></button>'
@@ -178,7 +182,7 @@ class Site:
             p_sim = sum(1 for i in its if i["muda"] == "sim") / n * 100
             p_disc = p_sim + sum(1 for i in its if i["muda"] == "disc") / n * 100
             anel = f"conic-gradient(var(--ink) 0 {p_sim:.0f}%,var(--red) {p_sim:.0f}% {p_disc:.0f}%,var(--blue) {p_disc:.0f}% 100%)"
-            stories += (f'<button class="story" type="button" data-area="{a["id"]}" aria-label="{e(a["n"])}: {n} estudos">'
+            stories += (f'<button class="story" type="button" data-area="{a["id"]}" data-ids="{" ".join(i["id"] for i in its)}" aria-label="{e(a["n"])}: {n} estudos">'
                         f'<span class="ring" style="background:{anel}"><span><b>{n}</b></span></span><small>{e(a["s"])}</small></button>')
 
         tally = "".join(f'<span class="badge {m}">{SELO_BADGE[m]}{cont[m]} {TALLY[m][0 if cont[m] == 1 else 1]}</span>' for m in ("sim", "disc", "nao") if cont[m])
@@ -197,7 +201,7 @@ class Site:
         agmini = "".join(f'<li><div class="when"><b>{e(g["d"].split(" ")[0])}</b><span>{e(" ".join(g["d"].split(" ")[1:]))}</span></div>'
                          f'<div><h3>{e(g["n"])}</h3><p>{e(g["l"])}</p></div></li>' for g in prox)
         corpo = f"""<div class="wrap">
-<section class="edhead"><div class="kicker">Edição nº {ed["num"]} · {e(data_longa(data))}</div>
+<section class="edhead"><div class="kicker">{'<span class="estreia">Estreia</span>' if ed["num"] == 1 else ""}Edição nº {ed["num"]} · {e(data_longa(data))}</div>
 <h1>O essencial da semana em otorrino</h1><p class="lema">{e(self.cfg["lema_curto"])} Estudos publicados de {e(ed["janela"])}.</p></section>
 <nav class="stories" aria-label="Áreas desta edição">{stories}</nav>
 </div>
@@ -210,6 +214,7 @@ class Site:
 <div class="v2">
 <section class="card ess"><h2>O essencial</h2><ol>{"".join(f"<li>{e(x)}</li>" for x in ed["essencial"])}</ol></section>
 <div class="tally">{tally}</div>
+<p class="progresso" id="progresso" data-total="{len(ed["itens"])}" hidden></p>
 {v2}
 <button class="more10" type="button" data-ir-modo="10"><div><b>Leia mais</b><span>O resumo de 30 segundos de cada estudo, em cerca de {fmt_tempo(t10)}</span></div>{svg(I_SETA)}</button>
 </div>
@@ -221,7 +226,7 @@ class Site:
 <section class="card mapa"><h2>Mapa da edição</h2><div class="legend">{legenda}</div>
 <div class="fig" id="fig"><svg id="aud" role="img" aria-label="Audiograma da edição: estudos por área e desenho"></svg><div class="tip" id="tip"></div></div>
 <p class="small muted" style="margin:6px 0 0">Colunas: {"; ".join(f"{t[1]} = {t[0].lower()}" for t in TIERS)}. Toque numa marca para abrir a matéria.</p></section>
-<section class="card agmini"><h2 style="font-size:20px;margin-bottom:8px">Próximos congressos</h2><ul class="agenda">{agmini}</ul>
+<section class="card agmini"><h2 style="font-size:20px;margin-bottom:8px">Próximos eventos</h2><ul class="agenda">{agmini}</ul>
 <p style="margin:10px 0 0"><a class="small" href="{base}agenda.html" style="color:var(--red);font-weight:600;text-decoration:none">Ver a agenda completa</a></p></section>
 </aside>
 </div>
@@ -279,7 +284,7 @@ class Site:
 </aside>
 </div>
 {self.rodape()}"""
-        return self.pagina(rel, it["t"], corpo, "edicao", descricao=it["s30"], topo=a["n"], og_tipo="article")
+        return self.pagina(rel, it["t"], corpo, "edicao", descricao=it["s30"], topo=a["n"], og_tipo="article", materia=it["id"])
 
     # ------------------------------------------------------------ páginas fixas
 
@@ -307,7 +312,7 @@ class Site:
             f'<div><h3>{e(g["n"])}</h3><p>{e(g["l"])}. {e(g["a"])}.</p>'
             + (f'<p><a href="{e(g["u"])}" rel="noopener" style="color:var(--red);font-weight:600;text-decoration:none">Site do evento</a></p>' if g.get("u") else "")
             + "</div></li>" for g in futuros)
-        corpo = f'<div class="wrap page"><h1>Agenda</h1><p class="muted">Congressos de otorrinolaringologia e áreas afins. Confirme as datas no site oficial antes de viajar.</p><ul class="agenda">{itens or "<li>Nenhum evento cadastrado.</li>"}</ul></div>'
+        corpo = f'<div class="wrap page"><h1>Agenda</h1><p class="muted">Congressos de otorrinolaringologia e áreas afins, e datas importantes da especialidade. Confirme no site oficial antes de se programar.</p><ul class="agenda">{itens or "<li>Nenhum evento cadastrado.</li>"}</ul></div>'
         return self.pagina("agenda.html", "Agenda", corpo, "agenda", topo="Agenda")
 
     def sobre(self, eds: list[dict]) -> str:
@@ -317,7 +322,7 @@ class Site:
 <h1>{e(c["nome"])}</h1><p class="muted">{e(c["lema"])}</p>
 <ul class="menu">
 <li><a href="arquivo.html">{svg(I_ARQUIVO)}Edições anteriores ({len(eds)})</a></li>
-<li><a href="assine.html">{svg(I_SINO)}Receber por e-mail toda segunda</a></li>
+<li><a href="assine.html">{svg(I_SINO)}{"Receber por e-mail toda segunda" if c.get("buttondown_usuario") else "Newsletter por e-mail (em breve)"}</a></li>
 <li><a href="instalar.html">{svg(I_CELULAR)}Salvar o app na tela inicial</a></li>
 <li><a href="#expediente">{svg(I_INFO)}Expediente e método</a></li>
 </ul>
@@ -334,7 +339,7 @@ class Site:
 <li>A matéria é escrita só com o resumo do artigo. Um validador confere se cada número aparece no resumo, e um revisor padroniza a terminologia médica em português do Brasil segundo um glossário próprio.</li>
 <li>Quando disponível, o bloco “No contexto da evidência” situa o estudo em relação às diretrizes e à literatura prévia, com base em análise do OpenEvidence.</li>
 <li>O selo “Muda algo agora?” diz o que o estudo sustenta (sim, pode fomentar a discussão ou não). Não é recomendação para um paciente específico.</li>
-<li>O editor recebe a prévia no domingo e pode corrigir ou segurar a edição antes da publicação, na segunda às {e(c["envio"]["hora_local"])}.</li></ul>
+<li>O editor recebe a prévia no domingo à noite e pode retirar estudos ou segurar a edição antes da publicação, na segunda de manhã.</li></ul>
 <h2>Correções</h2><p>Correções de substância ficam registradas no fim da matéria, com data e motivo. As matérias resumem estudos publicados e não substituem a leitura do artigo original nem a avaliação de cada paciente.</p>
 </div>{self.rodape()}"""
         return self.pagina("sobre.html", "Sobre", corpo, "mais", topo="Mais")
@@ -347,7 +352,14 @@ class Site:
         return self.pagina("arquivo.html", "Edições anteriores", corpo, "mais", topo="Edições")
 
     def assine(self) -> str:
-        u = self.cfg["buttondown_usuario"]
+        u = self.cfg.get("buttondown_usuario")
+        if not u:
+            corpo = f"""<div class="wrap page prose"><h1>Newsletter: em breve</h1>
+<p class="muted">Em breve você poderá receber o Labirinto por e-mail toda segunda. Enquanto isso, salve o app na tela inicial:
+a edição nova aparece lá toda segunda de manhã.</p>
+<p><a class="cta" href="instalar.html">{svg(I_CELULAR)} Salvar na tela inicial</a></p>
+<p class="small muted">Usa um leitor de RSS? Assine <a href="feed.xml">o feed do Labirinto</a>.</p></div>"""
+            return self.pagina("assine.html", "Assinar", corpo, "mais", topo="Assinar")
         corpo = f"""<div class="wrap page prose"><h1>Receba toda segunda às {e(self.cfg["envio"]["hora_local"])}</h1>
 <p class="muted">O resumo de 2 minutos no corpo do e-mail e o link para a versão de 10 minutos. Gratuito; cancele quando quiser.</p>
 <form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/{e(u)}" method="post" target="_blank">
@@ -387,7 +399,7 @@ class Site:
         linhas = '<div class="ph-lines"><i></i><i></i><i class="c"></i><i></i><i class="c"></i></div>'
         ios = "".join([
             tela(f'{linhas}<div class="ph-menu ios-pop"><span>Copiar</span><span class="hl">{svg(I_COMPARTILHAR)} Compartilhar</span><span>Favoritos</span></div>'
-                 f'<div class="ph-bottom"><span class="ph-url">labirinto.com.br</span><span class="ph-btn hl">{svg(I_PONTOS_H, True)}</span></div>',
+                 f'<div class="ph-bottom"><span class="ph-url">{e(self.host)}</span><span class="ph-btn hl">{svg(I_PONTOS_H, True)}</span></div>',
                  "Toque em ⋯ e depois em <b>Compartilhar</b>", 1),
             tela(f'<div class="ph-sheet"><span>Copiar</span><span>Adicionar aos Favoritos</span><span class="hl">Adicionar à Tela de Início {svg(I_ADD)}</span><span>Buscar na Página</span></div>',
                  "Toque em <b>Adicionar à Tela de Início</b>", 2),
@@ -396,9 +408,9 @@ class Site:
                  "Mantenha a opção ligada e toque em <b>Adicionar</b>", 3),
         ])
         android = "".join([
-            tela(f'<div class="ph-top"><span class="ph-url">labirinto.com.br</span><span class="ph-btn hl">{svg(I_PONTOS_V, True)}</span></div>{linhas}',
+            tela(f'<div class="ph-top"><span class="ph-url">{e(self.host)}</span><span class="ph-btn hl">{svg(I_PONTOS_V, True)}</span></div>{linhas}',
                  "No Chrome, toque no menu <b>⋮</b>", 1),
-            tela(f'<div class="ph-top"><span class="ph-url">labirinto.com.br</span><span class="ph-btn">{svg(I_PONTOS_V, True)}</span></div>'
+            tela(f'<div class="ph-top"><span class="ph-url">{e(self.host)}</span><span class="ph-btn">{svg(I_PONTOS_V, True)}</span></div>'
                  f'<div class="ph-menu and-pop"><span>Nova guia</span><span>Histórico</span><span class="hl">Adicionar à tela inicial</span><span>Configurações</span></div>',
                  "Toque em <b>Adicionar à tela inicial</b>", 2),
             tela(f'{linhas}<div class="ph-dialog and"><b>Instalar app</b><div class="ph-app"><img src="icons/icon-192.png" alt=""><span>Labirinto</span></div>'
@@ -468,7 +480,7 @@ def main(argv=None):
     ap.add_argument("--hoje", default=None)
     args = ap.parse_args(argv)
     cfg = config("site")
-    site = Site(args.url_base or cfg["url"])
+    site = Site(args.url_base or url_site(cfg) or "http://localhost:8000")
     out = Path(args.saida)
     if out.exists():
         shutil.rmtree(out)
