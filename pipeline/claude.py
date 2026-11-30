@@ -27,13 +27,29 @@ def _sdk():
     return _cliente
 
 
+def _extrair_json(texto: str) -> dict:
+    """Lê o JSON da resposta, tolerando cercas de código ou texto em volta."""
+    try:
+        return json.loads(texto)
+    except json.JSONDecodeError:
+        t = texto.strip()
+        if t.startswith("```"):
+            t = t.split("\n", 1)[1] if "\n" in t else t
+            t = t.rsplit("```", 1)[0]
+        ini, fim = t.find("{"), t.rfind("}")
+        if ini >= 0 and fim > ini:
+            return json.loads(t[ini:fim + 1])
+        raise
+
+
 def chamar(modelo: str, sistema: str, usuario: str, esquema: dict, max_tokens: int = 4000) -> dict:
     """Envia uma mensagem e devolve o JSON validado pelo esquema (structured outputs)."""
-    for tentativa in range(3):
+    limite = max_tokens
+    for tentativa in range(4):
         try:
             resp = _sdk().messages.create(
                 model=modelo,
-                max_tokens=max_tokens,
+                max_tokens=limite,
                 system=sistema,
                 messages=[{"role": "user", "content": usuario}],
                 extra_body={"output_config": {"format": {"type": "json_schema", "schema": esquema}}},
@@ -44,14 +60,18 @@ def chamar(modelo: str, sistema: str, usuario: str, esquema: dict, max_tokens: i
             USO.setdefault("por_modelo", {}).setdefault(modelo, [0, 0])
             USO["por_modelo"][modelo][0] += resp.usage.input_tokens
             USO["por_modelo"][modelo][1] += resp.usage.output_tokens
-            texto = next(b.text for b in resp.content if b.type == "text")
-            return json.loads(texto)
-        except json.JSONDecodeError:
-            log("Resposta fora do formato JSON; repetindo")
+            texto = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+            try:
+                return _extrair_json(texto)
+            except json.JSONDecodeError:
+                motivo = getattr(resp, "stop_reason", "?")
+                log(f"Resposta fora do formato JSON (parada: {motivo}; {len(texto)} caracteres; início: {texto[:160]!r}); repetindo")
+                if motivo == "max_tokens":
+                    limite = min(limite * 2, 16000)
         except Exception as e:
-            if tentativa == 2:
+            if tentativa == 3:
                 raise
-            log(f"Erro na API do Claude ({e}); repetindo")
+            log(f"Erro na API do Claude ({type(e).__name__}: {e}); repetindo")
             time.sleep(5 * (tentativa + 1))
     raise RuntimeError("Não foi possível obter JSON válido do Claude")
 
