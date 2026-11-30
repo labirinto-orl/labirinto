@@ -39,7 +39,7 @@ class TestDecisao(unittest.TestCase):
     def test_segunda_publica_sem_comentarios(self):
         acao, texto = editor.decidir("schedule", [], ED)
         self.assertEqual(acao, "publicar")
-        self.assertIn("26 estudos", texto)
+        self.assertIn(f"{len(ED['itens'])} estudos", texto)
 
     def test_segunda_respeita_segurar(self):
         acao, texto = editor.decidir("schedule", [c("SEGURAR")], ED)
@@ -59,7 +59,7 @@ class TestDecisao(unittest.TestCase):
         self.assertEqual(editor.decidir("issue_comment", [c("Ficou ótima!")], ED)[0], "nada")
 
     def test_nao_publica_quase_vazia(self):
-        acao, texto = editor.decidir("schedule", [c("REMOVER " + ", ".join(str(n) for n in range(1, 24)))], ED)
+        acao, texto = editor.decidir("schedule", [c("REMOVER " + ", ".join(str(n) for n in range(1, len(ED["itens"]) - 2)))], ED)
         self.assertEqual(acao, "responder")
         self.assertIn("sobrariam só 3", texto)
 

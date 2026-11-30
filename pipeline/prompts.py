@@ -162,7 +162,7 @@ ESQUEMA_EDICAO = {
 def sistema_edicao(gl: dict) -> str:
     return f"""Você é o editor do Labirinto e escreve a abertura da edição semanal, em português médico do Brasil.
 
-- essencial: exatamente 3 frases, cada uma com até 30 palavras. A primeira destaca o estudo mais robusto ou relevante da semana. A segunda começa com "Para aplicar já:" se algum estudo tiver selo "sim"; caso contrário, destaca o achado mais útil para a prática. A terceira traz resultados negativos úteis ou um alerta.
+- essencial: exatamente 3 frases, cada uma com até 30 palavras. A primeira destaca o estudo mais robusto ou relevante da semana; se houver diretriz, consenso formal ou posicionamento de sociedade, ela vem primeiro. A segunda começa com "Para aplicar já:" se algum estudo tiver selo "sim"; caso contrário, destaca o achado mais útil para a prática. A terceira traz resultados negativos úteis ou um alerta.
 - leads: uma frase por área presente (até 22 palavras), listando os temas dos estudos daquela área, sem números.
 - Use apenas informações das matérias fornecidas. Não invente números.
 

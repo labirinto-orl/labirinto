@@ -9,9 +9,9 @@
   },
   "observacao": "Edição de estreia: os estudos de maior peso clínico publicados entre 27/10 e 20/11, revisados manualmente.",
   "essencial": [
+    "Nova diretriz brasileira da ABORL-CCF e da SBO sobre perda auditiva súbita: corticosteroide sistêmico, intratimpânico ou ambos no início, intratimpânico no resgate, e sem antivirais ou vasodilatadores de rotina.",
     "Em dois ensaios clínicos randomizados de fase 3, o orforglipron oral reduziu o IAH em 17,8 e 17,3 eventos/h, contra 4,5 e 5,3 com placebo, na AOS com obesidade.",
-    "Para aplicar já: metanálise de 41 estudos indica que a antibioticoprofilaxia em dose única basta na cirurgia plástica facial, pois esquemas prolongados não acrescentaram benefício.",
-    "Resultados negativos: betaistina após manobra de Epley e tiossulfato de sódio intratimpânico não alteraram os desfechos principais, e a reabilitação vestibular por aplicativo não superou a presencial."
+    "Para aplicar já: dose única de antibiótico basta na plástica facial, segundo metanálise de 41 estudos; já betaistina após Epley e tiossulfato intratimpânico não alteraram os desfechos principais."
   ],
   "leads": {
     "Otologia e audiologia": "Diretriz sobre perda auditiva neurossensorial súbita, tiossulfato intratimpânico contra ototoxicidade da cisplatina, terapia sonora no zumbido e fluoreto de sódio na otosclerose.",
@@ -26,7 +26,7 @@
   },
   "itens": [
     {
-      "id": "diretriz-brasileira-aborl-ccf-sbo-2026-recomenda",
+      "id": "diretriz-brasileira-perda-auditiva-subita",
       "sec": "oto",
       "j": "Brazilian journal of otorhinolaryngology",
       "pub": "2026-11-04",
@@ -345,7 +345,7 @@
       "pmid": "43056702"
     },
     {
-      "id": "papiloma-invertido-sinonasal-prevalencia-agrupada-de",
+      "id": "papiloma-invertido-malignidade",
       "sec": "rino",
       "j": "The Laryngoscope",
       "pub": "2026-11-13",
@@ -483,7 +483,7 @@
       "nota": 52
     },
     {
-      "id": "leucoplasia-de-prega-vocal-transformacao-maligna",
+      "id": "leucoplasia-prega-vocal-malignidade",
       "sec": "laringo",
       "j": "Clinical otolaryngology : official journal of ENT-UK ; official journal of Netherlands Society for Oto-Rhino-Laryngology & Cervico-Facial Surgery",
       "pub": "2026-10-29",
@@ -757,7 +757,7 @@
       "nota": 61
     },
     {
-      "id": "mascara-laringea-reduz-eventos-adversos-respiratorios",
+      "id": "mascara-laringea-criancas",
       "sec": "ped",
       "j": "BMJ (Clinical research ed.)",
       "pub": "2026-11-04",
@@ -944,7 +944,7 @@
       "nota": 88
     },
     {
-      "id": "manejo-do-apap-por-telemedicina-e-nao-inferior-ao",
+      "id": "apap-telemedicina",
       "sec": "sono",
       "j": "American journal of respiratory and critical care medicine",
       "pub": "2026-11-14",

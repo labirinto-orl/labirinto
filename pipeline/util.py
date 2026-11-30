@@ -119,9 +119,16 @@ def id_semana(d: dt.date) -> str:
     return f"{ano}-W{semana:02d}"
 
 
+_SOLTAS = {"a", "o", "as", "os", "ao", "aos", "de", "da", "do", "das", "dos", "e", "em", "na", "no", "nas", "nos", "com", "por", "para", "que", "um", "uma"}
+
+
 def slug(texto: str, limite: int = 60) -> str:
     t = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
     t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
     if len(t) > limite:
         t = t[:limite].rsplit("-", 1)[0]
+    partes = t.split("-")
+    while len(partes) > 1 and partes[-1] in _SOLTAS:
+        partes.pop()
+    t = "-".join(partes)
     return t or "materia"
