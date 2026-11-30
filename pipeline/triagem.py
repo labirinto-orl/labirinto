@@ -13,7 +13,7 @@ def avaliar(candidatos: list[dict], areas: list[dict], modelo: str) -> dict[str,
     for perfil, ordem in (("A", candidatos), ("B", list(reversed(candidatos)))):
         for i in range(0, len(ordem), LOTE):
             lote = ordem[i:i + LOTE]
-            resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(lote, areas), esquema, max_tokens=3000)
+            resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(lote, areas), esquema, max_tokens=7000)
             for av in resp["avaliacoes"]:
                 notas.setdefault(av["pmid"], {})[perfil] = av
         for tentativa in range(2):  # repesca: nenhum artigo pode ficar sem nota
@@ -22,7 +22,7 @@ def avaliar(candidatos: list[dict], areas: list[dict], modelo: str) -> dict[str,
                 break
             log(f"Triagem {perfil}: {len(faltam)} sem nota; nova tentativa")
             for i in range(0, len(faltam), 10):
-                resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(faltam[i:i + 10], areas), esquema, max_tokens=2000)
+                resp = claude.chamar(modelo, prompts.SISTEMA_TRIAGEM[perfil], prompts.usuario_triagem(faltam[i:i + 10], areas), esquema, max_tokens=4000)
                 for av in resp["avaliacoes"]:
                     notas.setdefault(av["pmid"], {})[perfil] = av
         log(f"Triagem {perfil}: {sum(1 for n in notas.values() if perfil in n)} de {len(candidatos)} avaliados")
