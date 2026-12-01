@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://labirinto-orl.org/sitemap.xml
