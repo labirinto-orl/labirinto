@@ -53,7 +53,7 @@ Regras:
 - "citacao": trecho copiado EXATAMENTE do texto, caractere por caractere, de 4 a 30 palavras, que mostre as datas
   do evento (de preferência com o nome do evento ou da cidade).
 - "inicio" e "fim" no formato AAAA-MM-DD. Evento de um dia só: inicio igual a fim.
-- "cidade" e "pais" em português (ex.: "Nova Orleans", "Estados Unidos"). Se o texto não disser, use "".
+- "cidade" e "pais" em português, com acentos (ex.: "Londres", "São Paulo", "Nova Orleans", "Estados Unidos"). Se o texto não disser, use "".
 - Se não houver nenhuma edição futura com datas no texto, devolva a lista vazia."""
 
 ESQUEMA = {
@@ -181,13 +181,18 @@ def evento(ed: dict, serie: dict, url: str) -> dict:
             "l": local[:80], "a": serie["a"], "tipo": tipo, "brasil": brasil, "u": url, "serie": serie["id"]}
 
 
+def nome_base(n: str) -> str:
+    """Nome sem o ano, para reconhecer o mesmo curso repetido em datas diferentes."""
+    return " ".join(re.sub(r"\b(19|20)\d{2}\b", " ", normalizar(n)).split())
+
+
 def mesclar(agenda: list[dict], novo: dict, relatorio: list[str], varios: bool = False, vistos: set[int] | None = None) -> bool:
     """Acrescenta a edição, ou corrige datas e local de uma já conhecida. True se mudou algo.
 
-    Mesma edição: mesma série e mesmo ano (numa fonte com vários eventos, como cursos que se repetem ou uma lista de
-    congressos, também nome parecido), ou datas a até 3 dias com nome parecido. Entre as candidatas, vale a de data
-    mais próxima, e cada evento conhecido é conferido uma vez por execução (assim duas edições da mesma página
-    nunca disputam o mesmo evento).
+    Série de um evento só: mesma série e mesmo ano = mesma edição. Fonte com vários eventos (lista de congressos,
+    curso que se repete): só a data identifica a edição (até 3 dias de diferença), ou o mesmo nome no mesmo ano.
+    De outra fonte: datas a até 3 dias e nome parecido. Cada evento conhecido é conferido uma vez por execução,
+    e entre candidatos vale o de data mais próxima; assim, eventos de uma mesma página nunca trocam de datas entre si.
     """
     vistos = set() if vistos is None else vistos
     ano, ini = novo["inicio"][:4], dt.date.fromisoformat(novo["inicio"])
@@ -195,20 +200,25 @@ def mesclar(agenda: list[dict], novo: dict, relatorio: list[str], varios: bool =
     def distancia(g: dict) -> int:
         return abs((dt.date.fromisoformat(g["inicio"]) - ini).days)
 
-    def candidato(g: dict) -> bool:
-        nome = parecido(g["n"], novo["n"])
-        mesma_serie = g.get("serie") == novo["serie"] and g["inicio"][:4] == ano and (nome or not varios)
-        return mesma_serie or (distancia(g) <= 3 and nome)
+    def mesmo(g: dict) -> bool:
+        if g.get("serie") == novo["serie"]:
+            if varios:
+                return distancia(g) <= 3 or (g["inicio"][:4] == ano and nome_base(g["n"]) == nome_base(novo["n"]))
+            return g["inicio"][:4] == ano
+        return distancia(g) <= 3 and parecido(g["n"], novo["n"])
 
-    candidatos = [g for g in agenda if candidato(g)]
+    candidatos = [g for g in agenda if mesmo(g)]
     if not candidatos:
         agenda.append(novo)
         vistos.add(id(novo))
         relatorio.append(f"novo: {novo['n']} ({novo['d']} {novo['inicio'][:4]}, {novo['l']})")
         return True
-    g = min(candidatos, key=distancia)
-    if id(g) in vistos:
+    if any(id(g) in vistos for g in candidatos if distancia(g) <= 3):
+        return False  # esta edição já foi conferida nesta execução (repetida na página ou achada por outra fonte)
+    livres = [g for g in candidatos if id(g) not in vistos]
+    if not livres:
         return False
+    g = min(livres, key=distancia)
     vistos.add(id(g))
     if g.get("serie") != novo["serie"]:
         return False  # o mesmo evento achado por outra fonte: fica como está

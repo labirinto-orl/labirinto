@@ -113,6 +113,17 @@ class TestAgenda(unittest.TestCase):
         self.assertFalse([r for r in rel if r.startswith("datas")], rel)
         self.assertEqual(next(g for g in lista if "FSSM" in g["n"])["inicio"], "2026-12-13")
 
+    def test_nome_parecido_de_outro_congresso_nao_rouba_a_data(self):
+        def ev(n, ini, fim):
+            i, f = dt.date.fromisoformat(ini), dt.date.fromisoformat(fim)
+            return {"serie": "sono", "n": n, "inicio": ini, "fim": fim, "d": agenda.fmt_d(i, f), "l": "Riad, Arábia Saudita",
+                    "a": "Medicina do sono", "tipo": "Congresso", "brasil": False, "u": "https://x"}
+        lista, rel, vistos = [ev("5th ASSM Annual Meeting (Saudi Society of Sleep Medicine)", "2027-12-02", "2027-12-04")], [], set()
+        agenda.mesclar(lista, ev("Annual Meeting of the European Society of Sleep Medicine", "2027-06-12", "2027-06-13"), rel, True, vistos)
+        agenda.mesclar(lista, ev("5th ASSM 2027 Annual Meeting", "2027-12-02", "2027-12-04"), rel, True, vistos)
+        self.assertEqual(sorted((g["inicio"], g["n"][:9]) for g in lista), [("2027-06-12", "Annual Me"), ("2027-12-02", "5th ASSM ")])
+        self.assertEqual(len(rel), 1)
+
     def test_curso_repetido_no_ano_e_serie_unica(self):
         def ev(serie, n, ini, fim):
             i, f = dt.date.fromisoformat(ini), dt.date.fromisoformat(fim)
