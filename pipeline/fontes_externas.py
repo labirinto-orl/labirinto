@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -23,16 +24,30 @@ def _json(url: str, dados: dict | None = None, cabecalhos: dict | None = None, t
 # ---------------------------------------------------------------- Crossref
 
 def checar_doi(doi: str) -> dict:
-    """Confirma que o DOI existe e procura avisos de retratação ou correção registrados no Crossref."""
+    """Confirma que o DOI existe e procura avisos de retratação ou correção registrados no Crossref.
+
+    "registrado": False quando nem o Crossref nem o doi.org conhecem o DOI (revista que ainda não registrou);
+    aí a matéria aponta para o PubMed, em vez de um link que daria erro.
+    """
     if not doi:
         return {"ok": False, "motivo": "sem DOI"}
     try:
         msg = _json(f"https://api.crossref.org/works/{urllib.parse.quote(doi)}")["message"]
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            return {"ok": None, "motivo": f"Crossref indisponível ({e})"}
+        try:  # outras agências (DataCite, JaLC, mEDRA) também registram DOIs: quem responde por todas é o doi.org
+            _json(f"https://doi.org/api/handles/{urllib.parse.quote(doi)}", timeout=30)
+            return {"ok": None, "registrado": True, "motivo": "DOI fora do Crossref"}
+        except urllib.error.HTTPError as e2:
+            return {"ok": None, "registrado": False if e2.code == 404 else None, "motivo": f"doi.org respondeu {e2.code}"}
+        except Exception as e2:
+            return {"ok": None, "motivo": f"doi.org indisponível ({e2})"}
     except Exception as e:
         return {"ok": None, "motivo": f"Crossref indisponível ({e})"}
     avisos = [u.get("type", "") for u in msg.get("updated-by", [])]
     retratado = any("retract" in a or "withdraw" in a for a in avisos)
-    return {"ok": not retratado, "retratado": retratado, "avisos": avisos}
+    return {"ok": not retratado, "retratado": retratado, "registrado": True, "avisos": avisos}
 
 
 # ---------------------------------------------------------------- ClinicalTrials.gov

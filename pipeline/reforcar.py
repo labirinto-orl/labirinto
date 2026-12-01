@@ -42,9 +42,12 @@ def main(argv=None):
             if not reg:
                 relatorio.append(f"- PMID {p}: considerado fora do escopo; não entrou")
                 continue
-            if fx.checar_doi(reg.get("doi", "")).get("retratado"):
+            cr = fx.checar_doi(reg.get("doi", ""))
+            if cr.get("retratado"):
                 relatorio.append(f"- PMID {p}: retratado; não entrou")
                 continue
+            if cr.get("registrado") is False:
+                reg["doi"] = ""  # DOI ainda não registrado: a matéria aponta para o PubMed
             materia, problemas = redacao.escrever(reg, area_por_id[reg["area"]], glossario, modelos)
             if materia is None:
                 relatorio.append(f"- PMID {p}: a matéria não passou no validador ({'; '.join(problemas)[:160]})")

@@ -292,6 +292,26 @@ class TestTolerancia(unittest.TestCase):
         self.assertIsNone(self.preparar(mexer)[0])
 
 
+class TestDoi(unittest.TestCase):
+    def test_doi_nao_registrado_aponta_para_o_pubmed(self):
+        import urllib.error
+        from pipeline import fontes_externas as fx
+        def nao_achou(url, *a, **k):
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        with mock.patch.object(fx, "_json", nao_achou):
+            self.assertIs(fx.checar_doi("10.1/x")["registrado"], False)
+        chamadas = []
+        def so_doi_org(url, *a, **k):
+            chamadas.append(url)
+            if "crossref" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            return {"responseCode": 1}
+        with mock.patch.object(fx, "_json", so_doi_org):
+            self.assertIs(fx.checar_doi("10.1/jalc")["registrado"], True)   # DOI de outra agência continua valendo
+        with mock.patch.object(fx, "_json", side_effect=OSError("rede")):
+            self.assertIsNone(fx.checar_doi("10.1/x").get("registrado"))   # sem rede: não mexe no DOI
+
+
 class TestEstado(unittest.TestCase):
     def test_site_publica_estado_para_a_verificacao(self):
         import sys

@@ -193,6 +193,9 @@ def main(argv=None):
             if cr.get("retratado"):
                 log(f"PMID {reg['pmid']} retratado no Crossref; descartado")
                 continue
+            if cr.get("registrado") is False:
+                log(f"PMID {reg['pmid']}: DOI {reg['doi']} ainda não registrado; a matéria aponta para o PubMed")
+                reg["doi"] = ""
             try:
                 materia, problemas = redacao.escrever(reg, area_por_id[reg["area"]], glossario, modelos)
             except claude.ErroFatal:
