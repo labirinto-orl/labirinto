@@ -1,0 +1,347 @@
+{
+  "_sobre": "Fontes do robô 'Atualizar agenda': cada série é um evento que se repete; o robô lê as páginas oficiais e acrescenta as próximas edições quando as datas aparecem no texto. 'descobrir' lista páginas de onde eventos brasileiros novos podem entrar.",
+  "descobrir": [
+    {
+      "url": "https://aborlccf.org.br/eventos/",
+      "a": "Otorrinolaringologia geral",
+      "brasil": true,
+      "prefixo": "aborl"
+    }
+  ],
+  "series": [
+    {
+      "id": "cbo",
+      "nome": "Congresso Brasileiro de Otorrinolaringologia e Cirurgia Cérvico-Facial (ABORL-CCF)",
+      "urls": [
+        "https://aborlccf.org.br/eventos/"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": true
+    },
+    {
+      "id": "combined-aborl",
+      "nome": "Combined Meeting ABORL-CCF",
+      "urls": [
+        "https://aborlccf.org.br/eventos/"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": true
+    },
+    {
+      "id": "te-orl",
+      "nome": "Prova de Título de Especialista em Otorrinolaringologia (TE ORL)",
+      "urls": [
+        "https://te.aborlccf.org.br"
+      ],
+      "a": "ABORL-CCF e AMB",
+      "tipo": "Prova",
+      "brasil": true
+    },
+    {
+      "id": "aao-hnsf",
+      "nome": "AAO-HNSF Annual Meeting & OTO EXPO",
+      "urls": [
+        "https://www.entnet.org/annual-meeting"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "oto-forum",
+      "nome": "AAO-HNS/F OTO Forum",
+      "urls": [
+        "https://www.entnet.org/events/aao-hns-f-oto-forum/"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "cosm",
+      "nome": "COSM, Combined Otolaryngology Spring Meetings",
+      "urls": [
+        "https://cosm.md/"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "triologica-csm",
+      "nome": "Triological Society Combined Sections Meeting",
+      "urls": [
+        "https://www.triological.org"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "aro",
+      "nome": "ARO MidWinter Meeting (Association for Research in Otolaryngology)",
+      "urls": [
+        "https://aro.org"
+      ],
+      "a": "Otologia e audiologia",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "nasbs",
+      "nome": "NASBS Annual Meeting (North American Skull Base Society)",
+      "urls": [
+        "https://www.nasbs.org"
+      ],
+      "a": "Base de crânio",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "sentac",
+      "nome": "SENTAC Annual Meeting (Society for Ear, Nose and Throat Advances in Children)",
+      "urls": [
+        "https://www.sentac.org"
+      ],
+      "a": "Otorrinopediatria",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "astro-hn",
+      "nome": "Multidisciplinary Head and Neck Cancers Symposium",
+      "urls": [
+        "https://www.astro.org/meetings-and-education/micro-sites/2027/head-and-neck-symposium"
+      ],
+      "a": "Cabeça e pescoço",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "echno",
+      "nome": "European Congress on Head and Neck Oncology (ECHNO)",
+      "urls": [
+        "https://www.echno2027.com",
+        "https://ehns.org"
+      ],
+      "a": "Cabeça e pescoço",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "ifhnos",
+      "nome": "IFHNOS World Congress / Summit (International Federation of Head and Neck Oncologic Societies)",
+      "urls": [
+        "https://ifhnos.net"
+      ],
+      "a": "Cabeça e pescoço",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "asia-oceania",
+      "nome": "Asia Oceania ORL-HNS Congress",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "espo",
+      "nome": "ESPO, Congress of the European Society of Pediatric Otorhinolaryngology",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Otorrinopediatria",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "chole",
+      "nome": "International Conference on Cholesteatoma and Ear Surgery (CHOLE)",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Otologia",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "gicca",
+      "nome": "GICCA, Congresso Ibero-Americano de Implante Coclear",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Implante coclear",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "ci-emerging",
+      "nome": "World Congress on Cochlear Implants in Emerging Nations",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Implante coclear",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "meniere",
+      "nome": "International Symposium on Ménière's Disease and Inner Ear Disorders",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Otoneurologia",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "sleep-surgery-academy",
+      "nome": "European Sleep Surgery Academy",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Medicina do sono",
+      "tipo": "Curso",
+      "brasil": false
+    },
+    {
+      "id": "hn-ultrasound",
+      "nome": "Basic Head and Neck Ultrasound Course",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Cabeça e pescoço",
+      "tipo": "Curso",
+      "brasil": false
+    },
+    {
+      "id": "michigan-tb",
+      "nome": "Temporal Bone Dissection Course (University of Michigan)",
+      "urls": [
+        "https://medschool.umich.edu/departments/otolaryngology-head-neck-surgery/education/temporal-bone-course"
+      ],
+      "a": "Otologia",
+      "tipo": "Curso",
+      "brasil": false
+    },
+    {
+      "id": "els",
+      "nome": "European Laryngological Society (ELS) Congress",
+      "urls": [
+        "https://ceorlhns.org/events/congresses-organized-by-subspecialty-societies/797-els-2027-congress",
+        "https://www.elsoc.org"
+      ],
+      "a": "Laringologia e voz",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "voice-foundation",
+      "nome": "Voice Foundation Symposium: Care of the Professional Voice",
+      "urls": [
+        "https://voicefoundation.org"
+      ],
+      "a": "Laringologia e voz",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "sleep-apss",
+      "nome": "SLEEP Annual Meeting (APSS)",
+      "urls": [
+        "https://www.sleepmeeting.org"
+      ],
+      "a": "Medicina do sono",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "world-sleep",
+      "nome": "World Sleep Congress (World Sleep Society)",
+      "urls": [
+        "https://worldsleepsociety.org"
+      ],
+      "a": "Medicina do sono",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "sleep-endossados",
+      "nome": "Congressos de medicina do sono apoiados pela World Sleep Society (FSSM, ASSM e outros)",
+      "urls": [
+        "https://worldsleepsociety.org/endorsed-meetings/"
+      ],
+      "a": "Medicina do sono",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "ers",
+      "nome": "European Rhinologic Society (ERS) Congress",
+      "urls": [
+        "https://ers-isian2027.com/",
+        "https://www.europeanrhinologicsociety.org"
+      ],
+      "a": "Rinologia",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "world-tinnitus",
+      "nome": "World Tinnitus Congress",
+      "urls": [
+        "https://www.wtc2027.co.uk"
+      ],
+      "a": "Otologia e audiologia",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "aafprs",
+      "nome": "AAFPRS Annual Meeting (American Academy of Facial Plastic and Reconstructive Surgery)",
+      "urls": [
+        "https://www.aafprs.org"
+      ],
+      "a": "Cirurgia plástica da face",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "ceorl-hns",
+      "nome": "Congress of European ORL-HNS (CEORL-HNS)",
+      "urls": [
+        "https://ceorlhns.org"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "ifos-world",
+      "nome": "IFOS World Congress of Otorhinolaryngology Head and Neck Surgery",
+      "urls": [
+        "https://ifosworld.org",
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": false
+    },
+    {
+      "id": "panamericano",
+      "nome": "Congresso Pan-Americano de Otorrinolaringologia (PAAO)",
+      "urls": [
+        "https://ifosworld.org/events/"
+      ],
+      "a": "Otorrinolaringologia geral",
+      "tipo": "Congresso",
+      "brasil": false
+    }
+  ]
+}

@@ -85,13 +85,18 @@ class TestVerificar(unittest.TestCase):
     def test_mensagens_claras(self):
         from pipeline import verificar
         self.assertFalse(verificar.checar_pages("")[0])
-        self.assertIn("Deploy from a branch", verificar.checar_pages("legacy https://x.github.io/labirinto/")[1])
-        self.assertTrue(verificar.checar_pages("workflow https://x.github.io/labirinto/")[0])
+        self.assertIn("gh-pages", verificar.checar_pages("workflow  https://x.github.io/labirinto/")[1])
+        self.assertFalse(verificar.checar_pages("legacy main https://x.github.io/labirinto/")[0])
+        self.assertTrue(verificar.checar_pages("legacy gh-pages https://labirinto-orl.org/")[0])
         ok, txt = verificar.checar_claude("", {"triagem": "m"})
         self.assertFalse(ok)
         self.assertIn("ANTHROPIC_API_KEY", txt)
         self.assertIn("sk-ant-", verificar.checar_claude("abc", {"triagem": "m"})[1])
-        with mock.patch.object(verificar, "_anthropic", return_value=(400, {"error": {"message": "Your credit balance is too low"}})):
+        from pipeline import claude
+        def sem_credito(metodo, caminho, corpo=None, timeout=600):
+            raise claude.ErroApi(400, "invalid_request_error", "Your credit balance is too low to access the API")
+        with mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "sk-ant-x"}), mock.patch.object(claude, "_http", sem_credito):
             self.assertIn("sem crédito", verificar.checar_claude("sk-ant-x", {"triagem": "m"})[1])
-        with mock.patch.object(verificar, "_anthropic", return_value=(200, {})):
+        with mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "sk-ant-x"}), \
+             mock.patch.object(claude, "_http", lambda *a, **k: {"content": [], "usage": {}}):
             self.assertTrue(verificar.checar_claude("sk-ant-x", {"triagem": "m", "redacao": "r", "revisao": "r"})[0])

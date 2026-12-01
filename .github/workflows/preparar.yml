@@ -3,17 +3,12 @@ name: 1. Preparar edição (domingo)
 # Domingo à noite: busca, escolhe e escreve a edição e manda a prévia por e-mail (issue do GitHub).
 # Se a primeira tentativa falhar (PubMed fora do ar, API ocupada...), uma segunda roda 3h30 depois, sem aviso.
 # Só a segunda falha, ou uma falha num disparo manual, gera um aviso por e-mail ("⚠️ Labirinto: ...").
-# O ensaio (disparo manual com a caixa "ensaio" marcada) faz tudo, manda uma prévia de teste e não guarda nada.
+# Disparado à mão (Run workflow), prepara a edição de verdade. Para só testar, use o robô "Ensaio do domingo".
 on:
   schedule:
     - cron: "17 22 * * 0"   # domingo, 19:17 em Brasília (22:17 UTC)
     - cron: "47 1 * * 1"    # nova tentativa: domingo, 22:47 em Brasília; só age se a prévia ainda não saiu
   workflow_dispatch:
-    inputs:
-      ensaio:
-        description: "Ensaio: faz tudo e manda uma prévia de teste, sem publicar nem guardar nada"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -28,23 +23,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      PRIMEIRA: ${{ github.event.schedule == '17 22 * * 0' }}
-      RETENTATIVA: ${{ github.event.schedule == '47 1 * * 1' }}
-      ENSAIO: ${{ github.event_name == 'workflow_dispatch' && inputs.ensaio == true }}
+      # Sempre texto 'sim'/'nao': um valor booleano aqui não bate com comparações de texto nos "if:" abaixo.
+      PRIMEIRA: ${{ github.event.schedule == '17 22 * * 0' && 'sim' || 'nao' }}
+      RETENTATIVA: ${{ github.event.schedule == '47 1 * * 1' && 'sim' || 'nao' }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
 
       - id: alvo
         name: Qual edição preparar
-        run: python -m pipeline.preparar --so-alvo | tee -a "$GITHUB_OUTPUT"
+        run: python3 -m pipeline.preparar --so-alvo | tee -a "$GITHUB_OUTPUT"
 
       - id: pular
         name: A prévia desta edição já saiu?
-        if: env.RETENTATIVA == 'true'
+        if: env.RETENTATIVA == 'sim'
         env:
           GH_TOKEN: ${{ github.token }}
           ALVO: ${{ steps.alvo.outputs.id }}
@@ -64,12 +55,12 @@ jobs:
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
           NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
         run: |
-          if [ "$ENSAIO" = "true" ]; then python -m pipeline.preparar --ensaio; else python -m pipeline.preparar; fi
-          python -m pipeline.checar
+          python3 -m pipeline.preparar
+          python3 -m pipeline.checar
           cat tmp/saida.env >> "$GITHUB_ENV"
 
       - name: Mandar a prévia para o editor (chega por e-mail)
-        if: steps.montar.outcome == 'success' && env.ENSAIO != 'true'
+        if: steps.montar.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -89,24 +80,8 @@ jobs:
           done
           cat tmp/previa.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Mandar a prévia de teste (ensaio)
-        if: steps.montar.outcome == 'success' && env.ENSAIO == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh label create ensaio --color 8b949e --description "Teste do robô; nada é publicado" --force
-          gh issue create --title "[ENSAIO] $TITULO" --body-file tmp/previa.md --label ensaio --assignee "$GITHUB_REPOSITORY_OWNER"
-          cat tmp/previa.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Conferir o site e os links externos (ensaio)
-        if: steps.montar.outcome == 'success' && env.ENSAIO == 'true'
-        continue-on-error: true
-        run: |
-          python site/build.py --saida public --url-base "https://labirinto-orl.org"
-          python -m pipeline.links public >> "$GITHUB_STEP_SUMMARY"
-
       - name: Avisar o editor por e-mail que algo falhou
-        if: env.ENSAIO != 'true' && (failure() || (steps.montar.outcome == 'failure' && env.PRIMEIRA != 'true'))
+        if: failure() || (steps.montar.outcome == 'failure' && env.PRIMEIRA != 'sim')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -127,5 +102,5 @@ jobs:
           gh issue create --title "⚠️ Labirinto: a prévia de domingo falhou" --body-file tmp/alerta.md --label alerta --assignee "$GITHUB_REPOSITORY_OWNER"
 
       - name: Registrar a falha
-        if: env.ENSAIO != 'true' && steps.montar.outcome == 'failure' && env.PRIMEIRA == 'true'
+        if: steps.montar.outcome == 'failure' && env.PRIMEIRA == 'sim'
         run: echo "::warning title=Primeira tentativa falhou::A nova tentativa roda às 22:47 de Brasília."

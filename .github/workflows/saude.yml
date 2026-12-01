@@ -1,0 +1,29 @@
+name: Saúde do site (toda quarta)
+
+# Confere o que pode parar o Labirinto com o tempo: site no ar e atualizado, certificado HTTPS, vencimento do
+# domínio, crédito da API do Claude, robôs ativos (religa os que o GitHub desativar), avisos de descontinuação
+# do GitHub e agenda com eventos à frente. Só manda e-mail ("⚠️ Labirinto: verificação semanal") se algo
+# precisar de atenção; o aviso fecha sozinho quando tudo voltar ao normal. Custa uma fração de centavo.
+on:
+  schedule:
+    - cron: "37 12 * * 3"   # quarta, 09:37 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+  checks: read
+  pages: read
+
+jobs:
+  saude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verificar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 -m pipeline.saude

@@ -9,7 +9,7 @@ import datetime as dt
 
 from . import claude, fontes_externas as fx, prompts, pubmed, redacao, triagem
 from .util import (EDICOES, TMP, config, data_curta, edicoes, fmt_pub, fmt_tempo, hoje_brasilia, id_semana, log,
-                   palavras_completa, palavras_resumo, salvar_json, segunda_alvo, tempo_leitura_seg)
+                   palavras_completa, palavras_resumo, revista_curta, salvar_json, segunda_alvo, tempo_leitura_seg)
 from .validar import numeros_sem_fonte, termos_proibidos
 
 SIMBOLO = {"sim": "▲", "disc": "○", "nao": "×"}
@@ -104,6 +104,7 @@ def previa(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, 
         ]
     linhas = [
         *topo,
+        *([f"> **Aviso do robô:** {a}" for a in claude.AVISOS] + [""] if claude.AVISOS else []),
         f"Leitura estimada: resumo em {fmt_tempo(t2)} e versão completa em {fmt_tempo(t10)}. "
         f"{len(ed['itens'])} estudos escolhidos entre {n_cand} candidatos publicados de {ed['janela']}. "
         f"Custo da API nesta edição: cerca de US$ {claude.custo_estimado():.2f}.",
@@ -117,7 +118,8 @@ def previa(ed: dict, areas: list[dict], site: dict, recusados: list[tuple[dict, 
             atual = i["sec"]
             linhas += ["", f"### {nomes[atual]}"]
         extra = f" · contexto OpenEvidence: {i['contexto']['alinhamento']}" if i.get("contexto") else ""
-        linhas.append(f"**{n}.** {SIMBOLO[i['muda']]} {i['o']} *({i['j']}, {fmt_pub(i.get('pub'))}; nota {i.get('nota')})* "
+        nota = f"{i['nota']:.0f}" if isinstance(i.get("nota"), (int, float)) else "–"
+        linhas.append(f"**{n}.** {SIMBOLO[i['muda']]} {i['o']} *({revista_curta(i['j'])}, {fmt_pub(i.get('pub'))}; nota {nota})* "
                       f"[PubMed](https://pubmed.ncbi.nlm.nih.gov/{i['pmid']}/){extra}  ")
     if recusados:
         linhas += ["", "### Recusados pelo validador", "Estudos bem avaliados que ficaram de fora porque a matéria não passou nas checagens:"]

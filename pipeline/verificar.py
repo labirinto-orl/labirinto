@@ -3,7 +3,7 @@
 Roda no GitHub (workflow "0. Começar"). Lê a chave da API do Claude, testa uma chamada mínima (custa uma
 fração de centavo), confere o PubMed, o GitHub Pages e as issues, e escreve um resumo na página do robô.
 
-Variáveis: ANTHROPIC_API_KEY, OPENEVIDENCE_API_KEY (opcional), PAGES ("tipo endereço", vazio se desligado),
+Variáveis: ANTHROPIC_API_KEY, OPENEVIDENCE_API_KEY (opcional), PAGES ("tipo ramo endereço", vazio se desligado),
 ISSUES ("true"/"false"), GITHUB_STEP_SUMMARY e GITHUB_OUTPUT (preenchidas pelo GitHub).
 """
 from __future__ import annotations
@@ -14,23 +14,10 @@ import urllib.error
 import urllib.request
 
 from . import pubmed
+from . import claude
 from .util import config, log
 
-API = "https://api.anthropic.com/v1"
 OK, ERRO, OPCIONAL = "✅", "❌", "➖"
-
-
-def _anthropic(metodo: str, caminho: str, chave: str, corpo: dict | None = None) -> tuple[int, dict]:
-    req = urllib.request.Request(f"{API}{caminho}", method=metodo, data=json.dumps(corpo).encode() if corpo else None, headers={
-        "x-api-key": chave, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return r.status, json.loads(r.read().decode() or "{}")
-    except urllib.error.HTTPError as e:
-        try:
-            return e.code, json.loads(e.read().decode() or "{}")
-        except ValueError:
-            return e.code, {}
 
 
 def checar_claude(chave: str, modelos: dict) -> tuple[bool, str]:
@@ -39,35 +26,22 @@ def checar_claude(chave: str, modelos: dict) -> tuple[bool, str]:
                        "**ANTHROPIC_API_KEY** (exatamente com esse nome) e cole a chave do Claude Console.")
     if not chave.startswith("sk-ant-"):
         return False, "O segredo ANTHROPIC_API_KEY existe, mas não parece uma chave do Claude (deveria começar com sk-ant-). Crie outra chave e cole de novo."
-    try:
-        st, resp = _anthropic("POST", "/messages", chave, {
-            "model": modelos["triagem"], "max_tokens": 5, "messages": [{"role": "user", "content": "Responda apenas: ok"}]})
-    except Exception as e:  # rede
-        return False, f"Não consegui falar com a API do Claude ({e}). Rode de novo em alguns minutos."
-    msg = (resp.get("error") or {}).get("message", "")
-    if st == 401:
-        return False, "A chave foi recusada (inválida ou apagada). Crie uma nova no Claude Console e substitua o segredo ANTHROPIC_API_KEY."
-    if st == 400 and "credit" in msg.lower():
-        return False, "A chave funciona, mas a conta está sem crédito. Adicione crédito em platform.claude.com → Settings → Billing."
-    if st == 403:
-        return False, f"A chave não tem permissão para usar a API ({msg}). Confira o workspace da chave no Claude Console."
-    if st == 404:
-        return False, f"O modelo {modelos['triagem']} não foi encontrado para esta conta. Me avise para eu ajustar config/site.json."
-    if st == 429 or st >= 500:
-        return False, "A API do Claude está ocupada agora. Rode de novo em alguns minutos."
-    if st != 200:
-        return False, f"Resposta inesperada da API do Claude ({st}: {msg})."
-    faltando = []
-    for papel in ("redacao", "revisao"):
+    problema = claude.checar_conta(modelos["triagem"])
+    if problema:
+        return False, problema
+    for papel in ("redacao", "revisao"):  # modelo aposentado não trava nada: o robô troca sozinho pelo mais novo da linha
         try:
-            s2, _ = _anthropic("GET", f"/models/{modelos[papel]}", chave)
-            if s2 == 404:
-                faltando.append(modelos[papel])
+            claude._enviar(f"/models/{modelos[papel]}", metodo="GET", tentativas=2)
+        except claude.ErroApi as e:
+            if e.status_code == 404:
+                try:
+                    claude.substituto(modelos[papel])
+                except claude.ErroFatal as f:
+                    return False, str(f)
         except Exception:
             pass
-    if faltando:
-        return False, f"A chave funciona, mas o modelo {', '.join(sorted(set(faltando)))} não está disponível. Me avise para eu ajustar config/site.json."
-    return True, f"Chave aceita e com crédito; modelos {modelos['triagem']} e {modelos['redacao']} disponíveis."
+    trocas = "".join(f" O modelo {a} foi aposentado; o robô usa {b} automaticamente." for a, b in claude._SUBSTITUTOS.items())
+    return True, f"Chave aceita e com crédito.{trocas}"
 
 
 def checar_pubmed() -> tuple[bool, str]:
@@ -81,12 +55,19 @@ def checar_pubmed() -> tuple[bool, str]:
 
 
 def checar_pages(pages: str) -> tuple[bool, str]:
-    tipo, _, endereco = (pages or "").partition(" ")
+    """PAGES = "tipo ramo endereço", como o robô lê da API do GitHub (vazio se o Pages está desligado)."""
+    partes = (pages or "").split()
+    tipo = partes[0] if partes else ""
+    ramo = partes[1] if len(partes) == 3 else ""
+    endereco = partes[-1] if len(partes) >= 2 else ""
+    como = ("Em **Settings → Pages → Build and deployment**, em **Source** escolha **Deploy from a branch**, "
+            "depois o ramo **gh-pages** e a pasta **/ (root)**, e salve. Se o ramo gh-pages ainda não aparece na lista, "
+            "rode **3. Atualizar o site** uma vez e volte aqui.")
     if not tipo:
-        return False, "O site ainda está desligado. Em **Settings → Pages**, em **Source**, escolha **GitHub Actions** e rode este robô de novo."
-    if tipo != "workflow":
-        return False, "O GitHub Pages está ligado no modo errado. Em **Settings → Pages → Source**, troque **Deploy from a branch** por **GitHub Actions** e rode de novo."
-    return True, f"Ligado. Endereço do site: {endereco}"
+        return False, "O site ainda está desligado. " + como
+    if tipo != "legacy" or ramo != "gh-pages":
+        return False, "O GitHub Pages está publicando de outro lugar. " + como
+    return True, f"Ligado (ramo gh-pages). Endereço do site: {endereco}"
 
 
 def main():

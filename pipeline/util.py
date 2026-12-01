@@ -127,8 +127,21 @@ def id_semana(d: dt.date) -> str:
 
 
 def hoje_brasilia() -> dt.date:
-    """Data de hoje no horário de Brasília (UTC-3; o Brasil não tem horário de verão desde 2019)."""
-    return (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=3)).date()
+    """Data de hoje em Brasília, pelo fuso oficial (acompanha se o horário de verão voltar); sem a tabela de fusos, UTC-3."""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    except Exception:
+        return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date()
+
+
+def revista_curta(nome: str) -> str:
+    """Nome da revista sem o subtítulo oficial do PubMed.
+
+    'European archives of oto-rhino-laryngology : official journal of the European Federation...' → 'European archives of oto-rhino-laryngology'
+    """
+    curto = (nome or "").split(" : ")[0].split(": official journal")[0].strip().rstrip(".").strip()
+    return (curto[:1].upper() + curto[1:]) if curto else (nome or "")
 
 
 def segunda_alvo(hoje: dt.date, publicadas: set[str] | frozenset[str] = frozenset()) -> dt.date:

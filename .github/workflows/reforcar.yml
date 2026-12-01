@@ -18,8 +18,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: edicao
@@ -31,10 +30,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
       - name: Trocar os estudos
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -45,8 +40,8 @@ jobs:
           ADICIONAR: ${{ inputs.adicionar }}
           REMOVER: ${{ inputs.remover }}
         run: |
-          python -m pipeline.reforcar --edicao "$EDICAO" --adicionar "$ADICIONAR" --remover "$REMOVER"
-          python -m pipeline.checar
+          python3 -m pipeline.reforcar --edicao "$EDICAO" --adicionar "$ADICIONAR" --remover "$REMOVER"
+          python3 -m pipeline.checar
           cat tmp/reforco.md >> "$GITHUB_STEP_SUMMARY"
       - name: Salvar
         env:

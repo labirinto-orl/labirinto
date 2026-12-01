@@ -45,13 +45,109 @@ class TestErrosDaApi(unittest.TestCase):
         self.assertIsNone(claude.motivo_fatal(self.erro(400, "max_tokens too large")))
 
     def test_sem_credito_para_na_hora(self):
-        cliente = mock.Mock()
-        cliente.messages.create.side_effect = self.erro(400, "Your credit balance is too low")
-        with mock.patch.object(claude, "_sdk", lambda: cliente), mock.patch.object(claude.time, "sleep") as dorme:
+        chamadas = []
+        def http(metodo, caminho, corpo=None, timeout=600):
+            chamadas.append(caminho)
+            raise claude.ErroApi(400, "invalid_request_error", "Your credit balance is too low to access the Anthropic API")
+        with mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "sk-ant-x"}), mock.patch.object(claude, "_http", http), \
+             mock.patch.object(claude.time, "sleep") as dorme:
             with self.assertRaises(claude.ErroFatal):
                 claude.chamar("claude-haiku-5-5", "s", "u", {"type": "object"})
-        self.assertEqual(cliente.messages.create.call_count, 1)
+        self.assertEqual(chamadas, ["/messages"])
         dorme.assert_not_called()
+
+
+class TestClienteApi(unittest.TestCase):
+    """O cliente da API sobrevive às mudanças previsíveis em 5 anos: modelos aposentados, formato, instabilidade."""
+
+    ESQ = {"type": "object", "properties": {"x": {"type": "integer"}}, "required": ["x"], "additionalProperties": False}
+
+    def setUp(self):
+        claude._SUBSTITUTOS.clear()
+        claude.AVISOS.clear()
+        claude._ESTRUTURADO = True
+        self.env = mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "sk-ant-x"})
+        self.env.start()
+        self.dorme = mock.patch.object(claude.time, "sleep")
+        self.dorme.start()
+
+    def tearDown(self):
+        self.env.stop()
+        self.dorme.stop()
+        claude._ESTRUTURADO = True
+        claude._SUBSTITUTOS.clear()
+        claude.AVISOS.clear()
+
+    @staticmethod
+    def ok(texto, modelo="m"):
+        return {"model": modelo, "stop_reason": "end_turn", "usage": {"input_tokens": 10, "output_tokens": 5},
+                "content": [{"type": "thinking", "thinking": "..."}, {"type": "text", "text": texto}]}
+
+    def test_modelo_aposentado_troca_pelo_mais_novo_da_linha(self):
+        pedidos = []
+        def http(metodo, caminho, corpo=None, timeout=600):
+            pedidos.append((caminho, (corpo or {}).get("model")))
+            if caminho.startswith("/models"):
+                return {"data": [{"id": "claude-sonnet-6", "created_at": "2028-01-01T00:00:00Z"},
+                                 {"id": "claude-sonnet-7", "created_at": "2029-05-01T00:00:00Z"},
+                                 {"id": "claude-haiku-7", "created_at": "2029-06-01T00:00:00Z"},
+                                 {"id": "claude-mythos-7", "created_at": "2029-07-01T00:00:00Z"}], "has_more": False}
+            if corpo["model"] == "claude-sonnet-5-5":
+                raise claude.ErroApi(404, "not_found_error", "model: claude-sonnet-5-5")
+            return self.ok('{"x": 1}', corpo["model"])
+        with mock.patch.object(claude, "_http", http):
+            self.assertEqual(claude.chamar("claude-sonnet-5-5", "s", "u", self.ESQ), {"x": 1})
+            self.assertEqual(claude.chamar("claude-sonnet-5-5", "s", "u", self.ESQ), {"x": 1})   # já sabe a troca
+        self.assertEqual(pedidos[-1], ("/messages", "claude-sonnet-7"))
+        self.assertEqual(sum(1 for c, _ in pedidos if c.startswith("/models")), 1)
+        self.assertIn("claude-sonnet-7", claude.AVISOS[0])
+
+    def test_sem_saida_estruturada_pede_json_pelo_texto(self):
+        corpos = []
+        def http(metodo, caminho, corpo=None, timeout=600):
+            corpos.append(corpo)
+            if "output_config" in corpo:
+                raise claude.ErroApi(400, "invalid_request_error", "output_config: Extra inputs are not permitted")
+            return self.ok('Aqui está:\n```json\n{"x": 2}\n```')
+        with mock.patch.object(claude, "_http", http):
+            self.assertEqual(claude.chamar("m", "s", "u", self.ESQ), {"x": 2})
+        self.assertIn('"required": ["x"]', corpos[-1]["messages"][0]["content"])
+        self.assertTrue(claude.AVISOS)
+
+    def test_instabilidade_passageira(self):
+        respostas = [claude.ErroApi(529, "overloaded_error", "Overloaded"), TimeoutError("lento"),
+                     claude.ErroApi(429, "rate_limit_error", "slow down", "1"), self.ok('{"x": 3}')]
+        def http(*a, **k):
+            r = respostas.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        with mock.patch.object(claude, "_http", http):
+            self.assertEqual(claude.chamar("m", "s", "u", self.ESQ), {"x": 3})
+
+    def test_resposta_fora_do_esquema_repete(self):
+        respostas = [self.ok('{"y": 1}'), self.ok('{"x": "texto"}'), self.ok('{"x": 4}')]
+        with mock.patch.object(claude, "_http", lambda *a, **k: respostas.pop(0)):
+            self.assertEqual(claude.chamar("m", "s", "u", self.ESQ), {"x": 4})
+
+    def test_limite_de_saida_menor(self):
+        limites = []
+        def http(metodo, caminho, corpo=None, timeout=600):
+            limites.append(corpo["max_tokens"])
+            if corpo["max_tokens"] > 8192:
+                raise claude.ErroApi(400, "invalid_request_error", "max_tokens: 12000 > 8192, which is the maximum allowed")
+            return self.ok('{"x": 5}')
+        with mock.patch.object(claude, "_http", http):
+            self.assertEqual(claude.chamar("m", "s", "u", self.ESQ, max_tokens=12000), {"x": 5})
+        self.assertEqual(limites, [12000, 8192])
+
+    def test_conforma(self):
+        self.assertTrue(claude.conforma({"x": 1}, self.ESQ))
+        self.assertFalse(claude.conforma({"x": True}, self.ESQ))
+        self.assertFalse(claude.conforma([], self.ESQ))
+        esq = {"type": "array", "items": {"type": "string", "enum": ["a", "b"]}}
+        self.assertTrue(claude.conforma(["a", "b"], esq))
+        self.assertFalse(claude.conforma(["c"], esq))
 
 
 class TestPreparo(unittest.TestCase):
@@ -161,10 +257,35 @@ class TestRobos(unittest.TestCase):
         self.assertEqual([c["cron"] for c in prep], ["17 22 * * 0", "47 1 * * 1"])
         self.assertEqual([c["cron"] for c in pub], ["23 9 * * 1", "53 12 * * 1"])
 
-    def test_versoes_travadas(self):
-        linhas = [l for l in (RAIZ / "requirements.txt").read_text().splitlines() if l and not l.startswith("#")]
-        self.assertTrue(all("==" in l for l in linhas))
-        self.assertIn("anthropic==2.14.0", linhas)
+    def test_sem_dependencias_externas(self):
+        """Só a biblioteca padrão do Python: nada para desatualizar ou sumir com os anos."""
+        import ast
+        import sys
+        externos = set()
+        for f in [*(RAIZ / "pipeline").glob("*.py"), RAIZ / "site" / "build.py"]:  # gerar_icones.py é ferramenta manual
+            for no in ast.walk(ast.parse(f.read_text())):
+                if isinstance(no, ast.Import):
+                    nomes = [a.name.split(".")[0] for a in no.names]
+                elif isinstance(no, ast.ImportFrom) and no.level == 0:
+                    nomes = [(no.module or "").split(".")[0]]
+                else:
+                    continue
+                externos |= {n for n in nomes if n and n not in sys.stdlib_module_names and n != "pipeline"}
+        self.assertEqual(externos, set())
+        self.assertFalse((RAIZ / "requirements.txt").exists())
+
+    def test_robos_sem_instalacao_e_com_flags_de_texto(self):
+        for f in (RAIZ / ".github/workflows").glob("*.yml"):
+            texto = f.read_text()
+            with self.subTest(robo=f.name):
+                self.assertNotIn("pip install", texto)
+                self.assertNotIn("setup-python", texto)
+                self.assertNotRegex(texto, r"(?<![\w/])python (?!3)")
+        prep = self.wf("preparar.yml")
+        self.assertNotIn("inputs", prep[True]["workflow_dispatch"] or {})
+        env = prep["jobs"]["preparar"]["env"]
+        self.assertTrue(all("&& 'sim' || 'nao'" in v for v in env.values()), env)
+        self.assertIn("--ensaio", (RAIZ / ".github/workflows/ensaio.yml").read_text())
 
 
 class TestValidador(unittest.TestCase):

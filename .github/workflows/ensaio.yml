@@ -1,0 +1,44 @@
+name: Ensaio do domingo (teste, não publica)
+
+# Faz exatamente o que o robô de domingo faz (busca, notas, matérias, checagens) e manda uma prévia de TESTE
+# por e-mail, com o título "[ENSAIO]". Não guarda nada, não publica nada e não interfere na edição de verdade.
+# Custa o mesmo que uma edição (cerca de US$ 1 a 2). Use para conferir o robô depois de uma mudança.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: edicao
+  cancel-in-progress: false
+
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Buscar, selecionar e escrever as matérias (modo ensaio)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENEVIDENCE_API_KEY: ${{ secrets.OPENEVIDENCE_API_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+        run: |
+          python3 -m pipeline.preparar --ensaio
+          python3 -m pipeline.checar
+          cat tmp/saida.env >> "$GITHUB_ENV"
+      - name: Mandar a prévia de teste por e-mail
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create ensaio --color 8b949e --description "Teste do robô; nada é publicado" --force
+          gh issue create --title "[ENSAIO] $TITULO" --body-file tmp/previa.md --label ensaio --assignee "$GITHUB_REPOSITORY_OWNER"
+          cat tmp/previa.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Conferir o site e os links externos
+        continue-on-error: true
+        run: |
+          python3 site/build.py --saida public --url-base "https://labirinto-orl.org"
+          python3 -m pipeline.links public >> "$GITHUB_STEP_SUMMARY"

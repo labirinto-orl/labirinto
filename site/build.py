@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline.util import (publico, DADOS, RAIZ, config, data_longa, edicoes, fmt_pub, ler_json,  # noqa: E402
+from pipeline.util import (publico, revista_curta, DADOS, RAIZ, config, data_longa, edicoes, fmt_pub, ler_json,  # noqa: E402
                            palavras, palavras_completa, palavras_resumo, tempo_leitura_seg, url_site)
 
 
@@ -216,12 +216,12 @@ class Site:
 
     def linha(self, it: dict, base: str) -> str:
         return (f'<li><a class="row" data-id="{it["id"]}" href="{base}materias/{it["id"]}.html">{SELO[it["muda"]]}'
-                f'<span class="txt">{e(it["o"])}<small>{TIER_CURTO[it["tier"]]} · {e(it["j"])} · {fmt_pub(it.get("pub"))}</small></span>{CHEV}</a></li>')
+                f'<span class="txt">{e(it["o"])}<small>{TIER_CURTO[it["tier"]]} · {e(revista_curta(it["j"]))} · {fmt_pub(it.get("pub"))}</small></span>{CHEV}</a></li>')
 
     def post(self, it: dict, base: str) -> str:
         url = f'{base}materias/{it["id"]}.html'
         return (f'<article class="card post" data-id="{it["id"]}"><div class="meta"><span class="tagarea">{e(self.area[it["sec"]]["s"])}</span>'
-                f'<span>{e(it["j"])}</span><span>{fmt_pub(it.get("pub"))}</span></div>'
+                f'<span>{e(revista_curta(it["j"]))}</span><span>{fmt_pub(it.get("pub"))}</span></div>'
                 f'<h3><a href="{url}">{e(it["t"])}</a></h3><div class="ev">{e(it["ev"])}</div><p>{self.marcar(it["s30"], set())}</p>{badge(it["muda"])}'
                 f'<div class="actions"><button class="act" type="button" data-salvar="{it["id"]}" aria-pressed="false">{svg(I_MARCADOR)}<span>Salvar</span></button>'
                 f'<button class="act" type="button" data-compartilhar data-url="{url}" data-titulo="{e(it["t"])}">{svg(I_COMPARTILHAR)}<span>Compartilhar</span></button>'
@@ -343,7 +343,7 @@ class Site:
         posicao = next((k for k, i in enumerate(ed["itens"], 1) if i["id"] == it["id"]), 0)
         corpo = f"""<div class="wrap matgrid mat">
 <article>
-<div class="meta"><span class="tagarea">{e(a["s"])}</span> {TIER_CURTO[it["tier"]]} · {e(it["j"])} · {fmt_pub(it.get("pub"))} · {fmt_tempo(tempo_leitura_seg(n, self.ppm))} de leitura</div>
+<div class="meta"><span class="tagarea">{e(a["s"])}</span> {TIER_CURTO[it["tier"]]} · {e(revista_curta(it["j"]))} · {fmt_pub(it.get("pub"))} · {fmt_tempo(tempo_leitura_seg(n, self.ppm))} de leitura</div>
 <h1>{e(it["t"])}</h1>
 <div class="keys">{keys}</div>
 <section class="s30"><b>Em 30 segundos</b><p>{s30}</p>{badge(it["muda"])}</section>
@@ -553,8 +553,9 @@ def indice_busca(eds: list[dict], areas: dict) -> dict:
     itens = []
     for ed in reversed(eds):
         for i in ed["itens"]:
-            itens.append({"id": i["id"], "o": i["o"], "j": i["j"], "sec": i["sec"], "area": areas[i["sec"]]["s"], "muda": i["muda"], "ed": ed["num"],
-                          "busca": " ".join([i["t"], i["o"], i["s30"], i["j"], i["ev"], areas[i["sec"]]["n"]])})
+            j = revista_curta(i["j"])  # índice enxuto: com 5 anos de edições continua leve no celular
+            itens.append({"id": i["id"], "o": i["o"], "j": j, "sec": i["sec"], "area": areas[i["sec"]]["s"], "muda": i["muda"], "ed": ed["num"],
+                          "busca": " ".join([i["t"], j, i["ev"], areas[i["sec"]]["n"]])})
     return {"itens": itens}
 
 
@@ -606,6 +607,9 @@ def main(argv=None):
     escrever("offline.html", site.simples("offline.html", "Sem conexão", "Você está sem internet. As edições e matérias que você já abriu, e as salvas, continuam disponíveis."))
     escrever("404.html", site.simples("404.html", "Página não encontrada", "O endereço pode ter mudado. Volte para a edição da semana ou use a busca.", absoluto=True))
     escrever("busca.json", json.dumps(indice_busca(eds, site.area), ensure_ascii=False, separators=(",", ":")))
+    ult = eds[-1]
+    escrever("estado.json", json.dumps({"edicao": {"id": ult["id"], "num": ult["num"], "data": ult["data"]},
+                                        "gerado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}))  # lido pelo robô de saúde
     escrever("manifest.webmanifest", json.dumps(manifest(cfg), ensure_ascii=False, indent=1))
     escrever("feed.xml", feed(site, eds))
     paginas = ["", "busca.html", "agenda.html", "sobre.html", "arquivo.html", "instalar.html", "glossario.html"] + \

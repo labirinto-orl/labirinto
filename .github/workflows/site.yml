@@ -1,5 +1,8 @@
 name: 3. Atualizar o site
 
+# Gera o site e o publica no ramo gh-pages (GitHub Pages em "Deploy from a branch").
+# Só usa git e curl: nenhuma ação de terceiros que o GitHub aposente com o tempo.
+# No fim, confere no endereço público que a versão nova está no ar; se não estiver, falha (e o robô que chamou avisa).
 on:
   push:
     branches: [main]
@@ -8,58 +11,73 @@ on:
   workflow_call:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
+  pages: read
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  gerar:
+  publicar:
     runs-on: ubuntu-latest
-    outputs:
-      ligado: ${{ steps.ligado.outputs.ligado }}
+    timeout-minutes: 40
     steps:
-      - id: ligado
-        name: Conferir se o GitHub Pages está ligado
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - id: gerar
+        name: Gerar o site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null | grep -q workflow; then
-            echo "ligado=sim" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice title=Site ainda desligado::Em Settings > Pages, troque Source para GitHub Actions e rode '0. Começar'."
-            echo "ligado=nao" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.ligado.outputs.ligado == 'sim'
-        uses: actions/checkout@v5
-        with:
-          ref: main
-      - if: steps.ligado.outputs.ligado == 'sim'
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - if: steps.ligado.outputs.ligado == 'sim'
-        id: pages
-        uses: actions/configure-pages@v6
-      - if: steps.ligado.outputs.ligado == 'sim'
-        run: |
-          python -m pipeline.checar
-          python site/build.py --url-base "${{ steps.pages.outputs.base_url }}"
-      - if: steps.ligado.outputs.ligado == 'sim'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
+          python3 -m pipeline.checar
+          DOMINIO=$(python3 -c "from pipeline.util import config; print(config('site').get('dominio_proprio') or '')")
+          [ -n "$DOMINIO" ] || DOMINIO=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.cname // empty' 2>/dev/null || true)
+          if [ -n "$DOMINIO" ]; then BASE="https://$DOMINIO"; else BASE="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"; fi
+          python3 site/build.py --url-base "$BASE"
+          # Sem o arquivo CNAME, o GitHub tiraria o domínio próprio das configurações.
+          [ -z "$DOMINIO" ] || echo "$DOMINIO" > public/CNAME
+          touch public/.nojekyll
+          test -s public/index.html && test -s public/estado.json
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "gerado=$(python3 -c "import json; print(json.load(open('public/estado.json'))['gerado_em'])")" >> "$GITHUB_OUTPUT"
 
-  publicar:
-    needs: gerar
-    if: needs.gerar.outputs.ligado == 'sim'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - name: Publicar no ramo gh-pages
+        env:
+          TOKEN: ${{ github.token }}
+          GERADO: ${{ steps.gerar.outputs.gerado }}
+        run: |
+          cd public
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="Labirinto (automático)" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Site gerado em $GERADO"
+          for tentativa in 1 2 3; do
+            if git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:gh-pages; then exit 0; fi
+            sleep 20
+          done
+          echo "::error title=Não consegui enviar o site::O GitHub recusou o envio do ramo gh-pages três vezes."
+          exit 1
+
+      - name: Conferir que o site no ar mudou
+        env:
+          BASE: ${{ steps.gerar.outputs.base }}
+          GERADO: ${{ steps.gerar.outputs.gerado }}
+        run: |
+          for i in $(seq 1 50); do
+            sleep 30
+            if curl -fsS -m 20 "$BASE/estado.json?v=$(date +%s)" 2>/dev/null | grep -qF "\"$GERADO\""; then
+              echo "O site no ar já mostra a versão nova ($((i * 30)) s depois do envio)."
+              exit 0
+            fi
+          done
+          echo "::error title=O site não atualizou::O GitHub recebeu o site novo, mas $BASE continua mostrando a versão anterior 25 minutos depois. Confira em Settings → Pages: Source deve ser “Deploy from a branch”, ramo gh-pages, pasta / (root)."
+          exit 1
+
+      - name: Guardar uma cópia no Internet Archive (cópia de segurança fora do GitHub; nunca bloqueia nada)
+        continue-on-error: true
+        env:
+          BASE: ${{ steps.gerar.outputs.base }}
+        run: curl -s -m 90 -o /dev/null -w "Internet Archive respondeu %{http_code}\n" "https://web.archive.org/save/$BASE/" || true

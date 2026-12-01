@@ -19,14 +19,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
       - name: Conferir
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
           NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
           EDICAO: ${{ inputs.edicao }}
-        run: python -m pipeline.auditar --edicao "$EDICAO"
+        run: python3 -m pipeline.auditar --edicao "$EDICAO"
