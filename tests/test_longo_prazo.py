@@ -97,6 +97,39 @@ class TestAgenda(unittest.TestCase):
         self.assertEqual([g["inicio"] for g in nova], sorted(g["inicio"] for g in nova))
         self.assertIn("página inacessível", saida.getvalue())
 
+    def test_fonte_com_varios_eventos_nao_mistura(self):
+        base = {"a": "Medicina do sono", "tipo": "Congresso", "brasil": False, "u": "https://x", "serie": "sono"}
+        def ev(n, ini, fim):
+            i, f = dt.date.fromisoformat(ini), dt.date.fromisoformat(fim)
+            return dict(base, n=n, inicio=ini, fim=fim, d=agenda.fmt_d(i, f), l="Cidade, País")
+        fssm = ev("8th FSSM Congress (Federation of South East Asia Sleep Medicine)", "2026-12-13", "2026-12-15")
+        assm = ev("5th ASSM Annual Meeting (Saudi Society of Sleep Medicine)", "2027-12-02", "2027-12-04")
+        lista, rel, vistos = [dict(fssm), dict(assm)], [], set()
+        for novo in (ev("Asian Sleep Research Society Congress", "2026-12-03", "2026-12-05"), fssm,
+                     ev("Sleep Europe Congress", "2027-02-19", "2027-02-22"), ev("Congreso Latinoamericano de Sueño", "2027-04-15", "2027-04-16"),
+                     assm):
+            agenda.mesclar(lista, dict(novo), rel, True, vistos)
+        self.assertEqual(len(lista), 5)
+        self.assertFalse([r for r in rel if r.startswith("datas")], rel)
+        self.assertEqual(next(g for g in lista if "FSSM" in g["n"])["inicio"], "2026-12-13")
+
+    def test_curso_repetido_no_ano_e_serie_unica(self):
+        def ev(serie, n, ini, fim):
+            i, f = dt.date.fromisoformat(ini), dt.date.fromisoformat(fim)
+            return {"serie": serie, "n": n, "inicio": ini, "fim": fim, "d": agenda.fmt_d(i, f), "l": "Ann Arbor, EUA",
+                    "a": "Otologia", "tipo": "Curso", "brasil": False, "u": "https://x"}
+        tb = "Temporal Bone Dissection Course (University of Michigan)"
+        lista, rel, vistos = [ev("tb", tb, "2027-04-26", "2027-04-30"), ev("tb", tb, "2027-09-27", "2027-10-01")], [], set()
+        agenda.mesclar(lista, ev("tb", tb, "2027-04-26", "2027-04-30"), rel, True, vistos)
+        agenda.mesclar(lista, ev("tb", tb, "2027-10-04", "2027-10-08"), rel, True, vistos)   # o curso de setembro mudou
+        self.assertEqual(sorted(g["inicio"] for g in lista), ["2027-04-26", "2027-10-04"])
+        # Série de um evento só: duas datas no mesmo ano na página não fazem o evento oscilar.
+        lista, rel, vistos = [ev("cbo", "Congresso Brasileiro de ORL", "2027-11-18", "2027-11-20")], [], set()
+        agenda.mesclar(lista, ev("cbo", "57º Congresso Brasileiro de ORL", "2027-11-17", "2027-11-20"), rel, False, vistos)
+        agenda.mesclar(lista, ev("cbo", "Curso pré-congresso", "2027-11-16", "2027-11-16"), rel, False, vistos)
+        self.assertEqual([(g["inicio"], g["fim"]) for g in lista], [("2027-11-17", "2027-11-20")])
+        self.assertEqual(len(rel), 1)
+
     def test_fontes_reais_bem_formadas(self):
         fontes = json.loads((RAIZ / "config/agenda_fontes.json").read_text())
         ids = [s["id"] for s in fontes["series"]]

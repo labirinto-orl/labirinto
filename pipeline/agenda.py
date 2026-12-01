@@ -181,25 +181,46 @@ def evento(ed: dict, serie: dict, url: str) -> dict:
             "l": local[:80], "a": serie["a"], "tipo": tipo, "brasil": brasil, "u": url, "serie": serie["id"]}
 
 
-def mesclar(agenda: list[dict], novo: dict, relatorio: list[str]) -> bool:
-    """Acrescenta a edição, ou corrige datas e local de uma já conhecida (mesma série e ano). True se mudou algo."""
-    ano = novo["inicio"][:4]
-    for g in agenda:
-        mesma_serie = g.get("serie") == novo["serie"] and g["inicio"][:4] == ano
-        mesmo_evento = abs((dt.date.fromisoformat(g["inicio"]) - dt.date.fromisoformat(novo["inicio"])).days) <= 3 and parecido(g["n"], novo["n"])
-        if mesma_serie or mesmo_evento:
-            if mesma_serie and (g["inicio"], g["fim"]) != (novo["inicio"], novo["fim"]):
-                relatorio.append(f"datas atualizadas: {g['n']} ({g['d']} → {novo['d']})")
-                g.update({k: novo[k] for k in ("inicio", "fim", "d")})
-                return True
-            if mesma_serie and "a confirmar" in g.get("l", "") and "a confirmar" not in novo["l"]:
-                relatorio.append(f"local confirmado: {g['n']} → {novo['l']}")
-                g["l"] = novo["l"]
-                return True
-            return False
-    agenda.append(novo)
-    relatorio.append(f"novo: {novo['n']} ({novo['d']} {novo['inicio'][:4]}, {novo['l']})")
-    return True
+def mesclar(agenda: list[dict], novo: dict, relatorio: list[str], varios: bool = False, vistos: set[int] | None = None) -> bool:
+    """Acrescenta a edição, ou corrige datas e local de uma já conhecida. True se mudou algo.
+
+    Mesma edição: mesma série e mesmo ano (numa fonte com vários eventos, como cursos que se repetem ou uma lista de
+    congressos, também nome parecido), ou datas a até 3 dias com nome parecido. Entre as candidatas, vale a de data
+    mais próxima, e cada evento conhecido é conferido uma vez por execução (assim duas edições da mesma página
+    nunca disputam o mesmo evento).
+    """
+    vistos = set() if vistos is None else vistos
+    ano, ini = novo["inicio"][:4], dt.date.fromisoformat(novo["inicio"])
+
+    def distancia(g: dict) -> int:
+        return abs((dt.date.fromisoformat(g["inicio"]) - ini).days)
+
+    def candidato(g: dict) -> bool:
+        nome = parecido(g["n"], novo["n"])
+        mesma_serie = g.get("serie") == novo["serie"] and g["inicio"][:4] == ano and (nome or not varios)
+        return mesma_serie or (distancia(g) <= 3 and nome)
+
+    candidatos = [g for g in agenda if candidato(g)]
+    if not candidatos:
+        agenda.append(novo)
+        vistos.add(id(novo))
+        relatorio.append(f"novo: {novo['n']} ({novo['d']} {novo['inicio'][:4]}, {novo['l']})")
+        return True
+    g = min(candidatos, key=distancia)
+    if id(g) in vistos:
+        return False
+    vistos.add(id(g))
+    if g.get("serie") != novo["serie"]:
+        return False  # o mesmo evento achado por outra fonte: fica como está
+    if (g["inicio"], g["fim"]) != (novo["inicio"], novo["fim"]):
+        relatorio.append(f"datas atualizadas: {g['n']} ({g['d']} → {novo['d']})")
+        g.update({k: novo[k] for k in ("inicio", "fim", "d")})
+        return True
+    if "a confirmar" in g.get("l", "") and "a confirmar" not in novo["l"]:
+        relatorio.append(f"local confirmado: {g['n']} → {novo['l']}")
+        g["l"] = novo["l"]
+        return True
+    return False
 
 
 def perguntar(modelo: str, pedido: str, url: str, texto: str) -> list[dict]:
@@ -218,6 +239,7 @@ def main(argv=None):
     modelo = config("site")["modelos"]["triagem"]
     cache: dict[str, str | None] = {}
     relatorio, situacao, mudou = [], [], False
+    vistos: set[int] = set()   # eventos já conferidos nesta execução
 
     def pagina(url):
         if url not in cache:
@@ -240,7 +262,7 @@ def main(argv=None):
                         log(f"Agenda: {serie['id']}: descartado {ed.get('nome')!r} ({motivo})")
                         continue
                     achou += 1
-                    mudou |= mesclar(agenda, evento(ed, serie, url), relatorio)
+                    mudou |= mesclar(agenda, evento(ed, serie, url), relatorio, serie.get("varios", False), vistos)
             situacao.append((serie["nome"], "página inacessível" if not lidas else (f"{achou} edição(ões) conferida(s)" if achou else "sem datas novas")))
 
         for d in fontes.get("descobrir", []):
@@ -259,7 +281,7 @@ def main(argv=None):
                 achou += 1
                 serie = {"id": f"{d['prefixo']}-{slug(' '.join(sorted(palavras_nome(ed['nome']))) or ed['nome'], 40)}", "a": d["a"],
                          "brasil": d.get("brasil", False), "tipo": ed.get("tipo")}
-                mudou |= mesclar(agenda, evento(ed, serie, d["url"]), relatorio)
+                mudou |= mesclar(agenda, evento(ed, serie, d["url"]), relatorio, True, vistos)
             situacao.append((d["url"], f"{achou} evento(s) conferido(s)"))
     except claude.ErroFatal as e:
         raise SystemExit(f"Agenda não atualizada: {e}")
