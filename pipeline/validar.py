@@ -93,6 +93,22 @@ def termos_proibidos(textos: list[str], glossario: dict) -> list[str]:
     return achados
 
 
+def tamanho_tolerado(m: dict) -> bool:
+    """Estouros pequenos de tamanho (até 15% ou 3 palavras além do limite). Usado só como última chance,
+    depois das 3 tentativas, para não perder um bom estudo por uma palavra a mais num rótulo."""
+    def cabe(texto: str, limite: int) -> bool:
+        return palavras(texto) <= limite + max(3, -(-limite * 15 // 100))
+    if not all(cabe(str(m.get(c, "")), LIMITES[c]) for c in ["t", "o", "s30", "q", "c", "p"]):
+        return False
+    if not all(cabe(r, LIMITES["r_item"]) for r in m.get("r", [])):
+        return False
+    for k in m.get("k", []):
+        valor, rotulo = (k["valor"], k["rotulo"]) if isinstance(k, dict) else k
+        if not (cabe(valor, LIMITES["k_valor"]) and cabe(rotulo, LIMITES["k_rotulo"])):
+            return False
+    return True
+
+
 def validar_materia(m: dict, fonte: str, glossario: dict, checar_tamanho: bool = True) -> list[str]:
     problemas = []
     for campo in ["t", "o", "ev", "s30", "q", "c", "p"]:

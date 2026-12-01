@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from . import claude, fontes_externas as fx, prompts
 from .util import log, slug
-from .validar import numeros_sem_fonte, validar_materia
+from .validar import numeros_sem_fonte, tamanho_tolerado, validar_materia
 
 
 def _fonte(reg: dict) -> str:
@@ -15,12 +15,18 @@ def escrever(reg: dict, area: dict, glossario: dict, modelos: dict) -> tuple[dic
     sistema = prompts.sistema_redacao(glossario)
     problemas: list[str] = []
     materia = None
+    quase: list[dict] = []   # versões só com tamanho um pouco acima do limite (números e termos conferidos)
     for tentativa in range(3):
         materia = claude.chamar(modelos["redacao"], sistema, prompts.usuario_redacao(reg, area, problemas or None), prompts.ESQUEMA_MATERIA)
         problemas = validar_materia(materia, _fonte(reg), glossario)
         if not problemas:
             break
         log(f"PMID {reg['pmid']}: tentativa {tentativa + 1} recusada: {problemas}")
+        if not validar_materia(materia, _fonte(reg), glossario, checar_tamanho=False) and tamanho_tolerado(materia):
+            quase.append(materia)
+    if problemas and quase:
+        materia, problemas = quase[-1], []
+        log(f"PMID {reg['pmid']}: aceita a última versão com texto um pouco acima do limite de tamanho")
     if problemas:
         return None, problemas
 

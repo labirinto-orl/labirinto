@@ -256,6 +256,42 @@ class TestSaude(unittest.TestCase):
         self.assertEqual(saude.checar_agenda(dt.date(2028, 1, 1))[0][0][0], "agenda")
 
 
+class TestTolerancia(unittest.TestCase):
+    def preparar(self, mexer):
+        from pipeline import prompts, redacao
+        from tests.test_pipeline import claude_falso, registros
+        reg = next(r for r in registros() if r["original"] == "43032763")
+        base = claude_falso("m", "", "betahistine", prompts.ESQUEMA_MATERIA)
+        ruim = mexer(json.loads(json.dumps(base)))
+        def chamar(modelo, sistema, usuario, esquema, max_tokens=4000):
+            return json.loads(usuario.split("Matéria a revisar:\n", 1)[1]) if "Matéria a revisar:" in usuario else json.loads(json.dumps(ruim))
+        glossario = json.loads((RAIZ / "config/glossario.json").read_text())
+        area = json.loads((RAIZ / "config/areas.json").read_text())[0]
+        with mock.patch.object(claude, "chamar", chamar), redirect_stdout(io.StringIO()):
+            return redacao.escrever(reg, area, glossario, {"redacao": "r", "revisao": "r"})
+
+    def test_rotulo_um_pouco_longo_nao_derruba_o_estudo(self):
+        def mexer(m):
+            m["k"][0]["rotulo"] = "redução da tontura residual em pacientes adultos depois do tratamento"   # 10 palavras (limite 8)
+            return m
+        materia, problemas = self.preparar(mexer)
+        self.assertIsNotNone(materia)
+        self.assertEqual(problemas, [])
+
+    def test_numero_inventado_continua_derrubando(self):
+        def mexer(m):
+            m["o"] = m["o"] + " Em 98765 pacientes."
+            return m
+        materia, problemas = self.preparar(mexer)
+        self.assertIsNone(materia)
+
+    def test_estouro_grande_continua_derrubando(self):
+        def mexer(m):
+            m["k"][0]["rotulo"] = " ".join(["palavra"] * 14)
+            return m
+        self.assertIsNone(self.preparar(mexer)[0])
+
+
 class TestEstado(unittest.TestCase):
     def test_site_publica_estado_para_a_verificacao(self):
         import sys
