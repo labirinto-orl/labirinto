@@ -1,0 +1,508 @@
+{
+  "num": 3,
+  "id": "2026-W51",
+  "data": "2026-12-14",
+  "janela": "06/12 a 13/12",
+  "periodo": {
+    "inicio": "2026-12-06",
+    "fim": "2026-12-13"
+  },
+  "essencial": [
+    "A American Rhinologic Society publicou declaração de especialistas sobre RSCcPN: sete de oito declarações alcançaram consenso Delphi modificado sobre diagnóstico e papel da cirurgia na era dos imunobiológicos.",
+    "Em ensaio clínico randomizado aberto com 120 crianças, furoato de fluticasona nasal associou-se a maior melhora auditiva que conduta expectante na otite média com efusão aos três meses.",
+    "Quimioterapia adjuvante não mostrou benefício de sobrevida em carcinoma epidermoide de orofaringe HPV+ com extensão extranodal, em coortes retrospectivas; sem consenso sobre antibióticos de rotina após TORS."
+  ],
+  "leads": {
+    "Otologia e audiologia": "Momento da ativação do implante coclear: complicações, reconhecimento de fala e necessidade de consultas de programação.",
+    "Rinologia": "Consenso sobre RSCcPN, estabilização septal após septoplastia, imunobiológicos e sintomas nasossinusais, e modulador de CFTR na fibrose cística.",
+    "Cabeça e pescoço": "Protocolo de emergência para hemorragia após cirurgia robótica transoral e quimioterapia adjuvante em carcinoma de orofaringe HPV+ com extensão extranodal.",
+    "Otorrinopediatria": "Corticosteroide tópico nasal versus conduta expectante na audição de crianças com otite média com efusão.",
+    "Medicina do sono": "Melhora precoce da sonolência com CPAP e risco cardiovascular a longo prazo em pacientes aderentes com apneia obstrutiva do sono.",
+    "Cirurgia plástica da face": "Configuração vertical ou horizontal do enxerto de extensão septal na rotação da ponta nasal e nos desfechos autorreferidos em rinoplastia primária."
+  },
+  "itens": [
+    {
+      "id": "ativacao-precoce-do-implante-coclear-tipicamente-1-dia",
+      "sec": "oto",
+      "j": "Otology & neurotology : official publication of the American Otological Society, American Neurotology Society [and] European Academy of Otology and Neurotology",
+      "pub": "2026-12-09",
+      "ev": "Coorte retrospectiva",
+      "tier": 3,
+      "muda": "disc",
+      "o": "Ativação precoce do implante coclear: sem mais complicações e com menos consultas de programação",
+      "t": "Ativação precoce do implante coclear (tipicamente 1 dia) não se associou a mais complicações e exigiu menos consultas de programação em 983 pacientes",
+      "k": [
+        [
+          "983 pacientes",
+          "Crianças e adultos implantados entre 2017 e 2023"
+        ],
+        [
+          "p > 0,05",
+          "Diferença nas complicações pós-operatórias entre os grupos"
+        ],
+        [
+          "p < 0,0001",
+          "Menos consultas de programação na ativação precoce"
+        ]
+      ],
+      "s30": "Coorte retrospectiva de 983 crianças e adultos submetidos a implante coclear em centro acadêmico terciário comparou ativação precoce (tipicamente 1 dia) e tardia (cerca de 4 semanas). A ativação precoce não se associou a mais complicações (todos p > 0,05) e o reconhecimento de fala foi semelhante às 2 e 10 semanas. Houve menos consultas de programação (p < 0,0001). A principal ressalva é o desenho retrospectivo, com desfechos de curto prazo.",
+      "q": "A ativação precoce do implante coclear é segura e produz resultados audiológicos comparáveis aos da ativação tardia, com ganho de eficiência clínica?",
+      "f": {
+        "pop": "983 pacientes pediátricos e adultos submetidos a implante coclear entre 2017 e 2023 em centro acadêmico terciário.",
+        "des": "Coorte retrospectiva.",
+        "int": "Ativação precoce (tipicamente 1 dia de pós-operatório) vs. ativação tardia (cerca de 4 semanas de pós-operatório).",
+        "desf": "Complicações médicas pós-operatórias, reconhecimento de fala, impedância dos eletrodos, níveis de estimulação superior (C-levels), força do ímã e número de consultas de programação.",
+        "lim": "Desenho retrospectivo, realizado em centro acadêmico terciário, com comparação de desfechos audiológicos apenas de curto prazo (2 e 10 semanas após a ativação).",
+        "coi": "Não informado no resumo do artigo."
+      },
+      "r": [
+        "Complicações pós-operatórias (infecção, hematoma, vertigem, disgeusia e dor): sem aumento de risco com a ativação precoce (todos p > 0,05).",
+        "Reconhecimento de fala: melhora significativa ao longo do tempo nos dois grupos (p < 0,0001), sem diferença significativa entre os grupos às 2 e 10 semanas após a ativação.",
+        "Impedância dos eletrodos: menor na ativação inicial no grupo precoce (p < 0,0001), com convergência entre os grupos ao longo do tempo.",
+        "Força do ímã e C-levels: comparáveis entre os grupos.",
+        "Número de consultas de programação no período inicial: redução significativa com a ativação precoce (p < 0,0001)."
+      ],
+      "c": "Evidência de nível moderado a baixo: coorte retrospectiva com amostra ampla, mas sem randomização e com seguimento audiológico curto. Mostra associações e não permite afirmar causalidade nem desempenho a longo prazo.",
+      "p": "O estudo sustenta que a ativação precoce pode ser discutida pelas equipes de implante coclear como alternativa, a depender do protocolo e da estrutura de cada serviço. Antes de mudar rotinas, convém aguardar estudos prospectivos e dados de resultados em prazos maiores.",
+      "doi": "10.1097/MAO.0000000000005137",
+      "pmid": "43170208",
+      "nota": 60.0,
+      "desenho": "retrospectivo"
+    },
+    {
+      "id": "declaracao-de-especialistas-da-american-rhinologic",
+      "sec": "rino",
+      "j": "International forum of allergy & rhinology",
+      "pub": "2026-12-09",
+      "ev": "Consenso Delphi modificado (declaração de prática de especialistas)",
+      "tier": 4,
+      "muda": "disc",
+      "o": "Painel da ARS: sete de oito declarações sobre diagnóstico e cirurgia na RSCcPN alcançaram consenso.",
+      "t": "Declaração de especialistas da American Rhinologic Society sobre RSCcPN: sete de oito declarações alcançaram consenso Delphi sobre diagnóstico e papel da cirurgia na era dos imunobiológicos",
+      "k": [
+        [
+          "8 declarações",
+          "Elaboradas pelo método Delphi modificado"
+        ],
+        [
+          "7 de 8",
+          "Declarações que alcançaram consenso"
+        ],
+        [
+          "1 de 8",
+          "Declaração sem consenso"
+        ]
+      ],
+      "s30": "A American Rhinologic Society elaborou uma declaração de prática de especialistas sobre diagnóstico e manejo cirúrgico da rinossinusite crônica com pólipos nasais (RSCcPN). Pelo método Delphi modificado, foram formuladas oito declarações sobre diagnóstico, investigação e papel da cirurgia na era dos imunobiléricos. Sete alcançaram consenso e uma não. O resumo não detalha o conteúdo das declarações. Trata-se de opinião estruturada de especialistas, e foram apontadas lacunas para pesquisas futuras.",
+      "q": "O que especialistas da American Rhinologic Society consideram consensual sobre a investigação diagnóstica e o papel da cirurgia na RSCcPN na era dos imunobiológicos?",
+      "f": {
+        "pop": "Tema: pacientes com rinossinusite crônica com pólipos nasais (RSCcPN); o resumo não descreve os participantes do painel.",
+        "des": "Consenso Delphi modificado, seguindo a metodologia previamente publicada pela ARS, com revisão da evidência de apoio.",
+        "int": "Não se aplica; foram avaliadas oito declarações sobre avaliação diagnóstica antes do início do tratamento, decisão compartilhada, papel da cirurgia, uso otimizado de cirurgia e imunobiológicos e otimização da terapia tópica antes do tratamento sistêmico.",
+        "desf": "Obtenção de consenso em cada uma das oito declarações.",
+        "lim": "Consenso de especialistas não substitui ensaios clínicos; o resumo não informa o nível de evidência de cada declaração nem o número de participantes do painel.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Foram elaboradas oito declarações sobre diagnóstico, investigação e papel da cirurgia na era dos imunobiológicos.",
+        "Sete das oito declarações alcançaram consenso.",
+        "Uma declaração não alcançou consenso.",
+        "Os autores destacam lacunas que exigem pesquisas futuras."
+      ],
+      "c": "A confiança é limitada: trata-se de consenso de especialistas, forma de evidência de menor força que ensaios clínicos ou metanálises. O resumo não informa o conteúdo das declarações nem o grau de concordância em cada uma.",
+      "p": "O documento pode subsidiar a discussão sobre investigação, decisão compartilhada, cirurgia, imunobiológicos e terapia tópica na RSCcPN. Por ser consenso norte-americano, seu uso no Brasil depende da leitura do texto completo e da disponibilidade local e da cobertura dos imunobiológicos.",
+      "doi": "10.1002/alr.70306",
+      "pmid": "43159208",
+      "nota": 86.5,
+      "desenho": "diretriz"
+    },
+    {
+      "id": "metanalise-em-rede-tecnicas-de-estabilizacao-septal",
+      "sec": "rino",
+      "j": "The Laryngoscope",
+      "pub": "2026-12-11",
+      "ev": "Revisão sistemática com metanálise em rede (efeitos aleatórios) de estudos randomizados e comparativos",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Alternativas ao tamponamento não absorvível reduziram a dor pós-septoplastia em metanálise em rede de 87 estudos.",
+      "t": "Metanálise em rede: técnicas de estabilização septal que preservam a via aérea reduzem a dor pós-septoplastia em comparação ao tamponamento não absorvível",
+      "k": [
+        [
+          "87 estudos",
+          "Incluídos na metanálise em rede"
+        ],
+        [
+          "9.773 pacientes",
+          "Total de pacientes analisados"
+        ],
+        [
+          "Sem superioridade clara",
+          "Perfuração septal entre as intervenções"
+        ]
+      ],
+      "s30": "Metanálise em rede de 87 estudos, com 9.773 pacientes submetidos a septoplastia, comparou tamponamento e técnicas de estabilização septal. Várias alternativas reduziram a dor em relação ao tamponamento não absorvível; a sutura transeptal associou-se a menores escores de cefaleia e de distúrbio do sono, e os splints, a menores escores de distúrbio do sono. Sinequias diminuíram com splints/retentores e sutura transeptal. Os intervalos de predição indicaram incerteza considerável entre contextos.",
+      "q": "Quais técnicas de tamponamento ou estabilização septal após septoplastia oferecem o melhor equilíbrio entre conforto do paciente e prevenção de complicações?",
+      "f": {
+        "pop": "Pacientes submetidos a septoplastia, em 87 estudos randomizados e comparativos (9.773 pacientes)",
+        "des": "Revisão sistemática com metanálise em rede de efeitos aleatórios; buscas em PubMed, Embase, MEDLINE, Scopus, Cochrane Library e Google Scholar até maio de 2026",
+        "int": "Tamponamento não absorvível, tamponamento absorvível, splint/clipe/retentor, sutura transeptal, cola de fibrina, drenagem por pressão negativa, ausência de tamponamento ou estabilização e técnicas combinadas",
+        "desf": "Desfechos hemostáticos, relacionados à cicatrização e centrados no paciente; o resumo não define um desfecho primário único",
+        "lim": "Os intervalos de predição indicaram incerteza considerável entre contextos, e as estimativas de hematoma foram interpretadas com cautela por haver poucos eventos",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Dor: várias estratégias alternativas reduziram significativamente a dor pós-operatória em comparação ao tamponamento não absorvível.",
+        "Cefaleia e distúrbio do sono: a sutura transeptal associou-se a menores escores de cefaleia e de distúrbio do sono; a estabilização com splint associou-se a menores escores de distúrbio do sono.",
+        "Sangramento: o tamponamento absorvível e os splints/retentores tiveram perfil favorável para sangramento clinicamente significativo, e a cola de fibrina, para sangramento geral.",
+        "Sinequia/aderência: houve redução com splints/retentores e com sutura transeptal.",
+        "Perfuração septal e hematoma: nenhuma intervenção mostrou superioridade clara para perfuração septal; as estimativas de hematoma foram interpretadas com cautela pela escassez de eventos."
+      ],
+      "c": "Evidência de nível intermediário: a metanálise em rede é ampla, mas inclui estudos comparativos além de randomizados, e os intervalos de predição indicam incerteza considerável entre contextos. Os dados de hematoma são esparsos.",
+      "p": "O estudo sustenta a discussão de alternativas que preservam a via aérea em vez do tamponamento oclusivo não absorvível de rotina, sobretudo pelo conforto. Disponibilidade e custo dos dispositivos no Brasil devem ser considerados; a escolha segue o julgamento do cirurgião.",
+      "doi": "10.1002/lary.71104",
+      "pmid": "43173155",
+      "nota": 76.0,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "imunobiologicos-melhoram-todos-os-cinco-dominios",
+      "sec": "rino",
+      "j": "International forum of allergy & rhinology",
+      "pub": "2026-12-09",
+      "ev": "Revisão sistemática com metanálise de ensaios clínicos randomizados e análises secundárias",
+      "tier": 0,
+      "muda": "disc",
+      "o": "Imunobiológicos melhoraram os cinco domínios do SNOT-22; domínio nasal: -1,19 vs. placebo em 52 semanas.",
+      "t": "Imunobiológicos melhoram todos os cinco domínios do SNOT-22 em RSCcPN em relação ao placebo, com benefício mantido de 24-28 a 52 semanas em metanálise",
+      "k": [
+        [
+          "LSMD -0,82",
+          "Domínio nasal vs. placebo em 24-28 semanas"
+        ],
+        [
+          "LSMD -1,19",
+          "Domínio nasal vs. placebo em 52 semanas"
+        ],
+        [
+          "LSMD -0,59",
+          "Domínio auricular/facial vs. placebo em 24-28 semanas"
+        ]
+      ],
+      "s30": "Revisão sistemática com metanálise de ensaios clínicos randomizados e análises secundárias em RSCcPN avaliou o efeito de imunobiológicos vs. placebo nos cinco domínios do SNOT-22, padronizados para escala de 0 a 5. Houve melhora em todos os domínios em 24-28 e 52 semanas; no nasal, diferença de -0,82 e -1,19, respectivamente. As estimativas de 52 semanas tiveram intervalos de confiança mais amplos. O resumo não detalha número de estudos nem heterogeneidade.",
+      "q": "Os imunobiológicos melhoram a carga de qualidade de vida relacionada à saúde em cada domínio do SNOT-22 na RSCcPN, a curto e a longo prazo?",
+      "f": {
+        "pop": "Pacientes com rinossinusite crônica com pólipos nasais (RSCcPN) incluídos em ensaios clínicos randomizados e análises secundárias que relataram desfechos por domínio do SNOT-22.",
+        "des": "Revisão sistemática com metanálise de ensaios clínicos randomizados e análises secundárias; escores padronizados para escala de 0 a 5 e agrupados como diferenças médias de mínimos quadrados (LSMD) vs. placebo.",
+        "int": "Terapia com imunobiológicos vs. placebo.",
+        "desf": "Variação em relação ao basal nos domínios nasal, sono, função, emoção e auricular/facial do SNOT-22 em 24-28 e 52 semanas.",
+        "lim": "O resumo não informa número de estudos, imunobiológicos incluídos nem heterogeneidade; a inclusão de análises secundárias e a padronização das escalas podem limitar a interpretação, e os intervalos de confiança em 52 semanas são mais amplos.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Domínio nasal: LSMD -0,82 (IC 95%: -1,20 a -0,44) em 24-28 semanas e -1,19 (IC 95%: -1,73 a -0,64) em 52 semanas.",
+        "Domínio do sono: LSMD -0,80 (IC 95%: -0,96 a -0,64) em 24-28 semanas e -0,94 (IC 95%: -1,24 a -0,65) em 52 semanas.",
+        "Domínio da função: LSMD -0,72 (IC 95%: -0,86 a -0,57) em 24-28 semanas e -0,77 (IC 95%: -1,10 a -0,44) em 52 semanas.",
+        "Domínio da emoção: LSMD -0,64 (IC 95%: -0,77 a -0,52) em 24-28 semanas e -0,65 (IC 95%: -1,09 a -0,21) em 52 semanas.",
+        "Domínio auricular/facial: LSMD -0,59 (IC 95%: -0,69 a -0,49) em 24-28 semanas e -0,71 (IC 95%: -1,15 a -0,27) em 52 semanas."
+      ],
+      "c": "A base em ensaios clínicos randomizados favorece a consistência do achado entre domínios e tempos. Porém, o resumo não informa número de estudos, fármacos incluídos nem heterogeneidade, há análises secundárias na amostra e os intervalos em 52 semanas são amplos.",
+      "p": "O estudo sustenta que o benefício dos imunobiológicos na RSCcPN vai além do sintoma nasal, alcançando sono, função, emoção e região auricular/facial. Pode subsidiar discussões sobre expectativas de resposta; no Brasil, o acesso depende de registro na Anvisa e cobertura, não abordados no resumo.",
+      "doi": "10.1002/alr.70315",
+      "pmid": "43159168",
+      "nota": 70.0,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "elexacaftor-tezacaftor-ivacaftor-na-fibrose-cistica-se",
+      "sec": "rino",
+      "j": "International forum of allergy & rhinology",
+      "pub": "2026-12-10",
+      "ev": "Revisão sistemática com síntese sem metanálise (PRISMA 2020 e SWiM)",
+      "tier": 4,
+      "muda": "disc",
+      "o": "ETI: melhora de sintomas e tomografia; RR 0,43 para cirurgia em um estudo, evidência muito incerta",
+      "t": "Elexacaftor-tezacaftor-ivacaftor na fibrose cística se associa a melhora de sintomas e tomografia nasossinusais; efeito sobre cirurgia é incerto",
+      "k": [
+        [
+          "RR 0,43",
+          "Risco de cirurgia em 4 anos"
+        ],
+        [
+          "0,37 para 0,07",
+          "Cirurgias por paciente-ano em uma coorte"
+        ],
+        [
+          "4,5 a 13,7 pontos",
+          "Queda do SNOT-22 em cinco coortes adultas"
+        ]
+      ],
+      "s30": "Revisão sistemática de 33 relatos (27 coortes) sobre elexacaftor-tezacaftor-ivacaftor (ETI) em fibrose cística. Os sintomas melhoraram em todas as 17 coortes com ETI, o SNOT-22 caiu 4,5 a 13,7 pontos em cinco coortes adultas e a tomografia melhorou em todas as 12 que a mediram. Em estudo pareado, a cirurgia em 4 anos foi 1,63% vs. 3,75% (RR 0,43). A certeza foi baixa para tomografia e muito baixa para os demais desfechos.",
+      "q": "Em pessoas com fibrose cística, o ETI melhora a rinossinusite crônica e reduz a necessidade de cirurgia endoscópica nasossinusal?",
+      "f": {
+        "pop": "Pessoas com fibrose cística tratadas com ETI; 33 relatos (27 coortes)",
+        "des": "Revisão sistemática com síntese sem metanálise (PRISMA 2020 e SWiM); busca no PubMed, Web of Science, Scopus e Cochrane Library; risco de viés avaliado por NHLBI e ROBINS-I; certeza por GRADE",
+        "int": "Elexacaftor-tezacaftor-ivacaftor (ETI)",
+        "desf": "Desfechos nasossinusais após ETI, em particular a necessidade de cirurgia endoscópica nasossinusal; o resumo não define um desfecho primário único",
+        "lim": "Heterogeneidade de desenhos, desfechos e seguimento impediu a metanálise; certeza baixa para tomografia e muito baixa para os demais desfechos; poucos estudos comparativos sobre cirurgia",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Cirurgia: de três estudos comparativos, dois mostraram menos operações após ETI e um, aumento impreciso de cirurgia de revisão.",
+        "Em uma coorte, a cirurgia caiu de 0,37 para 0,07 procedimentos por paciente-ano.",
+        "Em estudo de base de dados com pareamento por escore de propensão, a frequência de cirurgia endoscópica em 4 anos foi 1,63% com ETI vs. 3,75% sem modulador (RR 0,43; IC 95%: 0,33 a 0,56).",
+        "Os sintomas melhoraram nas 17 coortes com ETI; o SNOT-22 caiu 4,5 a 13,7 pontos em cinco coortes adultas, com IC 95%. Os escores de tomografia melhoraram nas 12 coortes que os mediram.",
+        "Os achados microbiológicos foram mistos; o uso de antibióticos diminuiu nas quatro coortes com dados antes e depois."
+      ],
+      "c": "A certeza foi baixa para tomografia e muito baixa para os demais desfechos, incluindo cirurgia. Predominam coortes heterogêneas, e a menor necessidade de cirurgia é um sinal, não uma conclusão firme.",
+      "p": "Os achados sustentam melhora consistente dos sintomas e da tomografia associada ao ETI na fibrose cística, mas não permitem presumir que a cirurgia endoscópica nasossinusal deixe de ser necessária. Faltam comparações de longo prazo com pacientes sem acesso ao ETI.",
+      "doi": "10.1002/alr.70317",
+      "pmid": "43165234",
+      "nota": 62.0,
+      "desenho": "outro"
+    },
+    {
+      "id": "consenso-delphi-internacional-propoe-o-protocolo-blade",
+      "sec": "cp",
+      "j": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
+      "pub": "2026-12-07",
+      "ev": "Consenso Delphi modificado e acelerado",
+      "tier": 4,
+      "muda": "disc",
+      "o": "Consenso Delphi com 33 cirurgiões propõe o protocolo BLADE para hemorragia pós-TORS",
+      "t": "Consenso Delphi internacional propõe o protocolo BLADE para manejo de emergência da hemorragia após cirurgia robótica transoral (TORS), sem consenso sobre antibióticos de rotina",
+      "k": [
+        [
+          "33 cirurgiões",
+          "Painel de cirurgiões de TORS de alto volume"
+        ],
+        [
+          "11 países",
+          "Representados em 5 continentes"
+        ],
+        [
+          "≥ 80%",
+          "Concordância exigida para definir consenso"
+        ]
+      ],
+      "s30": "Um painel de 33 cirurgiões de TORS de alto volume, de 11 países, participou de um processo Delphi modificado e acelerado, com três rodadas anônimas em três semanas. Houve consenso em avaliação, via aérea, hemostasia e escalonamento, o que originou o protocolo BLADE. Antibióticos de rotina não atingiram consenso. A principal ressalva é que se trata de opinião de especialistas, ainda sem avaliação prospectiva.",
+      "q": "Qual é a conduta de emergência consensual, segundo cirurgiões experientes, para a hemorragia após cirurgia robótica transoral (TORS)?",
+      "f": {
+        "pop": "33 cirurgiões de TORS de alto volume, de 11 países em 5 continentes.",
+        "des": "Consenso Delphi modificado e acelerado, com três rodadas de votação anônima em três semanas.",
+        "int": "Não se aplica intervenção; as questões abordaram avaliação, manejo clínico, manejo da via aérea, manejo cirúrgico e estratégias intervencionistas.",
+        "desf": "Consenso, definido como concordância de ≥ 80% dos painelistas na mesma opção de resposta.",
+        "lim": "Baseia-se em opinião de especialistas; os autores indicam a necessidade de avaliação multidisciplinar e prospectiva antes de implementação mais ampla.",
+        "coi": "Não informado no resumo do artigo."
+      },
+      "r": [
+        "Houve consenso nos domínios de avaliação, manejo da via aérea, hemostasia e escalonamento.",
+        "Internação, avaliação urgente pelo otorrinolaringologista, ressuscitação, ácido tranexâmico intravenoso e correção de coagulopatia foram incorporados ao protocolo, com algumas intervenções designadas para consideração, e não para aplicação universal.",
+        "Via aérea: intubação endotraqueal quando necessária e traqueostomia se a intubação não fosse possível ou se houvesse necessidade de proteção prolongada da via aérea.",
+        "A hemostasia transoral foi a abordagem cirúrgica inicial consensual; na falha, o escalonamento previu ligadura vascular ou radiologia intervencionista conforme ligadura profilática prévia, com angiotomografia após falha do controle transoral.",
+        "Antibióticos de rotina não atingiram consenso."
+      ],
+      "c": "Evidência de baixo nível: baseia-se em opinião de cirurgiões experientes, sem desfechos clínicos avaliados. Serve como estrutura de conduta, mas o protocolo ainda carece de validação prospectiva.",
+      "p": "O estudo oferece um roteiro de consenso para equipes que realizam TORS, sem demonstrar benefício clínico. Pode embasar a discussão institucional, adaptada à disponibilidade local de radiologia intervencionista e angiotomografia, até que haja validação prospectiva.",
+      "doi": "10.1007/s00405-026-10762-3",
+      "pmid": "43149817",
+      "nota": 77.0,
+      "desenho": "consenso"
+    },
+    {
+      "id": "quimioterapia-adjuvante-nao-mostra-beneficio",
+      "sec": "cp",
+      "j": "Otolaryngology--head and neck surgery : official journal of American Academy of Otolaryngology-Head and Neck Surgery",
+      "pub": "2026-12-10",
+      "ev": "Revisão sistemática de coortes retrospectivas",
+      "tier": 4,
+      "muda": "disc",
+      "o": "Quase todos os estudos sobre extensão extranodal não encontraram ganho de sobrevida com quimioterapia adjuvante",
+      "t": "Quimioterapia adjuvante não mostra benefício de sobrevida em carcinoma epidermoide de orofaringe HPV+ com extensão extranodal: revisão sistemática de coortes retrospectivas",
+      "k": [
+        [
+          "13",
+          "Coortes retrospectivas incluídas na revisão"
+        ],
+        [
+          "9 de 13",
+          "Estudos baseados no NCDB (2009 a 2017)"
+        ],
+        [
+          "2 vs. 1",
+          "Sem benefício vs. com benefício, margem positiva"
+        ]
+      ],
+      "s30": "Revisão sistemática de 13 coortes retrospectivas, nove com dados do NCDB (2009 a 2017), comparou quimiorradioterapia adjuvante e radioterapia adjuvante em carcinoma epidermoide de orofaringe HPV+ com extensão extranodal e/ou margens cirúrgicas positivas. Quase todos os estudos não mostraram benefício de sobrevida com a quimioterapia na extensão extranodal, e dados limitados sugeriram maior toxicidade aguda. A principal ressalva é a análise repetida de coortes possivelmente sobrepostas do NCDB.",
+      "q": "A adição de quimioterapia à radioterapia adjuvante melhora os desfechos oncológicos em pacientes com carcinoma epidermoide de orofaringe HPV+ com extensão extranodal e/ou margens cirúrgicas positivas?",
+      "f": {
+        "pop": "Pacientes com carcinoma epidermoide de orofaringe HPV+ com extensão extranodal e/ou margens cirúrgicas positivas, em 13 coortes retrospectivas.",
+        "des": "Revisão sistemática (PubMed, Embase e Web of Science) conduzida segundo as diretrizes PRISMA; nove dos 13 estudos usaram o NCDB, com diagnósticos de 2009 a 2017.",
+        "int": "Quimiorradioterapia adjuvante vs. radioterapia adjuvante isolada.",
+        "desf": "Desfechos de sobrevida, comparando quimiorradioterapia adjuvante e radioterapia adjuvante.",
+        "lim": "Análise repetida de coortes possivelmente sobrepostas do NCDB; os estudos incluídos são retrospectivos e os dados comparativos de toxicidade são limitados.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Extensão extranodal: quase todos os estudos não encontraram benefício de sobrevida com quimiorradioterapia adjuvante em relação à radioterapia adjuvante.",
+        "Margem cirúrgica positiva isolada: 2 estudos não encontraram benefício e 1 relatou melhora da sobrevida global com quimiorradioterapia adjuvante.",
+        "Extensão extranodal e/ou margem positiva combinadas: sem vantagem de sobrevida consistente com quimiorradioterapia.",
+        "Toxicidade: dados comparativos limitados sugeriram maior toxicidade aguda com quimiorradioterapia adjuvante."
+      ],
+      "c": "A confiança é limitada: a revisão reúne apenas coortes retrospectivas, muitas delas do NCDB e possivelmente sobrepostas, o que permite inferir associação, e não causalidade. Os próprios autores defendem a realização de ensaios clínicos randomizados prospectivos.",
+      "p": "A revisão sugere que acrescentar quimioterapia à radioterapia adjuvante não tem benefício de sobrevida demonstrado nesse subgrupo, com possível maior toxicidade. A radioterapia isolada pode ser uma estratégia de desintensificação em pacientes adequadamente selecionados, mas faltam ensaios prospectivos que sustentem mudança de conduta.",
+      "doi": "10.1002/ohn.70543",
+      "pmid": "43164437",
+      "nota": 70.0,
+      "desenho": "metanalise"
+    },
+    {
+      "id": "furoato-de-fluticasona-intranasal-associou-se-a-maior",
+      "sec": "ped",
+      "j": "International journal of pediatric otorhinolaryngology",
+      "pub": "2026-12-08",
+      "ev": "Ensaio clínico randomizado unicêntrico, de grupos paralelos, aberto para participantes e cuidadores, com avaliação cega do desfecho",
+      "tier": 1,
+      "muda": "disc",
+      "o": "Limiar auditivo médio 5,6 dB menor aos três meses com fluticasona nasal vs. conduta expectante",
+      "t": "Furoato de fluticasona intranasal associou-se a maior melhora auditiva que conduta expectante em crianças com otite média com efusão, em ensaio aberto unicêntrico",
+      "k": [
+        [
+          "-5,6 dB",
+          "Diferença de PTA aos três meses (IC 95%: -7,9 a -3,3)"
+        ],
+        [
+          "6,1 dB",
+          "Diferença entre grupos na melhora desde o basal"
+        ],
+        [
+          "67,9% vs. 40,7%",
+          "Timpanograma tipo A aos três meses"
+        ]
+      ],
+      "s30": "Ensaio clínico randomizado unicêntrico e aberto, com 120 crianças de 3 a 12 anos com otite média com efusão, comparou seis semanas de furoato de fluticasona nasal (55 mcg/dia) com conduta expectante. Aos três meses, a média tonal (PTA) foi de 21,3 vs. 26,9 dB (diferença -5,6 dB; IC 95%: -7,9 a -3,3) e o timpanograma tipo A ocorreu em 67,9% vs. 40,7%. A ausência de placebo e o seguimento curto limitam a interpretação.",
+      "q": "Um curso de seis semanas de corticosteroide tópico nasal melhora os limiares auditivos e a função da orelha média, em comparação com conduta expectante, em crianças com otite média com efusão?",
+      "f": {
+        "pop": "120 crianças de 3 a 12 anos com otite média com efusão; 56 (corticosteroide) e 54 (conduta expectante) analisadas após perda de 10 crianças",
+        "des": "Ensaio clínico randomizado 1:1, de grupos paralelos, unicêntrico, aberto para participantes e cuidadores, com audiologistas cegos à alocação; avaliações no basal, em seis semanas e em três meses",
+        "int": "Furoato de fluticasona em spray nasal, uma vez ao dia, dose diária total de 55 mcg, por seis semanas (n = 60), vs. conduta expectante sem tratamento (n = 60)",
+        "desf": "Variação da média tonal (PTA) aos três meses; desfechos secundários: normalização timpanométrica e eventos adversos",
+        "lim": "Ausência de placebo (estudo aberto para participantes e cuidadores), centro único, seguimento curto e efeito maior que o de ensaios anteriores controlados por placebo; análises de subgrupos exploratórias",
+        "coi": "Os autores declaram ausência de conflitos de interesse e de financiamento externo."
+      },
+      "r": [
+        "PTA aos três meses: 21,3 ± 5,8 dB no grupo corticosteroide vs. 26,9 ± 6,5 dB na conduta expectante (diferença média -5,6 dB; IC 95%: -7,9 a -3,3; p < 0,001).",
+        "Melhora média desde o basal: 10,1 ± 4,6 dB vs. 4,0 ± 3,9 dB (diferença entre grupos de 6,1 dB; IC 95%: 4,5 a 7,7; p < 0,001).",
+        "Timpanograma tipo A em 67,9% vs. 40,7% das crianças (p = 0,003).",
+        "Em análises exploratórias de subgrupos, o benefício foi maior em crianças com otite média com efusão bilateral e com rinite alérgica.",
+        "Eventos adversos leves em 7,1% do grupo corticosteroide."
+      ],
+      "c": "Confiança limitada. Trata-se de ensaio randomizado relativamente pequeno, unicêntrico, aberto, sem placebo e com seguimento de três meses; o efeito foi maior que o de ensaios prévios com placebo, o que exige cautela, como apontam os próprios autores.",
+      "p": "O estudo fomenta a discussão, mas não sustenta alterar diretrizes: o ensaio é pequeno, aberto e sem placebo. Antes de incorporar o corticosteroide tópico nasal à rotina da otite média com efusão, convém aguardar ensaios multicêntricos controlados por placebo e com seguimento maior.",
+      "doi": "10.1016/j.ijporl.2026.113103",
+      "pmid": "43160128",
+      "nota": 68.0,
+      "desenho": "prospectivo"
+    },
+    {
+      "id": "melhora-precoce-da-sonolencia-diurna-com-cpap-associa",
+      "sec": "sono",
+      "j": "Chest",
+      "pub": "2026-12-12",
+      "ev": "Coorte observacional com vinculação a bases administrativas de saúde",
+      "tier": 3,
+      "muda": "nao",
+      "o": "Melhora da sonolência em 6 meses de CPAP associou-se a menos eventos cardiovasculares (HR ajustada 0,77).",
+      "t": "Melhora precoce da sonolência diurna com CPAP associa-se a menor risco cardiovascular a longo prazo em pacientes aderentes com apneia obstrutiva do sono",
+      "k": [
+        [
+          "HR ajustada 0,77",
+          "MACE com melhora da sonolência (ΔESS >2)"
+        ],
+        [
+          "58,3%",
+          "Pacientes com melhora de sonolência (ΔESS >2)"
+        ],
+        [
+          "HR 0,89",
+          "Por 3 pontos de melhora no ESS"
+        ]
+      ],
+      "s30": "Coorte com 1.986 pacientes com apneia obstrutiva do sono aderentes ao CPAP (uso médio ≥4 h por noite) avaliou se a melhora da sonolência em 6 meses (ΔESS >2) se associa a eventos cardiovasculares adversos maiores (MACE). Em mediana de 10 anos, 30,1% tiveram MACE; a HR ajustada foi 0,77 (IC 95%: 0,63 a 0,93) em favor da melhora. Trata-se de associação observacional, sujeita a confundimento residual.",
+      "q": "A melhora precoce da sonolência diurna após o início do CPAP associa-se a menor risco de eventos cardiovasculares adversos maiores (MACE) a longo prazo?",
+      "f": {
+        "pop": "1.986 pacientes com apneia obstrutiva do sono da Pays de la Loire Sleep Cohort, aderentes ao CPAP (uso médio noturno ≥4 h); mediana de idade de 58 anos (IQR 50-66), 71% homens.",
+        "des": "Coorte com dados vinculados a bases administrativas de saúde francesas; modelos de Cox ponderados por IPTW (ponderação pelo inverso da probabilidade de tratamento), com mediana de seguimento de 10 anos (IQR 7-13).",
+        "int": "Melhora da Escala de Sonolência de Epworth (ESS) entre o basal e 6 meses de CPAP: ΔESS >2 vs. ≤2.",
+        "desf": "Ocorrência de eventos cardiovasculares adversos maiores (MACE).",
+        "lim": "Estudo observacional: mostra associação, não causalidade, e permanece sujeito a confundimento residual; a análise incluiu apenas pacientes aderentes ao CPAP.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Melhora clinicamente relevante da sonolência (ΔESS >2) em 58,3% dos pacientes.",
+        "MACE em 597 pacientes (30,1%) durante mediana de seguimento de 10 anos.",
+        "HR não ajustada de 0,62 (IC 95%: 0,53 a 0,73; p < 0,001) para MACE no grupo com melhora da sonolência.",
+        "HR ajustada de 0,77 (IC 95%: 0,63 a 0,93; p = 0,007), após ajuste para idade, sexo, índice de massa corporal, IAH, ESS basal, hipertensão, diabetes e doença cardiovascular prévia.",
+        "Cada 3 pontos de melhora no ESS associou-se a redução de 11% no risco de MACE (HR 0,89; IC 95%: 0,83 a 0,95), compatível com relação dose-resposta."
+      ],
+      "c": "Coorte grande e com seguimento longo, mas observacional: a associação persistiu após ajuste, porém não prova causalidade e pode haver confundimento residual. Os achados valem para pacientes aderentes ao CPAP.",
+      "p": "O estudo sustenta que a resposta da sonolência ao CPAP pode servir como marcador clínico simples, sem substituir a avaliação cardiovascular. Por ser associativo, não justifica por si só mudar condutas; é útil para discussão e acompanhamento da resposta ao tratamento.",
+      "doi": "10.1016/j.chest.2026.12.011",
+      "pmid": "43180103",
+      "nota": 61.0,
+      "desenho": "prospectivo"
+    },
+    {
+      "id": "enxertos-de-extensao-septal-vertical-e-horizontal",
+      "sec": "face",
+      "j": "Aesthetic surgery journal",
+      "pub": "2026-12-10",
+      "ev": "Ensaio clínico randomizado com mascaramento",
+      "tier": 1,
+      "muda": "disc",
+      "o": "Rotação da ponta nasal aumentou e se manteve com ambos os enxertos; vertical teve melhor SCHNOS",
+      "t": "Enxertos de extensão septal vertical e horizontal aumentam e mantêm a rotação da ponta nasal por 12 meses, com melhor escore SCHNOS no vertical",
+      "k": [
+        [
+          "n = 62",
+          "Pacientes randomizados, 31 por grupo"
+        ],
+        [
+          "p < 0,001",
+          "Aumento da rotação da ponta em ambos"
+        ],
+        [
+          "12 meses",
+          "Maior melhora SCHNOS total e estético, vertical"
+        ]
+      ],
+      "s30": "Ensaio clínico randomizado com 62 pacientes submetidos a rinoplastia primária com necessidade de enxerto de extensão septal, alocados para configuração vertical ou horizontal (31 por grupo). Ambas aumentaram significativamente a rotação da ponta nasal, mantida por 12 meses (p < 0,001 em cada grupo), sem diferença entre grupos. O grupo vertical teve maior melhora dos escores SCHNOS total e estético aos 12 meses. Ensaio pequeno; vantagem do vertical autorreferida.",
+      "q": "Em rinoplastia primária, a orientação vertical ou horizontal do enxerto de extensão septal influencia a rotação e a projeção da ponta nasal e os desfechos referidos pelo paciente?",
+      "f": {
+        "pop": "62 pacientes submetidos a rinoplastia primária com indicação de enxerto de extensão septal (31 por grupo).",
+        "des": "Ensaio clínico randomizado, prospectivo, com mascaramento (detalhes não especificados no resumo).",
+        "int": "Enxerto de extensão septal em configuração vertical vs. horizontal.",
+        "desf": "O resumo não especifica o desfecho primário; avaliaram-se rotação e projeção da ponta nasal por análise fotográfica padronizada (pré-operatório, 1 e 12 meses), além de SCHNOS e escala visual analógica.",
+        "lim": "Amostra pequena (62 pacientes) e seguimento de 12 meses; a vantagem do enxerto vertical baseia-se em escores autorreferidos, e o resumo não detalha outras limitações.",
+        "coi": "Não informados no resumo."
+      },
+      "r": [
+        "Ambas as configurações aumentaram significativamente a rotação da ponta nasal, mantida até 12 meses (p < 0,001 em cada grupo).",
+        "Não houve diferença significativa entre os grupos na rotação da ponta nasal.",
+        "Ambos os grupos melhoraram significativamente nos escores funcional e estético do SCHNOS.",
+        "O grupo vertical teve melhora significativamente maior nos escores SCHNOS total e estético aos 12 meses.",
+        "O resumo não apresenta resultados numéricos para a projeção da ponta nasal."
+      ],
+      "c": "Ensaio randomizado pequeno, de centro e detalhes não descritos no resumo. A equivalência na rotação é consistente; a vantagem do enxerto vertical refere-se a escores autorreferidos e deve ser vista com cautela.",
+      "p": "Ambas as configurações sustentaram a rotação da ponta por 12 meses, e a escolha pode considerar a preferência do cirurgião. A possível vantagem do enxerto vertical em escores autorreferidos requer confirmação em estudos maiores.",
+      "doi": "10.1093/asj/sjag238",
+      "pmid": "43162372",
+      "nota": 61.5,
+      "desenho": "ecr"
+    }
+  ],
+  "gerado_em": "2026-12-13T23:29:22Z",
+  "uso_api": {
+    "chamadas": 46,
+    "custo_estimado_usd": 1.13
+  }
+}
